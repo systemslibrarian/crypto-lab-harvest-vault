@@ -1,5 +1,7 @@
 # crypto-lab-harvest-vault
 
+The planner reports two dates. Subtract the migration duration from the assumed Q-Day to find the latest start that finishes deployment in time. Subtract the confidentiality lifetime as well if the last classically protected record must age out by Q-Day.
+
 ## What It Is
 
 Browser-based interactive visualizer for the Harvest Now, Decrypt Later

@@ -977,13 +977,8 @@ function verdictText(m: MoscaResult): string {
 // <pre> and the clipboard copy, so they can never drift apart.
 function briefText(): string {
   const m = moscaForState();
-  const neededStart = m.dataExposureYear - m.Y;
-  const behind = CURRENT_YEAR - neededStart;
+
   const sign = m.XplusY > m.Z ? '>' : m.XplusY === m.Z ? '=' : '<';
-  const schedule =
-    behind > 0
-      ? `Already ${behind} year(s) behind: migration needed to start by ${neededStart}.`
-      : 'Still inside the window: migration can start now and finish before Q-Day.';
   const mit = topMitigations()
     .map((t, i) => `  ${i + 1}. ${t}`)
     .join('\n');
@@ -1002,8 +997,9 @@ function briefText(): string {
     ``,
     `SCHEDULE`,
     `  Q-Day estimate year ........... ${m.dataExposureYear}`,
-    `  Latest year to start .......... ${neededStart}`,
-    `  ${schedule}`,
+    `  Latest start to finish migration by Q-Day: ${m.migrationDeadline}`,
+    `  Latest start for the last classical data to age out by Q-Day: ${m.confidentialityStartYear}`,
+    `  ${scheduleMargin(m)}`,
     ``,
     `TOP 3 ACTIONS FOR THIS PROFILE`,
     mit,
@@ -1029,9 +1025,14 @@ async function copyToClipboard(text: string, btn: HTMLButtonElement): Promise<vo
   }, 1800);
 }
 
+function scheduleMargin(m: MoscaResult): string {
+  if (m.riskMargin === 0) return 'Starting now leaves exactly zero spare years for confidentiality.';
+  return m.riskMargin > 0
+    ? `Starting now is ${m.riskMargin} year(s) past the confidentiality start date.`
+    : `Starting now leaves ${-m.riskMargin} spare year(s) for confidentiality.`;
+}
+
 function verdictInner(mosca: MoscaResult): string {
-  const neededStart = mosca.dataExposureYear - mosca.Y;
-  const yearsBehind = CURRENT_YEAR - neededStart;
   const sign = mosca.XplusY > mosca.Z ? '>' : mosca.XplusY === mosca.Z ? '=' : '<';
   // Data encrypted *today* has shelf life X, so it outlives Q-Day by X - Z.
   // The full X + Y - Z margin applies to data encrypted at the END of migration.
@@ -1039,8 +1040,10 @@ function verdictInner(mosca: MoscaResult): string {
   const atRiskBody = mosca.atRisk
     ? `Data encrypted during your ${mosca.Y}-year migration stays sensitive up to ${mosca.riskMargin} year(s) past Q-Day${
         todayMargin > 0 ? `; data encrypted today alone outlives Q-Day by ${todayMargin} year(s)` : ''
-      }. An adversary collecting now can read it later.`
-    : `Current buffer: migration and data sensitivity both complete ${Math.abs(mosca.riskMargin)} year(s) before this Q-Day estimate.`;
+      }. Classical ciphertext recorded before the upgrade could therefore be exposed while its contents are still sensitive.`
+    : mosca.riskMargin === 0
+      ? 'The last data protected by classical encryption reaches the end of its sensitive life at the estimated Q-Day.'
+      : `The last data protected by classical encryption reaches the end of its sensitive life ${-mosca.riskMargin} year(s) before the estimated Q-Day.`;
   return `
     <p class="math">X + Y = ${mosca.X} + ${mosca.Y} = ${mosca.XplusY} years</p>
     <p class="math">Z = ${mosca.Z} years</p>
@@ -1051,12 +1054,8 @@ function verdictInner(mosca: MoscaResult): string {
         : `NOT AT RISK - ${mosca.riskLevel.toUpperCase()}`
     }</p>
     <p>${atRiskBody}</p>
-    <p>Q-Day estimate year: ${mosca.dataExposureYear}. To finish by then, migration needed to start by ${neededStart}.</p>
-    <p>${
-      yearsBehind > 0
-        ? `You are already ${yearsBehind} year(s) behind this schedule.`
-        : 'You are still inside the migration window if execution starts now.'
-    }</p>
+    <p>Q-Day estimate year: ${mosca.dataExposureYear}. Latest start to finish migration by Q-Day: ${mosca.migrationDeadline}.</p>
+    <p>Latest start for the last classical data to age out by Q-Day: ${mosca.confidentialityStartYear}. ${scheduleMargin(mosca)}</p>
   `;
 }
 

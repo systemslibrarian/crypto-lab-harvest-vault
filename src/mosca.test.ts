@@ -166,3 +166,12 @@ describe('sector presets model realistic HNDL exposure', () => {
     expect(r.Y).toBe(p.migrationYears); // 7
   });
 });
+
+it('separates the deployment deadline from the last start that preserves confidentiality', () => {
+  for (const x of [2, 6, 10]) {
+    const r = compute({ migrationYears: 4, qDayYears: 10, sensitivityYears: x });
+    expect(r.migrationDeadline).toBe(2032);
+    expect(r.confidentialityStartYear + 4 + x).toBe(2036);
+    expect(r.atRisk).toBe(r.confidentialityStartYear < CURRENT_YEAR);
+  }
+});

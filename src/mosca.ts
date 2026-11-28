@@ -21,6 +21,7 @@ export interface MoscaResult {
   explanation: string;
   dataExposureYear: number;
   migrationDeadline: number;
+  confidentialityStartYear: number;
 }
 
 export const SECTOR_PRESETS: Record<
@@ -143,5 +144,7 @@ export function computeMosca(input: MoscaInput, currentYear: number): MoscaResul
     dataExposureYear: currentYear + Z,
     // Latest year migration can START and still finish (it takes Y years) before Q-Day.
     migrationDeadline: currentYear + (Z - Y),
+    // The last classically protected data also needs X years to age out.
+    confidentialityStartYear: currentYear + Z - Y - X,
   };
 }
