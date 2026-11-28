@@ -98,10 +98,10 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     year: 2030,
-    label: 'Q-Day consensus estimate (center)',
+    label: 'Q-Day planning scenario (2030)',
     category: 'qday-estimate',
     description:
-      'Most estimates center on 2030±3 years for cryptographically relevant quantum computers. Not a hard date — a probability distribution.',
+      'The lesson uses 2030 as one possible arrival year. Move the slider to test how a different date affects the same records.',
   },
   {
     year: 2031,
@@ -113,10 +113,10 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     year: 2033,
-    label: 'Q-Day conservative estimate',
+    label: 'Q-Day planning scenario (2033)',
     category: 'qday-estimate',
     description:
-      'Academic consensus: 2030–2035 for RSA-2048 breaking. ETSI and government planning timelines use mid-2030s as backstop.',
+      'This illustrative timeline marker shows how additional migration time changes the planning calculation.',
   },
   {
     year: 2035,

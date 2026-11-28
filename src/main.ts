@@ -1211,7 +1211,7 @@ function renderApp(): void {
         <div class="timeline-ribbon-wrap">
           <div class="timeline-ribbon" style="min-width:1200px;">
             <div class="qday-band" style="left:${bandStart}%;width:${Math.max(bandEnd - bandStart, 1)}%;">
-              Q-Day probability window (2028-2035, consensus center: ~2030)
+              Q-Day planning scenarios (2028–2035)
             </div>
             <div class="timeline-line"></div>
             <div class="you-are-here" style="left:${nowPos}%">
@@ -1255,7 +1255,7 @@ function renderApp(): void {
 
           <label for="z-slider">Z - Q-Day estimate (years until cryptographically relevant quantum computer): <span id="z-value">${qDayYears}</span> years (<span id="z-year">${qDayYearAbsolute}</span>)</label>
           <input id="z-slider" type="range" min="1" max="20" value="${qDayYears}" aria-valuemin="1" aria-valuemax="20" aria-valuenow="${qDayYears}" aria-valuetext="${qDayYears} years" />
-          <p class="small-note">Consensus range: 2028-2035, centered near 2030 +- 3 years. Use ranges, not certainties.</p>
+          <p class="small-note">The dates 2028, 2030 and 2035 are illustrative stress tests. The <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">2025 expert survey</a> reports probabilities over 10- and 15-year horizons.</p>
         </div>
 
         <p class="sr-only" id="mosca-status" role="status" aria-live="polite">${moscaStatus(mosca)}</p>
@@ -1267,7 +1267,7 @@ function renderApp(): void {
 
         <div class="scenario-block">
           <h3>Across the plausible Q-Day range</h3>
-          <p class="small-note">Same X and Y, three Q-Day estimates. The lesson isn't the exact date — it's whether you survive the whole range.</p>
+          <p class="small-note">Hold X and Y fixed and compare the three illustrative arrival dates.</p>
           <div class="scenario-strip" id="scenario-strip">${createScenarioStrip()}</div>
         </div>
         ${checkpoint(

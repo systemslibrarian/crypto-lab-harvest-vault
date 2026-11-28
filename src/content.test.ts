@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GLOSSARY, MISCONCEPTIONS, PROTOCOL_EXAMPLES, QUIZ } from './content';
+import { GLOSSARY, MISCONCEPTIONS, PROTOCOL_EXAMPLES, QUIZ, SOURCES, THREAT_MODEL, Z_SCENARIOS } from './content';
 
 describe('protection of already-recorded quantum-threat traffic', () => {
   it('credits protection already quantum-resistant at capture, not classical PFS', () => {
@@ -27,5 +27,21 @@ describe('protection of already-recorded quantum-threat traffic', () => {
     expect(GLOSSARY.find(g => g.term === 'PFS')!.def).toMatch(/recorded.*ephemeral/i);
     expect(PROTOCOL_EXAMPLES.find(p => p.name.includes('ECDHE'))!.body)
       .toContain('PFS alone does not survive HNDL');
+  });
+});
+
+describe('timeline and threat model claims', () => {
+  it('distinguishes survey horizons from illustrative scenario years', () => {
+    const source = SOURCES.find(item => item.url?.includes('quantum-threat-timeline-report-2025b'))!;
+    expect(source.detail).toContain('28–49%');
+    expect(source.detail).toContain('51–70%');
+    expect(Z_SCENARIOS.map(item => item.year)).toEqual([2028, 2030, 2035]);
+    expect(Z_SCENARIOS.every(item => item.note.includes('illustrative'))).toBe(true);
+  });
+  it('identifies key establishment as the target for retrospective decryption', () => {
+    const question = QUIZ.find(item => item.q.includes('MAIN target'))!;
+    expect(question.options[question.correct]).toMatch(/key establishment/i);
+    expect(question.options[question.correct]).not.toMatch(/signature/i);
+    expect(THREAT_MODEL.find(item => item.label === 'Target')?.body).toContain('authenticates the exchange');
   });
 });

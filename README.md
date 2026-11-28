@@ -23,7 +23,7 @@ compromised. They will learn this at Q-Day.
 
 Features Mosca's Theorem (X + Y > Z) as an interactive risk calculator
 with sector-specific presets, an interactive HNDL timeline from 2013
-through the Q-Day probability window, and a sector risk matrix across
+through illustrative Q-Day planning scenarios, and a sector risk matrix across
 healthcare, government, finance, legal, library, and enterprise.
 
 The calculator uses Mosca's canonical variable convention (matching the
@@ -67,10 +67,10 @@ Capture a real handshake in the **Prove it** panel, deploy the PQC upgrade after
   [RFC 8784 §§1–2](https://www.rfc-editor.org/rfc/rfc8784.html#section-1)
   explains the recorded-exchange threat and the distinct role of a high-entropy
   key-derivation secret; an authentication-only PSK is not equivalent.
-- **Q-Day uncertainty is real.** The 2030+-3 estimate is a consensus center
-  of a wide distribution. Some credible researchers say 2028. Some say 2040.
-  Mosca's Theorem is robust to this uncertainty: use the optimistic estimate
-  (Z=6) and see if X+Y>6. If it is, you cannot afford to be wrong.
+- **Q-Day planning scenarios.** The 2028, 2030, and 2035 presets are hypothetical.
+  The [2025 Global Risk Institute and evolutionQ survey](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)
+  reports probability ranges over 10- and 15-year horizons. Hold X and Y fixed
+  and vary Z to see when X + Y exceeds the available time.
 - **Symmetric crypto is NOT the threat.** AES-256 and SHA-512 are safe
   against Grover's quadratic speedup. The HNDL threat targets RSA and ECC
   key exchange - the handshake that establishes the session, not the
@@ -144,9 +144,8 @@ mitigations help, and a self-check.
   again, then run Q-Day. Every verdict on that panel — recovered / not
   recovered, byte-identical or not, fingerprint unchanged or not, exponents
   tried, milliseconds spent — is measured from that run.
-- **Mosca calculator** with a three-scenario Q-Day comparison (aggressive
-  2028 / center 2030 / conservative 2035) so the lesson is surviving the
-  range, not guessing a date.
+- **Mosca calculator** with a three-scenario Q-Day comparison (early 2028, middle 2030,
+  late 2035) for testing how a plan behaves at different assumed dates.
 - **Interactive sector matrix**: click a dot to load that sector into the
   calculator; toggle Z = 4 / 8 / 12 to watch sectors cross between risk states.
 - **Copyable risk brief** (and Print / Save-as-PDF) summarizing your inputs,

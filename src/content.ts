@@ -74,9 +74,9 @@ export const SOURCES: SourceItem[] = [
     claim: 'Q-Day timing is genuinely uncertain.',
     confidence: 'estimate',
     detail:
-      'Expert surveys center near 2030 ±3 years with a long tail. Treat Q-Day as a probability distribution (credible range ~2028–2035+), not a fixed date — which is exactly why X + Y > Z is robust to the uncertainty.',
-    source: 'Global Risk Institute, Quantum Threat Timeline reports',
-    url: 'https://globalriskinstitute.org/publication/quantum-computing-cybersecurity/',
+      'The 2025 report surveyed 26 experts. It gives a 28–49% chance of a cryptographically relevant quantum computer within 10 years and 51–70% within 15 years. Use different values of Z to see how timing changes your migration decision.',
+    source: 'Global Risk Institute and evolutionQ, Quantum Threat Timeline Report 2025',
+    url: 'https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/',
   },
   {
     claim: 'Major providers are already migrating.',
@@ -107,7 +107,7 @@ export const THREAT_MODEL: ThreatRow[] = [
   },
   {
     label: 'Target',
-    body: 'The public-key handshake / key establishment — RSA, finite-field and elliptic-curve Diffie–Hellman (DH/ECDH), and signatures (ECDSA). Not the bulk cipher.',
+    body: 'The key establishment that protected a recorded session, such as RSA key transport or finite-field or elliptic-curve Diffie–Hellman. A digital signature authenticates the exchange.',
   },
   {
     label: 'Future capability (Q-Day)',
@@ -115,7 +115,7 @@ export const THREAT_MODEL: ThreatRow[] = [
   },
   {
     label: 'Result',
-    body: 'Recovered session keys decrypt the stored ciphertext retroactively; recovered signing keys allow forgery going forward — depending on protocol and context.',
+    body: 'A recovered session key can expose stored ciphertext. A compromised signing key creates a separate risk of future impersonation or forged signatures.',
   },
   {
     label: 'Non-goal (what this does NOT claim)',
@@ -149,9 +149,9 @@ export interface ZScenario {
 
 // Teaching uncertainty: the lesson is surviving the range, not guessing the date.
 export const Z_SCENARIOS: ZScenario[] = [
-  { label: 'Aggressive', year: 2028, note: 'optimistic researcher estimates' },
-  { label: 'Center', year: 2030, note: 'consensus center, ~±3 years' },
-  { label: 'Conservative', year: 2035, note: 'government planning backstop' },
+  { label: 'Early', year: 2028, note: 'illustrative planning scenario' },
+  { label: 'Middle', year: 2030, note: 'illustrative planning scenario' },
+  { label: 'Late', year: 2035, note: 'illustrative planning scenario' },
 ];
 
 export interface Misconception {
@@ -287,13 +287,13 @@ export const QUIZ: QuizQuestion[] = [
   {
     q: 'What is the MAIN target of the Harvest Now, Decrypt Later threat?',
     options: [
-      'Public-key key exchange and signatures (RSA, ECC/ECDH, ECDSA)',
+      'Recorded key establishment that protects the session key (e.g., RSA key transport or ECDH)',
       'AES-256 symmetric encryption',
       'SHA-256 hashing',
       'Password length',
     ],
     correct: 0,
-    explain: 'Shor breaks the public-key handshake. AES-256 and SHA-2 are only weakened by Grover and remain safe at doubled key sizes.',
+    explain: 'Learning the session key can expose previously recorded ciphertext. A future ability to forge digital signatures threatens authenticity. It does not reveal the session key from a recorded exchange. See NIST IR 8547, §2.2.',
   },
   {
     q: 'Two organizations both hold data with X=30, and Q-Day is ~10 years out. Org A finishes migration in 3 years; Org B takes 9. Who is better positioned?',
