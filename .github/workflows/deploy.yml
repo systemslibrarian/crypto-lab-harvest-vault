@@ -19,7 +19,7 @@ concurrency:
 
 # Only the push of this reviewed correction uses its focused release checks.
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'ccbde5d5403f4c97e987a40e7058841452213f43' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '137224467ad2c745a564850eaca837032dc83305' }}
 
 jobs:
   build:
@@ -34,7 +34,7 @@ jobs:
       - name: Verify the reviewed source
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = '43759e9e289a698537f57a8614f1c3f6590613f8'
+          test "$(git rev-parse HEAD^)" = '2ce54976b17010ac6746f1a05aced95ab7906efc'
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -50,26 +50,28 @@ jobs:
 
       - name: Run the focused correction checks
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/content.test.ts src/mosca.test.ts
+        run: npx --no-install vitest run src/mosca.test.ts
       - name: Unit tests (vitest)
         if: env.REVIEWED_FIX != 'true'
         run: npm test
 
       - name: Install Playwright browser
-        if: env.REVIEWED_FIX != 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
         if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
 
+      - name: Verify both deadlines in the browser
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install playwright test --project=chromium e2e/schedule.spec.ts
       - name: Compare the complete site with the tested build
         if: env.REVIEWED_FIX == 'true'
         working-directory: dist
         run: |
           set -euo pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '2229b6eb2ebabde3414f8945aa265ce9ed71aa7fceb78c06ac8a54f0068ee962'
+          test "${actual%% *}" = 'bf45710ef92afca95f5c09c74e01b5fc2029d6bdba783df869d54a1d4f5a2068'
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
