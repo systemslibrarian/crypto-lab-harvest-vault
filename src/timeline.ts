@@ -12,7 +12,8 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     label: 'Snowden revelations',
     category: 'harvest',
     description:
-      'NSA mass collection of encrypted internet traffic confirmed. PRISM, XKeyscore, upstream collection. HNDL strategy confirmed by disclosed documents.',
+      'The disclosures brought collection programs into public view. The PCLOB report describes PRISM and upstream collection. Future quantum decryption is a separate risk scenario.',
+    source: 'https://www.nsa.gov/portals/75/documents/about/civil-liberties/resources/pclob_section_702_report.pdf',
   },
   {
     year: 2015,

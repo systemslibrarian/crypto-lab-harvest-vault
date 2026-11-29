@@ -153,7 +153,7 @@ const STATES: State[] = [
       await expect(page.locator('.capture-table')).toContainText('AES-GCM authentication failed');
       const verdict = page.locator('.capture-verdict');
       await expect(verdict).toHaveClass(/ok/);
-      await expect(verdict).toContainText('Every post-upgrade session survived');
+      await expect(verdict).toContainText('failed AES-GCM authentication');
     },
   },
   {

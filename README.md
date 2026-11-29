@@ -5,8 +5,8 @@ The planner reports two dates. Subtract the migration duration from the assumed 
 ## What It Is
 
 Browser-based interactive visualizer for the Harvest Now, Decrypt Later
-(HNDL) quantum threat: adversaries are collecting encrypted data today,
-storing it, and will decrypt it retroactively once quantum computers arrive.
+(HNDL) quantum threat: an adversary may record and retain traffic now and later obtain the capability
+to defeat its key establishment while the contents are still sensitive.
 
 Most of the page is a strategic threat model rather than an algorithm — but
 the central claim, that a PQC upgrade cannot reach backwards, is demonstrated
@@ -19,9 +19,8 @@ capture and the recorded session still comes back byte-identical; deploy it
 *before* and the same attacker solves the same discrete log and still fails,
 because the lattice half of the key was never on the wire.
 
-The breach is invisible and retroactive. Organizations that wait to migrate
-to post-quantum cryptography are not safe - they have already been
-compromised. They will learn this at Q-Day.
+The planner estimates exposure under its assumptions. Whether any session
+was recorded depends on the adversary’s access and retention.
 
 Features Mosca's Theorem (X + Y > Z) as an interactive risk calculator
 with sector-specific presets, an interactive HNDL timeline from 2013
@@ -42,7 +41,7 @@ match the literature.
 
 - Explaining to leadership why PQC migration is urgent NOW, not when
   quantum computers arrive
-- Calculating your organization's specific Mosca risk exposure
+- Comparing hypothetical migration schedules with the Mosca inequality
 - Distinguishing classical forward secrecy against later long-term-key compromise
   from quantum-resistant key protection already present when traffic is collected
 - Teaching the difference between the harvest phase (now) and the
@@ -80,20 +79,20 @@ Capture a real handshake in the **Prove it** panel, deploy the PQC upgrade after
 - **The Prove it panel is toy-scale, and says so on the page.** 24-bit DH is
   brute-forceable in a browser; 2048-bit DH is not, which is the whole reason
   Shor's algorithm matters (it does not search — it finds the period). The
-  Ring-LWE KEM is the mechanism ML-KEM is built from, at teaching size,
-  IND-CPA only, not constant time, unreviewed. Neither is production
-  cryptography. What is exact at any size is the retroactivity: stored bytes
-  do not get re-encrypted by a later upgrade.
+  Ring-LWE-style encapsulation uses an unreviewed IND-CPA-only teaching
+  construction. FIPS 203 standardizes a distinct Module-LWE-based KEM.
+  The browser illustrates that changing future protection leaves earlier
+  captures unchanged. It provides no production-hybrid security assurance.
 - **The storage counter is illustrative.** ~23 TB/second of RSA/ECC
   traffic is an order-of-magnitude estimate. Nation-state storage costs
   are real but the exact collection rate is unknown.
 
 ## Real-World Usage
 
-- **The HNDL threat is confirmed** - NSA mass collection of encrypted traffic
-  was documented in the 2013 Snowden disclosures, and state-level adversaries
-  with fiber access, BGP influence, or compromised infrastructure have been
-  collecting encrypted communications for years.
+- **Historical collection and forecast risk.** Snowden-era disclosures
+  brought collection programs into public view. The [2014 PCLOB report](https://www.nsa.gov/portals/75/documents/about/civil-liberties/resources/pclob_section_702_report.pdf)
+  documents PRISM and upstream collection. The quantum-decryption risk
+  follows separately from the threat model in NIST IR 8547.
 - **NIST cites HNDL as one of the main reasons** the PQC migration is urgent: "starting
   the transition to post-quantum cryptography now is critical to preventing
   these future breaches" ([NIST IR 8547, *Transition to Post-Quantum Cryptography Standards*, final, October 2026, §1 Introduction](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)).

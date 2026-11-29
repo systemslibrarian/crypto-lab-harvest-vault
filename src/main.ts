@@ -647,14 +647,14 @@ function captureVerdictInner(): string {
   }
   if (after.length > 0 && afterRecovered.length === 0) {
     lines.push(
-      `Every post-upgrade session survived — and not because the attacker gave up. It solved the discrete log for those handshakes too; the lattice half of the key simply never appeared in the transcript, so AES-GCM rejected the derived key.`,
+      `The classroom model obtained the classical contribution for the post-upgrade sessions. The key it derived from that contribution failed AES-GCM authentication. This describes the model and its classical-only check.`,
     );
   }
   lines.push(
     `${untouched.length} of ${paired.length} stored record(s) hash to exactly what they hashed at capture time: nothing you did afterwards touched the copy.`,
   );
   lines.push(
-    `Attacker effort: ${steps.toLocaleString('en-US')} candidate exponents in ${Math.round(elapsed)} ms across ${paired.length} record(s), out of ${DH_ORDER.toLocaleString('en-US')} possible. The Ring-LWE secret it would also need has about 10<sup>${Math.round(RLWE_KEYSPACE_LOG10)}</sup> candidates — that one is not a matter of waiting longer.`,
+    `Attacker effort: ${steps.toLocaleString('en-US')} candidate exponents in ${Math.round(elapsed)} ms across ${paired.length} record(s), out of ${DH_ORDER.toLocaleString('en-US')} possible. The toy Ring-LWE distribution has approximately 10<sup>${Math.round(RLWE_KEYSPACE_LOG10)}</sup> possible secret polynomials. That count is a support size, with no measured attack cost or concrete security estimate.`,
   );
 
   return `<article class="capture-verdict ${atRisk ? 'at-risk' : 'ok'}">
@@ -782,7 +782,7 @@ function createCaptureSection(): string {
       <section class="panel capture-panel" id="capture">
         <h2>PROVE IT: CAPTURE A HANDSHAKE, THEN UPGRADE</h2>
         <p class="lead">Everything above this line is arithmetic about calendars. This part is cryptography, run here, in this tab: a real key exchange, a real wiretap copy of it, and a real break against that copy. Then you deploy the upgrade — <em>after</em> the capture — and watch what it does and does not reach.</p>
-        <p class="capture-scale small-note"><strong>Toy scale, stated plainly.</strong> The classical handshake is Diffie–Hellman in a ${DH_BITS}-bit group (p = ${DH_P.toLocaleString('en-US')}), chosen small enough that the attacker below can exhaust every exponent while you watch. Real DH uses 2048-bit groups or 256-bit curves, where exhaustive search is hopeless — Shor's algorithm is what breaks those, and it does not search. The upgrade mixes in a Ring-LWE KEM at n = ${RLWE_N}, q = ${RLWE_Q}: the mechanism ML-KEM (FIPS 203) is built from, at teaching size, IND-CPA only, unreviewed. Neither is production cryptography. The retroactivity it demonstrates is exact at any size.</p>
+        <p class="capture-scale small-note"><strong>Toy scale, stated plainly.</strong> The classical handshake is Diffie–Hellman in a ${DH_BITS}-bit group (p = ${DH_P.toLocaleString('en-US')}), chosen small enough that the attacker below can exhaust every exponent while you watch. This exercise models finite-field DH. ECDH uses a discrete logarithm over an elliptic-curve group, and RSA key transport has a different mathematical basis. The toy upgrade adds an unreviewed Ring-LWE-style construction at n = ${RLWE_N}, q = ${RLWE_Q}. FIPS 203 specifies a distinct <a href="https://csrc.nist.gov/pubs/fips/203/final">Module-LWE-based ML-KEM</a>. The exercise shows what happens to this recording and key derivation under its classroom assumptions.</p>
         <div class="capture-controls no-print">
           <label for="capture-message">Message to send</label>
           <input id="capture-message" type="text" maxlength="120" value="${escapeHtml(captureMessage)}" />
@@ -984,7 +984,8 @@ function briefText(): string {
     .join('\n');
   return [
     `HNDL RISK BRIEF - ${sectorLabel()}`,
-    `Source: Harvest Now, Decrypt Later visualizer (educational; Q-Day is a range, not a date).`,
+    `Source: Harvest Now, Decrypt Later visualizer (educational scenario).`,
+    `  Sector defaults and severity bands are teaching heuristics. This brief does not establish that traffic was captured.`,
     ``,
     `INPUTS`,
     `  X  data sensitivity lifetime ... ${m.X} years`,
@@ -1265,7 +1266,7 @@ function renderApp(): void {
         </div>
 
         <div class="scenario-block">
-          <h3>Across the plausible Q-Day range</h3>
+          <h3>Across three illustrative Q-Day scenarios</h3>
           <p class="small-note">Hold X and Y fixed and compare the three illustrative arrival dates.</p>
           <div class="scenario-strip" id="scenario-strip">${createScenarioStrip()}</div>
         </div>
@@ -1279,7 +1280,7 @@ function renderApp(): void {
 
       <section class="panel brief-panel" id="brief">
         <h2>YOUR RISK BRIEF</h2>
-        <p class="lead">A copyable one-page summary built from your inputs above — take it to a manager, board, IT director, faculty meeting, or procurement discussion.</p>
+        <p class="lead">A copyable planning summary based on your inputs. Sector defaults and severity bands are teaching heuristics.</p>
         <div class="brief-actions no-print">
           <button type="button" id="copy-brief" class="action-btn">Copy brief</button>
           <button type="button" id="print-brief" class="action-btn">Print / Save as PDF</button>
@@ -1314,12 +1315,12 @@ function renderApp(): void {
         </div>
 
         <article class="urgent-reality">
-          <h3>THE BREACH WINDOW IS OPEN NOW</h3>
-          <p>Data encrypted today with RSA-2048 or ECC can become retroactively readable when cryptographically relevant quantum computers arrive, whether closer to 2030 or 2035.</p>
+          <h3>WHEN RECORDED TRAFFIC IS AT RISK</h3>
+          <p>A session may be exposed later if an adversary can record and retain it, defeat its quantum-vulnerable key establishment and recover data that is still sensitive.</p>
           <p>Organizations protecting 10+ year sensitivity data cannot wait for Q-Day to begin migration. By the time capability exists, adversaries may already hold years of collected ciphertext.</p>
           <p>The NSA stated in 2022 that the threat is significant enough to begin migrating immediately, even though large-scale quantum computers capable of breaking encryption do not yet exist.</p>
           <p>NIST's final transition report (NIST IR 8547, October 2026) tells organizations to "treat the migration to PQC as a current operational priority."</p>
-          <p>If you are not migrating, you are being harvested.</p>
+          <p>These assumptions estimate a planning margin. They provide no evidence that a particular organization’s traffic has been captured.</p>
         </article>
       </section>
 

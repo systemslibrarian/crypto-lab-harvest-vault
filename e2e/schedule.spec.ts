@@ -12,3 +12,11 @@ test('the panel and copyable brief distinguish both deadlines across the boundar
     }
   }
 });
+
+test('the lesson scopes collection, the classroom model and the planning brief', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.urgent-reality')).toContainText('record and retain');
+  await expect(page.locator('.urgent-reality')).toContainText('no evidence');
+  await expect(page.locator('.capture-scale')).toContainText('Module-LWE-based ML-KEM');
+  await expect(page.locator('#brief-pre')).toContainText('severity bands are teaching heuristics');
+});

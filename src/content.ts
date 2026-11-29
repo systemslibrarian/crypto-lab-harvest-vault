@@ -30,12 +30,12 @@ export interface SourceItem {
 
 export const SOURCES: SourceItem[] = [
   {
-    claim: 'Encrypted traffic is being collected at scale, today.',
+    claim: 'Snowden-era sources document communications collection.',
     confidence: 'confirmed',
     detail:
-      'The 2013 Snowden disclosures documented bulk collection and upstream interception of encrypted Internet traffic (PRISM, XKeyscore, upstream programs). Harvesting does not require breaking the crypto first.',
-    source: 'EFF — NSA Spying overview',
-    url: 'https://www.eff.org/nsa-spying',
+      'The 2014 oversight report documents PRISM and upstream collection. The possibility of later quantum decryption is a separate threat-model inference.',
+    source: 'PCLOB — Section 702 report (2014)',
+    url: 'https://www.nsa.gov/portals/75/documents/about/civil-liberties/resources/pclob_section_702_report.pdf',
   },
   {
     claim: 'Post-quantum algorithms exist and are standardized.',
@@ -103,7 +103,7 @@ export interface ThreatRow {
 export const THREAT_MODEL: ThreatRow[] = [
   {
     label: 'Attacker capability (now)',
-    body: 'Records and stores encrypted traffic today — fiber taps, BGP influence, compromised infrastructure. No code-breaking required to harvest.',
+    body: 'Can record the relevant encrypted traffic and retain it until later. This depends on what the adversary can observe and store.',
   },
   {
     label: 'Target',

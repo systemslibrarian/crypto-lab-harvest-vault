@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TIMELINE_EVENTS } from './timeline';
 import { GLOSSARY, MISCONCEPTIONS, PROTOCOL_EXAMPLES, QUIZ, SOURCES, THREAT_MODEL, Z_SCENARIOS } from './content';
 
 describe('protection of already-recorded quantum-threat traffic', () => {
@@ -31,6 +32,13 @@ describe('protection of already-recorded quantum-threat traffic', () => {
 });
 
 describe('timeline and threat model claims', () => {
+  it('distinguishes documented collection from the assumed quantum threat', () => {
+    const disclosure = TIMELINE_EVENTS.find(item => item.year === 2013)!;
+    expect(disclosure.description).toContain('separate risk scenario');
+    expect(disclosure.source).toContain('pclob_section_702_report');
+    expect(THREAT_MODEL.find(item => item.label === 'Attacker capability (now)')?.body)
+      .toMatch(/record.*retain.*observe and store/i);
+  });
   it('distinguishes survey horizons from illustrative scenario years', () => {
     const source = SOURCES.find(item => item.url?.includes('quantum-threat-timeline-report-2025b'))!;
     expect(source.detail).toContain('28–49%');

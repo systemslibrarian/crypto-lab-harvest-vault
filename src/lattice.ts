@@ -9,8 +9,9 @@
  *
  * SCALE, STATED PLAINLY
  * n = 256, q = 3329 in Z_q[x]/(x^n + 1) with centered-binomial noise (eta = 2).
- * Those are Kyber-shaped numbers, and the mechanism below is the mechanism
- * ML-KEM (FIPS 203) is built from — but this is NOT ML-KEM. It is IND-CPA only
+ * These dimensions resemble Kyber parameters, but this is a Ring-LWE-style
+ * classroom construction. FIPS 203 specifies Module-LWE-based ML-KEM. This
+ * toy is IND-CPA only
  * (no Fujisaki-Okamoto transform, so no CCA security), it is schoolbook rather
  * than NTT, it is not constant time, and it has had no review. It is a teaching
  * artifact. Do not use it for anything.

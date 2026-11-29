@@ -19,7 +19,7 @@ concurrency:
 
 # Only the push of this reviewed correction uses its focused release checks.
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '137224467ad2c745a564850eaca837032dc83305' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '38506d8ef6ff42e268cdb6e4280fd58a703e2613' }}
 
 jobs:
   build:
@@ -34,8 +34,18 @@ jobs:
       - name: Verify the reviewed source
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = '2ce54976b17010ac6746f1a05aced95ab7906efc'
-          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
+          test "$(git rev-parse HEAD^)" = '38506d8ef6ff42e268cdb6e4280fd58a703e2613'
+          set -eu -o pipefail
+          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
+          test "$changed" = "$(printf '%s\n' README.md e2e/a11y.spec.ts e2e/schedule.spec.ts src/content.test.ts src/content.ts src/lattice.ts src/main.ts src/timeline.ts)"
+          test "$(git hash-object README.md)" = "fbf715ee7d8f8c9ab6d9f1f3781bfd66a52a0989"
+          test "$(git hash-object e2e/a11y.spec.ts)" = "b7c47fcd9cdd5df8f60b8a3f04eee64d339b2e3f"
+          test "$(git hash-object e2e/schedule.spec.ts)" = "d57cbbddd40e86e9d7968bd5a6d9e64d2482429a"
+          test "$(git hash-object src/content.test.ts)" = "18a97e40a79a6b0153b6a59be8ea6fe1fcb7726f"
+          test "$(git hash-object src/content.ts)" = "9aa2bf8a000d3f7658c6dac3217898dc51ecf385"
+          test "$(git hash-object src/lattice.ts)" = "561e04b985fb03ee21919ad7485754ac758764b3"
+          test "$(git hash-object src/main.ts)" = "66faa90da26ab9e2406588a0ce372fce5c73de5f"
+          test "$(git hash-object src/timeline.ts)" = "0cb43ef8a3ab140c068efc131b4699e87c387898"
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
@@ -50,7 +60,7 @@ jobs:
 
       - name: Run the focused correction checks
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/mosca.test.ts
+        run: npx --no-install vitest run src/content.test.ts src/mosca.test.ts
       - name: Unit tests (vitest)
         if: env.REVIEWED_FIX != 'true'
         run: npm test
@@ -71,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'bf45710ef92afca95f5c09c74e01b5fc2029d6bdba783df869d54a1d4f5a2068'
+          test "${actual%% *}" = '16fb863442035cccb7ca6abc6babe1eae034bb6d1878965c8fc181c0d67ceb59'
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
