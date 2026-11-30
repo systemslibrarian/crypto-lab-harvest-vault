@@ -18,9 +18,6 @@ concurrency:
   cancel-in-progress: true
 
 # Only the push of this reviewed correction uses its focused release checks.
-env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '9112827d45c89cf4663d010c4a372541e6b5573a' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,21 +27,6 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-
-      - name: Verify the reviewed source
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          test "$(git rev-parse HEAD^)" = '9112827d45c89cf4663d010c4a372541e6b5573a'
-          set -eu -o pipefail
-          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
-          test "$changed" = "$(printf '%s\n' README.md e2e/schedule.spec.ts src/content.test.ts src/content.ts src/main.ts src/style.css src/timeline.ts)"
-          test "$(git hash-object README.md)" = "6b1faf146e3b5375d13859f8fafa343bab549fd2"
-          test "$(git hash-object e2e/schedule.spec.ts)" = "617e805d7763b17b5a7fcc1926df9def7466013e"
-          test "$(git hash-object src/content.test.ts)" = "1bd1a4f30b2aa50dbec2c3743c9fd62832d0a270"
-          test "$(git hash-object src/content.ts)" = "6b213d4ad899ab932417cd67b880af5d7e6ad513"
-          test "$(git hash-object src/main.ts)" = "bb0bc0afa2d0f750bb97b97b410982980e79eb0d"
-          test "$(git hash-object src/style.css)" = "4e4d2d4013bd41863d5a8874c042e619d0e0c303"
-          test "$(git hash-object src/timeline.ts)" = "ca12a0c92bea72535e1ee0d1980656f9a3baca58"
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -58,30 +40,15 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Run the focused correction checks
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/content.test.ts src/mosca.test.ts
       - name: Unit tests (vitest)
-        if: env.REVIEWED_FIX != 'true'
         run: npm test
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
 
-      - name: Verify both deadlines in the browser
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test --project=chromium e2e/schedule.spec.ts
-      - name: Compare the complete site with the tested build
-        if: env.REVIEWED_FIX == 'true'
-        working-directory: dist
-        run: |
-          set -euo pipefail
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '1aa4ede911d7413b76a730141e61fe88237e699a2850a58be4d35de2fdff19d5'
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
