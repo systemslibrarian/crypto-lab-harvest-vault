@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('the panel and copyable brief distinguish both deadlines across the boundary', async ({ page }) => {
@@ -19,4 +20,29 @@ test('the lesson scopes collection, the classroom model and the planning brief',
   await expect(page.locator('.urgent-reality')).toContainText('no evidence');
   await expect(page.locator('.capture-scale')).toContainText('Module-LWE-based ML-KEM');
   await expect(page.locator('#brief-pre')).toContainText('severity bands are teaching heuristics');
+});
+
+test('evidence stays separate from the schedule and the NSA citation identifies the revision', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=6&y=4&z=10');
+  const brief = page.locator('#brief-pre');
+  const verdict = page.locator('article.verdict');
+  const original = await verdict.innerText();
+  const evidence = page.getByLabel('Negotiated key-establishment profile');
+  await expect(evidence).toHaveValue('Not recorded');
+  await evidence.selectOption('Supported by evidence');
+  await expect(brief).toContainText('Negotiated key-establishment profile: Supported by evidence');
+  await expect(verdict).toHaveText(original);
+  await page.getByRole('button', { name: /CNSA 2.0 for new NSS acquisitions/ }).filter({ visible: true }).first().click();
+  const detail = page.locator('#timeline-details');
+  await expect(detail).toContainText('December 31, 2031');
+  await expect(detail).toContainText('subject to exceptions');
+  await expect(detail.getByRole('link')).toHaveAttribute('href', /2003071836/);
+  await expect(evidence).toHaveValue('Supported by evidence');
+  await page.locator('#reset-calc').click();
+  await expect(evidence).toHaveValue('Not recorded');
+  await expect(brief).not.toContainText('Supported by evidence');
+  const scan = await new AxeBuilder({ page }).include('#brief').include('#timeline-details')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 });

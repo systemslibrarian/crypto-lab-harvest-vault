@@ -408,8 +408,8 @@ const mitigationCards = [
       'ML-DSA (FIPS 204) for digital signatures',
       'Protects future communications',
       'Cannot retroactively protect already-harvested data',
-      'Timeline: begin immediately. CNSA 2.0 exclusive-use dates land 2030-2033',
-      'NSA goal of all NSS quantum-resistant by 2035 is NSM-10 alignment, not a CNSA 2.0 date',
+      'For National Security Systems, CNSA 2.0 use is required by December 31, 2031, subject to exceptions',
+      'The overarching NSM-10 goal is 2035. NSA expects NSS to transition earlier.',
     ],
   },
   {
@@ -889,6 +889,14 @@ function createTimelineMarkers(): string {
     .join('');
 }
 
+function timelineSource(event?: TimelineEvent): string {
+  if (!event?.source) return 'Source: educational synthesis of public reporting and standards documents.';
+  const label = escapeHtml(event.source);
+  return event.sourceUrl
+    ? `Source: <a href="${escapeHtml(event.sourceUrl)}">${label}</a>`
+    : `Source: ${label}`;
+}
+
 function createTimelineList(): string {
   return timelineSorted
     .map((event, index) => {
@@ -973,6 +981,29 @@ function verdictText(m: MoscaResult): string {
   return `${sectorLabel()}: X+Y = ${m.XplusY} ${sign} Z = ${m.Z} => ${m.atRisk ? 'AT RISK' : 'NOT AT RISK'} (${m.riskLevel}).`;
 }
 
+const briefEvidenceItems = [
+  ['inventory', 'Inventory recency'],
+  ['profile', 'Negotiated key-establishment profile'],
+  ['fallback', 'Policy and test evidence for unavailable required profiles'],
+  ['authentication', 'Peer authentication'],
+  ['supplier', 'Supplier dependencies'],
+  ['artifacts', 'Retained test results'],
+] as const;
+const evidenceStatuses = ['Not recorded', 'Reported', 'Supported by evidence'];
+const briefEvidence = new Map<string, string>();
+
+function briefEvidenceFields(): string {
+  return briefEvidenceItems.map(([key, label]) => `
+    <label>${label}
+      <select data-brief-evidence="${key}">
+        ${evidenceStatuses.map(status =>
+          `<option${status === briefEvidence.get(key) ? ' selected' : ''}>${status}</option>`
+        ).join('')}
+      </select>
+    </label>`
+  ).join('');
+}
+
 // Plain-text one-pager assembled from current state — used for both the on-screen
 // <pre> and the clipboard copy, so they can never drift apart.
 function briefText(): string {
@@ -1004,6 +1035,10 @@ function briefText(): string {
     ``,
     `TOP 3 ACTIONS FOR THIS PROFILE`,
     mit,
+    ``,
+    `EVIDENCE CHECK (SELF-REPORTED)`,
+    ...briefEvidenceItems.map(([key, label]) => `  ${label}: ${briefEvidence.get(key) ?? evidenceStatuses[0]}`),
+    `  These entries are separate from the exposure estimate and do not establish migration readiness.`,
     ``,
     `CANNOT BE FIXED RETROACTIVELY`,
     `  Migrating later cannot rewrite an adversary’s stored ciphertext. Quantum-resistant`,
@@ -1164,13 +1199,13 @@ function renderApp(): void {
         <div class="breaks-grid">
           <article class="breaks-col broken">
             <h3>BROKEN — by Shor's algorithm</h3>
-            <p class="breaks-sub">Public-key crypto. Exponential speedup collapses it to effectively zero security.</p>
+            <p class="breaks-sub">A sufficiently capable quantum computer could break these factoring and discrete-logarithm assumptions.</p>
             <ul>
               <li>RSA-2048 <span>key transport &amp; signatures</span></li>
               <li>ECC P-256 / secp256k1 <span>ECDH, ECDSA</span></li>
               <li>Diffie–Hellman, ECDHE <span>the TLS handshake</span></li>
             </ul>
-            <p class="breaks-foot">This is the HNDL target. The handshake is recorded today and cracked at Q-Day.</p>
+            <p class="breaks-foot">Breaking key establishment can expose a recorded session. Breaking a signing key threatens authentication and can enable future forgeries.</p>
           </article>
           <article class="breaks-col safe">
             <h3>SURVIVES — only dented by Grover</h3>
@@ -1183,10 +1218,10 @@ function renderApp(): void {
             <p class="breaks-foot">Grover halves the bits of security, not the data. AES-256 lands at 128-bit — still out of reach.</p>
           </article>
         </div>
-        <p class="breaks-note small-note">So why doesn't symmetric safety save you? Because that AES session key was delivered by the public-key handshake. Quantum breaks the handshake, recovers the AES key, and decrypts the session — even though AES itself was never broken. See <strong>crypto-lab-grover</strong> for the symmetric story and <strong>crypto-lab-shor</strong> for the attack itself.</p>
+        <p class="breaks-note small-note">A recorded session is exposed if its key establishment can be broken and the session key recovered. A future ability to forge signatures does not by itself reveal those session keys. See <strong>crypto-lab-grover</strong> for the symmetric story and <strong>crypto-lab-shor</strong> for the attack itself.</p>
         ${checkpoint(
           'does AES-256 fail under Shor’s algorithm?',
-          'No. Shor breaks public-key crypto (RSA/ECC key exchange and signatures). AES-256 faces only Grover, which halves its security to a still-safe ~128-bit level. The handshake is the HNDL target, not the bulk cipher.',
+          'No. Shor targets the factoring and discrete-logarithm problems used by RSA and ECC. In the ideal Grover query model, exhaustive search for an AES-256 key takes on the order of 2¹²⁸ quantum queries. In this HNDL scenario, exposure comes from recovering the session key through key establishment.',
         )}
       </section>
 
@@ -1225,7 +1260,7 @@ function renderApp(): void {
         <article id="timeline-details" class="timeline-details" tabindex="-1">
           <h3>${timelineSorted[selectedEventIndex]?.label ?? 'Timeline event'}</h3>
           <p>${timelineSorted[selectedEventIndex]?.description ?? ''}</p>
-          <p class="small-note">${timelineSorted[selectedEventIndex]?.source ? `Source: ${timelineSorted[selectedEventIndex].source}` : 'Source: educational synthesis of public reporting and standards documents.'}</p>
+          <p class="small-note">${timelineSource(timelineSorted[selectedEventIndex])}</p>
         </article>
 
         <div class="harvest-bar-wrap">
@@ -1281,6 +1316,11 @@ function renderApp(): void {
       <section class="panel brief-panel" id="brief">
         <h2>YOUR RISK BRIEF</h2>
         <p class="lead">A copyable planning summary based on your inputs. Sector defaults and severity bands are teaching heuristics.</p>
+        <fieldset class="brief-evidence no-print" aria-describedby="brief-evidence-note">
+          <legend>Optional evidence check</legend>
+          <p id="brief-evidence-note" class="small-note">Record fictional evidence statuses separately from the exposure estimate. Change a preset or reset the calculator to clear them.</p>
+          ${briefEvidenceFields()}
+        </fieldset>
         <div class="brief-actions no-print">
           <button type="button" id="copy-brief" class="action-btn">Copy brief</button>
           <button type="button" id="print-brief" class="action-btn">Print / Save as PDF</button>
@@ -1396,6 +1436,7 @@ function renderApp(): void {
   document.querySelectorAll<HTMLButtonElement>('.sector-tab').forEach((button) => {
     button.addEventListener('click', () => {
       const key = button.dataset.sector as SectorKey;
+      if (selectedSector !== key) briefEvidence.clear();
       selectedSector = key;
       if (key !== 'custom') {
         migrationYears = SECTOR_PRESETS[key].migrationYears;
@@ -1456,6 +1497,7 @@ function renderApp(): void {
     dot.addEventListener('focus', show);
     dot.addEventListener('click', () => {
       const key = dot.dataset.matrixSector as keyof typeof SECTOR_PRESETS;
+      if (selectedSector !== key) briefEvidence.clear();
       selectedSector = key;
       migrationYears = SECTOR_PRESETS[key].migrationYears;
       sensitivityYears = SECTOR_PRESETS[key].sensitivityYears;
@@ -1469,6 +1511,14 @@ function renderApp(): void {
 
   const copyVerdictBtn = document.querySelector<HTMLButtonElement>('#copy-verdict');
   copyVerdictBtn?.addEventListener('click', () => copyToClipboard(verdictText(moscaForState()), copyVerdictBtn));
+
+  document.querySelectorAll<HTMLSelectElement>('[data-brief-evidence]').forEach(select => {
+    select.addEventListener('change', () => {
+      if (!evidenceStatuses.includes(select.value)) return;
+      briefEvidence.set(select.dataset.briefEvidence!, select.value);
+      setText('#brief-pre', briefText());
+    });
+  });
 
   const copyBriefBtn = document.querySelector<HTMLButtonElement>('#copy-brief');
   copyBriefBtn?.addEventListener('click', () => copyToClipboard(briefText(), copyBriefBtn));
@@ -1495,6 +1545,7 @@ function renderApp(): void {
   });
 
   document.querySelector<HTMLButtonElement>('#reset-calc')?.addEventListener('click', () => {
+    briefEvidence.clear();
     selectedSector = 'healthcare';
     migrationYears = SECTOR_PRESETS.healthcare.migrationYears;
     sensitivityYears = SECTOR_PRESETS.healthcare.sensitivityYears;

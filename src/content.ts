@@ -1,3 +1,5 @@
+import { CNSA_FAQ, FEDERAL_PQC_ORDER } from './timeline';
+
 // Static teaching content for the HNDL visualizer, kept out of main.ts so the
 // render/state logic there stays readable. Every factual claim carries a
 // confidence label and, where possible, a primary source.
@@ -54,12 +56,18 @@ export const SOURCES: SourceItem[] = [
     url: 'https://eprint.iacr.org/2015/1075',
   },
   {
-    claim: 'Governments have set hard PQC migration deadlines.',
+    claim: 'CNSA 2.0 has milestones for National Security Systems.',
     confidence: 'confirmed',
-    detail:
-      'NSA CNSA 2.0 expects new national-security systems to comply from 2027, and its per-category exclusive-use dates run 2030 (software/firmware signing, traditional networking equipment) through 2033 (browsers/servers and cloud services, operating systems, niche equipment, custom and legacy applications). 2035 is a different marker: NSA\'s stated goal that all NSS be quantum-resistant by then, in alignment with NSM-10 — not a CNSA 2.0 category deadline. June 2026 US executive orders direct federal agencies to migrate critical systems to PQC key establishment by 2030 and signatures by 2031.',
-    source: 'NSA, CNSA 2.0 and Quantum Computing FAQ v2.0 (April 2024); NSM-10; White House Presidential Actions (June 22, 2026)',
-    url: 'https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/',
+    detail: 'The October 2026 NSA FAQ identifies January 1, 2027 for new NSS acquisitions, December 31, 2030 for phasing out unsupported equipment and services, and December 31, 2031 for required use, subject to exceptions. NSA expects NSS to transition ahead of the overarching NSM-10 goal of 2035.',
+    source: CNSA_FAQ.label,
+    url: CNSA_FAQ.url,
+  },
+  {
+    claim: 'Federal high-impact systems and high-value assets have separate milestones.',
+    confidence: 'confirmed',
+    detail: 'Executive Order 14412 calls for PQC key establishment by December 31, 2030 and digital signatures by December 31, 2031 for these federal systems. Section 4(b) distinguishes this inventory and transition from National Security Systems.',
+    source: 'Executive Order 14412, June 22, 2026, section 4(b)',
+    url: FEDERAL_PQC_ORDER,
   },
   {
     claim: 'Quantum resource estimates are falling fast.',

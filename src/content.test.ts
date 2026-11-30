@@ -53,3 +53,17 @@ describe('timeline and threat model claims', () => {
     expect(THREAT_MODEL.find(item => item.label === 'Target')?.body).toContain('authenticates the exchange');
   });
 });
+
+describe('post-quantum migration milestones', () => {
+  it('keeps the October 2026 NSA milestones separate from the federal order', () => {
+    const nss = SOURCES.find(source => source.claim.includes('National Security Systems'))!;
+    const federal = SOURCES.find(source => source.claim.includes('high-impact systems'))!;
+    expect(nss.source).toContain('version 2.2');
+    expect(nss.url).toContain('2003071836');
+    expect(nss.detail).toMatch(/2027.*2030.*2031.*exceptions.*2035/);
+    expect(nss.detail).not.toContain('2033');
+    expect(federal.url).toContain('whitehouse.gov');
+    expect(federal.detail).toMatch(/key establishment.*2030.*signatures.*2031/);
+    expect(TIMELINE_EVENTS.find(event => event.year === 2027)?.sourceUrl).toBe(nss.url);
+  });
+});

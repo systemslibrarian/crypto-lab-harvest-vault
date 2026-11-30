@@ -1,9 +1,16 @@
+export const CNSA_FAQ = {
+  label: 'NSA gallery: October 2026 Update. FAQ: October 2026, version 2.2, Timeframe.',
+  url: 'https://www.nsa.gov/Press-Room/Digital-Media-Center/Document-Gallery/igphoto/2003071836/',
+};
+export const FEDERAL_PQC_ORDER = 'https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/';
+
 export interface TimelineEvent {
   year: number;
   label: string;
   description: string;
   category: 'harvest' | 'quantum-progress' | 'standard' | 'qday-estimate' | 'migration';
   source?: string;
+  sourceUrl?: string;
 }
 
 export const TIMELINE_EVENTS: TimelineEvent[] = [
@@ -31,7 +38,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     year: 2022,
-    label: 'NSA CNSA 2.0 mandated',
+    label: 'NSA announces CNSA 2.0',
     category: 'migration',
     description:
       'NSA announces the CNSA 2.0 suite and a phased transition timeline for national security systems — not an immediate cutover: software/firmware signing starts first, with new NSS acquisitions expected to be CNSA 2.0-compliant from January 1, 2027.',
@@ -84,11 +91,12 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     year: 2027,
-    label: 'NSA CNSA 2.0 deadline: new systems',
+    label: 'CNSA 2.0 for new NSS acquisitions',
     category: 'migration',
     description:
-      'From January 1, 2027 the NSA expects new national-security-system deployments to comply with CNSA 2.0 (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512).',
-    source: 'NSA, Post-Quantum Cybersecurity Resources / CNSA 2.0 (nsa.gov).',
+      'CNSSP 15 requires CNSA 2.0 for new National Security Systems (NSS) acquisitions from January 1, 2027. NSA expects new deployments to comply, subject to applicable profile exceptions. The FAQ gives December 31, 2030 for phasing out unsupported equipment and services and December 31, 2031 for required use, subject to exceptions.',
+    source: CNSA_FAQ.label,
+    sourceUrl: CNSA_FAQ.url,
   },
   {
     year: 2029,
@@ -106,11 +114,12 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     year: 2031,
-    label: 'US federal PQC migration deadline',
+    label: 'Federal high-impact systems and high-value assets',
     category: 'migration',
     description:
-      'The June 2026 executive order directs agencies to migrate their most critical systems to quantum-resistant key establishment by Dec 31, 2030 and digital signatures by Dec 31, 2031. Mosca\'s 2015 paper independently put a ~1/2 chance of RSA-2048 falling by 2031.',
-    source: 'White House EO (June 2026); Mosca, IACR ePrint 2015/1075.',
+      'Executive Order 14412 calls for key establishment by December 31, 2030 and digital signatures by December 31, 2031 for federal high-value assets and high-impact systems. Section 4(b) sets a separate scope from the NSS transition.',
+    source: 'Executive Order 14412, June 22, 2026, section 4(b).',
+    sourceUrl: FEDERAL_PQC_ORDER,
   },
   {
     year: 2033,
@@ -121,10 +130,10 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     year: 2035,
-    label: 'NSA goal: all NSS quantum-resistant (NSM-10 alignment)',
+    label: 'NSM-10 quantum-resistance goal',
     category: 'migration',
-    description:
-      'Not a CNSA 2.0 category deadline. CNSA 2.0\'s own exclusive-use dates complete earlier: 2030 for software/firmware signing and traditional networking equipment, 2033 for web browsers/servers and cloud services, operating systems, and niche equipment, with custom applications and legacy equipment to be updated or replaced by 2033. 2035 is the overarching goal for national security systems: "NSA intends that all NSS will be quantum-resistant by 2035, in accordance with the goal espoused in NSM-10." NSM-10 is the government-wide memorandum; NSA restates its target to match it. Data encrypted before then under classical crypto may still be retroactively compromised.',
-    source: 'NSA, CNSA 2.0 and Quantum Computing FAQ, Ver. 2.0 (April 2024); NSM-10 (May 2022).',
+    description: '2035 is the overarching NSM-10 goal. The October 2026 NSA FAQ expects NSS to move earlier and identifies the 2030 phase-out and 2031 use milestones, subject to exceptions.',
+    source: CNSA_FAQ.label,
+    sourceUrl: CNSA_FAQ.url,
   },
 ];

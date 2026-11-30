@@ -98,6 +98,14 @@ Capture a real handshake in the **Prove it** panel, deploy the PQC upgrade after
   these future breaches" ([NIST IR 8547, *Transition to Post-Quantum Cryptography Standards*, final, October 2026, §1 Introduction](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)).
   The same section says organizations "should treat the migration to PQC as a
   current operational priority."
+- **NSS and federal agency milestones have separate scopes.** The NSA
+  [gallery's October 2026 update](https://www.nsa.gov/Press-Room/Digital-Media-Center/Document-Gallery/igphoto/2003071836/)
+  links its FAQ, internally dated October 2026, version 2.2 (Timeframe,
+  pages 16–18). It identifies 2027 for new NSS acquisitions, 2030 for phase-out
+  of unsupported equipment and services, and 2031 for required use, subject
+  to exceptions. The overarching NSM-10 goal is 2035. [Executive Order 14412,
+  section 4(b)](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/)
+  covers federal high-impact systems and high-value assets separately.
 - **Operators are pulling deadlines forward** - Cloudflare moved up its internal
   Q-Day readiness target (full post-quantum security by 2029) following 2025-2026
   resource-estimate papers.
@@ -150,7 +158,11 @@ mitigations help, and a self-check.
 - **Interactive sector matrix**: click a dot to load that sector into the
   calculator; toggle Z = 4 / 8 / 12 to watch sectors cross between risk states.
 - **Copyable risk brief** (and Print / Save-as-PDF) summarizing your inputs,
-  verdict, schedule, and top three tailored actions.
+  verdict, schedule, and top three tailored actions. The optional evidence
+  checklist keeps self-reported inventory and validation evidence separate
+  from the exposure and readiness questions. See NIST NCCoE’s
+  [migration project](https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc)
+  for cryptographic discovery and interoperability context.
 - **Threat-model, protocol-example, and misconception** panels that keep the
   claim precise (the RSA/ECC handshake is the target; AES-256 is not broken).
 - **Evidence & Confidence** section: every major claim is labelled
