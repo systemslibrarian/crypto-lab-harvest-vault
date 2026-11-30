@@ -85,13 +85,13 @@ const STATES: State[] = [
     label: 'every disclosure open',
     drive: async (page) => {
       const summaries = page.locator('details > summary');
-      await expect(summaries).toHaveCount(18);
-      for (let i = 0; i < 18; i++) {
+      await expect(summaries).toHaveCount(19);
+      for (let i = 0; i < 19; i++) {
         await summaries.nth(i).click();
       }
-      await expect(page.locator('details[open]')).toHaveCount(18);
+      await expect(page.locator('details[open]')).toHaveCount(19);
       await expect(page.locator('.mitigation-card[open]')).toHaveCount(5);
-      await expect(page.locator('.evidence-item[open]')).toHaveCount(8);
+      await expect(page.locator('.evidence-item[open]')).toHaveCount(9);
       await expect(page.locator('.checkpoint[open] p').first()).toBeVisible();
       await expect(page.locator('.evidence-item[open] .small-note').first()).toContainText(
         'Source:'
@@ -109,10 +109,16 @@ const STATES: State[] = [
     // marker — which is a finding of its own, outside this gate's oracles.)
     label: 'timeline event selected',
     drive: async (page) => {
-      const label = 'US federal PQC migration deadline';
+      // Both of these moved when the CNSA 2.0 milestones were corrected: the
+      // 2031 event was relabelled from 'US federal PQC migration deadline' and
+      // its source went from 'White House EO (June 2026); Mosca, IACR ePrint
+      // 2015/1075.' to the precise order and section. The old label matched
+      // nothing, so this click waited out the full 300s timeout and took two
+      // a11y states down with it.
+      const label = 'Federal high-impact systems and high-value assets';
       await page.locator('.timeline-event', { hasText: label }).click();
       await expect(page.locator('#timeline-details h3')).toContainText(label);
-      await expect(page.locator('#timeline-details .small-note')).toContainText('IACR ePrint');
+      await expect(page.locator('#timeline-details .small-note')).toContainText('Executive Order 14412');
       await expect(page.locator('.timeline-event.active')).toHaveCount(1);
       await expect(page.locator('.timeline-list-event.active')).toContainText(label);
     },

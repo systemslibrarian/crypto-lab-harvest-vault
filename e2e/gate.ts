@@ -146,7 +146,13 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('.timeline-list-event')).toHaveCount(16);
   await expect(page.locator('.sector-tab')).toHaveCount(8);
   await expect(page.locator('.matrix-dot')).toHaveCount(7);
-  await expect(page.locator('details')).toHaveCount(18);
+  // Per class, not one total. A bare count reported only "18 vs 19" when the
+  // evidence list gained the federal high-impact / high-value asset item, which
+  // is the least useful thing it could say while failing all 13 a11y states.
+  await expect(page.locator('details.checkpoint')).toHaveCount(5);
+  await expect(page.locator('details.mitigation-card')).toHaveCount(5);
+  await expect(page.locator('details.evidence-item')).toHaveCount(9);
+  await expect(page.locator('details')).toHaveCount(19);
   // The reduced-motion renderings, specifically.
   await expect(page.locator('.act-static')).toBeVisible();
   await expect(page.locator('.counter-value')).toHaveText('~23 TB / second');
