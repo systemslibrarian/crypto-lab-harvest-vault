@@ -59,42 +59,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Schedule, evidence copy, and teaching arithmetic checks
-        if: steps.harvest-release.outputs.approved == 'true'
-        run: npm test -- src/mosca.test.ts src/content.test.ts src/lattice.test.ts
       - name: Build
         run: npm run build
 
       - name: Unit tests (vitest)
-        if: steps.harvest-release.outputs.approved != 'true'
         run: npm test
 
       - name: Install Playwright browser
-        if: steps.harvest-release.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: steps.harvest-release.outputs.approved != 'true'
         run: npm run test:a11y
 
-      - name: Install Chromium for the reviewed exercise
-        if: steps.harvest-release.outputs.approved == 'true'
-        run: npx playwright install chromium
-      - name: Check ordinary controls and accessibility
-        if: steps.harvest-release.outputs.approved == 'true'
-        run: npm run test:a11y -- schedule.spec.ts --workers=2 --retries=0
-      - name: Verify the reviewed production output
-        if: steps.harvest-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          9accbf5779a9388090dc30980ecd18379fe5c54563d309a91898403b0c09dd55  dist/assets/index-BXqd9UPy.css
-          73a0787957ae6d78d1c4ef647e01b357c31c755a128405a9511495a57dea9a47  dist/assets/index-ChjJMIUV.js
-          013f44ba1d6d457f0b0b945f25306e8b99e459cf5ce989eb2115c4b52f8df8e0  dist/favicon.svg
-          d9d9762e2ee71dbc73d4f5f012b88a15db3d7529ca979d4200140c7c88dc7a12  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
