@@ -22,6 +22,24 @@ test('the lesson scopes collection, the classroom model and the planning brief',
   await expect(page.locator('#brief-pre')).toContainText('severity bands are teaching heuristics');
 });
 
+test('the opening, narration and protocol cards state the limits of the scenario', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await expect(page.locator('#threat')).toContainText('would need to record and retain the traffic');
+  await expect(page.locator('#threat')).toContainText('depends on the adversary’s access');
+  await expect(page.locator('#threat')).toContainText('does not reveal past session keys');
+  await expect(page.getByRole('img', { name: /Hypothetical three-act scenario/ })).toHaveAttribute(
+    'aria-label', /could read it if they can recover its session keys/,
+  );
+  await expect(page.locator('.counter-box')).toContainText('Assumed input rate');
+  await expect(page.locator('#protocols')).toContainText('encrypts a premaster secret');
+  await expect(page.locator('#protocols')).toContainText('actually negotiate the profile');
+  const scan = await new AxeBuilder({ page }).include('#threat').include('#protocols')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
+
 test('evidence stays separate from the schedule and the NSA citation identifies the revision', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./?x=6&y=4&z=10');

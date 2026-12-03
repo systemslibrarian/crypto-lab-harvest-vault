@@ -288,7 +288,7 @@ function createEvidence(): string {
 type SectorKey = keyof typeof SECTOR_PRESETS | 'custom';
 
 const CURRENT_YEAR = 2026;
-const TRAFFIC_TB_PER_SECOND = 23;
+const ILLUSTRATIVE_TB_PER_SECOND = 23;
 
 const sectorOrder: SectorKey[] = [
   'government',
@@ -469,15 +469,15 @@ function createActStrip(): string {
     .join('');
 
   return `
-    <div class="act-strip" role="img" aria-label="Three-act HNDL attack: Act 1, encrypted traffic is copied and stored today. Act 2, it waits in storage for years. Act 3, at Q-Day a quantum computer recovers the keys and every stored message becomes readable.">
+    <div class="act-strip" role="img" aria-label="Hypothetical three-act scenario: an adversary copies and stores a session. Years later a sufficiently capable quantum attacker could read it if they can recover its session keys.">
       <div class="act-card act-1">
-        <h3>ACT 1 · HARVEST <span class="act-when">2026 — happening now</span></h3>
+        <h3>ACT 1 · HARVEST <span class="act-when">possible today</span></h3>
         <div class="scene scene-harvest">
-          <div class="node">${ICON.doc}<span>your traffic</span></div>
+          <div class="node">${ICON.doc}<span>example traffic</span></div>
           <div class="wire" aria-hidden="true">${packets}</div>
           <div class="node">${ICON.drive}<span>adversary store</span></div>
         </div>
-        <p class="act-cap">Encrypted packets are copied off the wire and stored. Unreadable today — kept anyway.</p>
+        <p class="act-cap">In this scenario, an adversary copies encrypted packets and retains the recording.</p>
       </div>
 
       <div class="act-card act-2">
@@ -486,7 +486,7 @@ function createActStrip(): string {
           <div class="vault" aria-hidden="true">${vaultChips}</div>
           <div class="year-ticker" aria-hidden="true"><div class="year-reel">${years}</div></div>
         </div>
-        <p class="act-cap">The ciphertext sits in storage. The lock holds — but waiting costs the attacker nothing.</p>
+        <p class="act-cap">The ciphertext stays in storage while the attacker waits for a new capability.</p>
       </div>
 
       <div class="act-card act-3">
@@ -498,7 +498,7 @@ function createActStrip(): string {
             <span class="reveal"><span class="cipher">●●●●●●●●</span><span class="plain">PLAINTEXT</span></span>
           </div>
         </div>
-        <p class="act-cap">Shor's algorithm recovers the keys. Every harvested message — yours included — becomes readable at once.</p>
+        <p class="act-cap">If a sufficiently capable quantum attacker breaks the recorded key establishment and recovers the session keys, the session could become readable.</p>
       </div>
 
       <div class="act-static" aria-hidden="true">
@@ -506,7 +506,7 @@ function createActStrip(): string {
         <span class="arrow">→</span>
         <span class="step"><strong>2 · WAIT</strong><span>years in storage</span></span>
         <span class="arrow">→</span>
-        <span class="step"><strong>3 · DECRYPT</strong><span>readable at Q-Day</span></span>
+        <span class="step"><strong>3 · DECRYPT</strong><span>if the keys are recovered</span></span>
       </div>
     </div>
   `;
@@ -1023,7 +1023,7 @@ function briefText(): string {
     `  Y  migration time .............. ${m.Y} years`,
     `  Z  Q-Day estimate .............. ${m.Z} years (~${m.dataExposureYear})`,
     ``,
-    `MOSCA'S THEOREM`,
+    `MOSCA’S PLANNING INEQUALITY`,
     `  X + Y = ${m.XplusY}   vs   Z = ${m.Z}   =>   ${m.XplusY} ${sign} ${m.Z}`,
     `  VERDICT: ${m.atRisk ? 'AT RISK' : 'NOT AT RISK'} (${m.riskLevel.toUpperCase()})`,
     ``,
@@ -1155,19 +1155,19 @@ function renderApp(): void {
       <header class="cl-hero">
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">Harvest Now, Decrypt Later</h1>
-          <p class="cl-hero-sub">HNDL threat model · Mosca's Theorem (X + Y &gt; Z)</p>
+          <p class="cl-hero-sub">HNDL threat model · Mosca’s planning inequality (X + Y &gt; Z)</p>
           <p class="cl-hero-desc">Model your own X + Y &gt; Z risk with live sliders, watch the three-act harvest-wait-decrypt timeline, and read a sector risk matrix that shows when data outlives Q-Day.</p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">RSA/ECC traffic captured today can be decrypted retroactively once quantum computers arrive. Anything with a long secrecy lifetime — health, legal, government, patron records — may already be sitting in an adversary's store, waiting for Q-Day.</p>
+          <p class="cl-hero-why-text">A recording can outlast its encryption. If a future attacker can recover the session keys while the contents are still sensitive, that old recording could expose the data.</p>
         </aside>
       </header>
       ${createProgressNav()}
       <section class="panel hero-panel" id="threat">
-        <h2 class="hero-headline">The breach has already happened.<br/>You just don't know it yet.</h2>
-        <p class="lead">Adversaries are collecting your encrypted communications today. RSA and ECC cannot be broken now - but they will be. When quantum computers arrive, every stored ciphertext becomes readable.</p>
-        <p class="lead">This is Harvest Now, Decrypt Later. It is not a future threat. It is a present collection strategy.</p>
+        <h2 class="hero-headline">When could a recording become readable?</h2>
+        <p class="lead">Harvest now, decrypt later is a planning scenario. An adversary would need to record and retain the traffic and later defeat its key establishment. Whether any particular session was recorded depends on the adversary’s access.</p>
+        <p class="lead">Key establishment protects confidentiality. A broken signature key threatens authentication and can enable forgery. That alone does not reveal past session keys.</p>
 
         ${createActStrip()}
 
@@ -1175,15 +1175,14 @@ function renderApp(): void {
           <p class="counter-caption">Illustrative scale figure ${confidenceBadge('illustrative')}</p>
           ${
             prefersReducedMotion
-              ? `<p>RSA/ECC-encrypted traffic harvestable worldwide, roughly, every second:</p>
-          <p class="counter-value">~${TRAFFIC_TB_PER_SECOND} TB / second</p>`
-              : `<p>Data encrypted with RSA/ECC since this page loaded (illustrative rate):</p>
+              ? `<p>Assumed input rate in this example:</p>
+          <p class="counter-value">~${ILLUSTRATIVE_TB_PER_SECOND} TB / second</p>`
+              : `<p>Example volume at ${ILLUSTRATIVE_TB_PER_SECOND} TB per second since this page loaded:</p>
           <p class="counter-value"><span id="traffic-counter">${storageCounterTb.toLocaleString('en-US', {
             maximumFractionDigits: 0,
           })}</span> TB</p>`
           }
-          <p>Illustrative storage cost for a nation-state actor: $0.002</p>
-          <p class="small-note">Order-of-magnitude estimate, not a measurement: global internet traffic ~5 Exabytes/day, RSA/ECC ~40% of HTTPS. It conveys scale, not any specific actor's real collection rate.</p>
+          <p class="small-note">The rate is chosen for illustration. The counter has no access to real traffic, collection rates, or storage prices.</p>
         </div>
       </section>
 
@@ -1195,7 +1194,7 @@ function renderApp(): void {
 
       <section class="panel breaks-panel" id="whatbreaks">
         <h2>WHAT QUANTUM BREAKS — AND WHAT IT DOESN'T</h2>
-        <p class="lead">The harvest does not attack the cipher protecting your session. It attacks the <strong>handshake</strong> that established the session key. Break the handshake, recover the key, read everything underneath. That is why "we use AES-256" is not an answer.</p>
+          <p class="lead">This scenario targets the <strong>key establishment</strong> that produced the keys protecting the recorded session. Even strong symmetric encryption cannot protect that recording once the attacker has its session keys.</p>
         <div class="breaks-grid">
           <article class="breaks-col broken">
             <h3>BROKEN — by Shor's algorithm</h3>
@@ -1208,14 +1207,14 @@ function renderApp(): void {
             <p class="breaks-foot">Breaking key establishment can expose a recorded session. Breaking a signing key threatens authentication and can enable future forgeries.</p>
           </article>
           <article class="breaks-col safe">
-            <h3>SURVIVES — only dented by Grover</h3>
-            <p class="breaks-sub">Symmetric crypto &amp; hashes. Quadratic speedup only — answered by doubling the key.</p>
+            <h3>Symmetric ciphers and hash functions</h3>
+            <p class="breaks-sub">Quantum cost depends on the primitive, attack goal and resource assumptions.</p>
             <ul>
-              <li>AES-256 <span>→ 128-bit security. Safe.</span></li>
-              <li>SHA-256 / SHA-512 <span>→ still collision-resistant</span></li>
-              <li>ChaCha20-Poly1305 <span>→ symmetric, safe</span></li>
+              <li>AES-256 <span>ideal key search takes on the order of 2¹²⁸ quantum queries</span></li>
+              <li>SHA-256 / SHA-512 <span>preimage and collision resistance are distinct</span></li>
+              <li>ChaCha20-Poly1305 <span>security also depends on how its key is established</span></li>
             </ul>
-            <p class="breaks-foot">Grover halves the bits of security, not the data. AES-256 lands at 128-bit — still out of reach.</p>
+            <p class="breaks-foot">An ideal query count leaves out the cost of running a query and the resources needed to sustain the computation. See the <a href="https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs">NIST PQC FAQ</a> for current AES guidance.</p>
           </article>
         </div>
         <p class="breaks-note small-note">A recorded session is exposed if its key establishment can be broken and the session key recovered. A future ability to forge signatures does not by itself reveal those session keys. See <strong>crypto-lab-grover</strong> for the symmetric story and <strong>crypto-lab-shor</strong> for the attack itself.</p>
@@ -1231,7 +1230,7 @@ function renderApp(): void {
         <div class="protocol-grid">${createProtocolExamples()}</div>
         ${checkpoint(
           'does TLS 1.3 forward secrecy (ECDHE) survive harvesting?',
-          'Not against HNDL. ECDHE protects against a future server-key compromise, but the ephemeral handshake is in the captured transcript and falls to Shor. Hybrid X25519+ML-KEM is what survives.',
+          'Classical ECDHE protects against a later compromise of the server’s long-term key. A sufficiently capable quantum attacker could still solve the ephemeral exchange from a recording. Suitable post-quantum key establishment has to be in the original session.',
         )}
       </section>
 
@@ -1265,7 +1264,7 @@ function renderApp(): void {
 
         <div class="harvest-bar-wrap">
           <h3>Harvested Data Accumulation</h3>
-          <div class="harvest-bar" id="harvest-bar" role="img" aria-label="Encrypted data accumulating from 2013, through the harvest happening now, into the window where it becomes decryptable at Q-Day">${harvestBarInner(qDayYearAbsolute)}</div>
+          <div class="harvest-bar" id="harvest-bar" role="img" aria-label="Illustrative accumulation of recorded encrypted traffic before an assumed Q-Day">${harvestBarInner(qDayYearAbsolute)}</div>
         </div>
         ${checkpoint(
           'can deploying PQC today protect traffic captured last year?',
@@ -1276,7 +1275,7 @@ function renderApp(): void {
       ${createCaptureSection()}
 
       <section class="panel calculator-panel" id="mosca">
-        <h2>MOSCA'S THEOREM: X + Y &gt; Z</h2>
+        <h2>MOSCA’S PLANNING INEQUALITY: X + Y &gt; Z</h2>
         <div class="sector-tabs" role="group" aria-label="Sector selector">${createSectorTabs()}</div>
 
         <div class="sliders">
@@ -1576,7 +1575,7 @@ window.addEventListener('resize', syncHeaderOffset);
 // not running it at all — the markup shows a static rate instead (see counter-box).
 if (!prefersReducedMotion) {
   setInterval(() => {
-    storageCounterTb += TRAFFIC_TB_PER_SECOND;
+    storageCounterTb += ILLUSTRATIVE_TB_PER_SECOND;
     const counter = document.querySelector<HTMLElement>('#traffic-counter');
     if (counter) {
       counter.textContent = storageCounterTb.toLocaleString('en-US', {

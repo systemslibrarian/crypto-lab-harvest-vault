@@ -22,7 +22,7 @@ because the lattice half of the key was never on the wire.
 The planner estimates exposure under its assumptions. Whether any session
 was recorded depends on the adversary’s access and retention.
 
-Features Mosca's Theorem (X + Y > Z) as an interactive risk calculator
+Features Mosca’s planning inequality (X + Y > Z) as an interactive risk calculator
 with sector-specific presets, an interactive HNDL timeline from 2013
 through illustrative Q-Day planning scenarios, and a sector risk matrix across
 healthcare, government, finance, legal, library, and enterprise.
@@ -72,10 +72,12 @@ Capture a real handshake in the **Prove it** panel, deploy the PQC upgrade after
   The [2025 Global Risk Institute and evolutionQ survey](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)
   reports probability ranges over 10- and 15-year horizons. Hold X and Y fixed
   and vary Z to see when X + Y exceeds the available time.
-- **Symmetric crypto is NOT the threat.** AES-256 and SHA-512 are safe
-  against Grover's quadratic speedup. The HNDL threat targets RSA and ECC
-  key exchange - the handshake that establishes the session, not the
-  session itself. See crypto-lab-grover for the symmetric story.
+- **Key establishment determines this exposure.** A recording is at risk if
+  the attacker can recover the session keys. A signature compromise alone can
+  enable forgery without revealing past session keys. For AES-256, roughly
+  2¹²⁸ ideal quantum queries is a key-search estimate. It is not a physical
+  resource estimate or a claim about hash collision resistance. See the
+  [NIST PQC FAQ](https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs).
 - **The Prove it panel is toy-scale, and says so on the page.** 24-bit DH is
   brute-forceable in a browser; 2048-bit DH is not, which is the whole reason
   Shor's algorithm matters (it does not search — it finds the period). The
@@ -83,9 +85,9 @@ Capture a real handshake in the **Prove it** panel, deploy the PQC upgrade after
   construction. FIPS 203 standardizes a distinct Module-LWE-based KEM.
   The browser illustrates that changing future protection leaves earlier
   captures unchanged. It provides no production-hybrid security assurance.
-- **The storage counter is illustrative.** ~23 TB/second of RSA/ECC
-  traffic is an order-of-magnitude estimate. Nation-state storage costs
-  are real but the exact collection rate is unknown.
+- **The storage counter is illustrative.** The assumed 23 TB/second illustrates
+  accumulation in a classroom scenario. The lesson does not measure global
+  traffic, an actor’s collection or storage prices.
 
 ## Real-World Usage
 

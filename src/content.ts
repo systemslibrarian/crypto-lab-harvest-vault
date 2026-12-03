@@ -18,7 +18,7 @@ export const CONFIDENCE_BLURB: Record<Confidence, string> = {
   confirmed: 'Documented, present-day fact.',
   standardized: 'Published standard or official mandate.',
   estimate: 'Forecast or resource estimate — a range, not a date.',
-  illustrative: 'Order-of-magnitude figure for scale, not a measurement.',
+  illustrative: 'Teaching example with stated assumptions.',
   recommendation: 'Guidance / good practice, not a claim of fact.',
 };
 
@@ -98,8 +98,8 @@ export const SOURCES: SourceItem[] = [
     claim: 'The TB/second storage counter is illustrative.',
     confidence: 'illustrative',
     detail:
-      'The live counter (~23 TB/s of RSA/ECC traffic) is an order-of-magnitude figure derived from public traffic estimates (~5 EB/day, ~40% HTTPS). It conveys scale; it is not a measurement of any specific actor.',
-    source: 'Educational estimate (see footnote on the counter)',
+      'The counter uses an assumed rate of 23 TB/s to illustrate accumulation. It has no measurement of online traffic or of anyone’s collection.',
+    source: 'Classroom scenario (see note on the counter)',
   },
 ];
 
@@ -328,7 +328,7 @@ export const PROTOCOL_EXAMPLES: ProtocolExample[] = [
     name: 'TLS with classical RSA key exchange',
     verdict: 'vulnerable',
     verdictLabel: 'Most exposed',
-    body: 'The session key is encrypted to the server’s RSA key inside the captured transcript. Recover that RSA key at Q-Day and every stored session decrypts. No forward secrecy.',
+    body: 'In legacy TLS RSA key transport, the client encrypts a premaster secret to the server’s RSA public key. A recording with the handshake and encrypted traffic could be decrypted if the RSA private key is later recovered and the session keys can be derived.',
   },
   {
     name: 'TLS 1.3 with ECDHE (classical forward secrecy)',
@@ -340,12 +340,12 @@ export const PROTOCOL_EXAMPLES: ProtocolExample[] = [
     name: 'TLS 1.3 with hybrid X25519 + ML-KEM',
     verdict: 'strong',
     verdictLabel: 'Migration path',
-    body: 'The attacker must defeat BOTH the classical (X25519) and post-quantum (ML-KEM) components of the same handshake. This is the practical defense for traffic sent from the day it is deployed onward.',
+    body: 'A properly designed hybrid profile aims to protect confidentiality if either component remains secure. The protection applies to sessions that actually negotiate the profile. Authentication and fallback policy have separate requirements.',
   },
   {
     name: 'Stored files encrypted with AES-256',
     verdict: 'different',
     verdictLabel: 'Different threat',
-    body: 'This is not the HNDL handshake problem. AES-256 faces only Grover’s quadratic speedup (~128-bit effective security) and remains safe. The risk returns only if the AES key was itself wrapped by a quantum-vulnerable public-key scheme.',
+    body: 'For a securely generated AES-256 key, ideal Grover key search takes on the order of 2¹²⁸ quantum queries. How that key was derived, wrapped, stored or shared still affects whether a future attacker can read the file.',
   },
 ];
