@@ -133,6 +133,18 @@ describe('explanation text stays consistent with the verdict', () => {
     expect(r.explanation).toContain(`${r.riskMargin} year`);
   });
 
+  it('assigns the positive margin to the last data protected during migration', () => {
+    const r = compute({ migrationYears: 5, sensitivityYears: 6, qDayYears: 10 });
+    expect(r.riskMargin).toBe(1);
+    expect(r.explanation).toContain('last data protected during migration stays sensitive 1 year');
+  });
+
+  it('states the equality case without implying a positive buffer', () => {
+    const r = compute({ migrationYears: 4, sensitivityYears: 6, qDayYears: 10 });
+    expect(r.explanation).toContain('zero spare years');
+    expect(r.explanation).not.toContain('below');
+  });
+
   it('does not say "At risk" when safe', () => {
     const r = compute({ migrationYears: 2, sensitivityYears: 3, qDayYears: 15 });
     expect(r.atRisk).toBe(false);

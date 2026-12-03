@@ -46,3 +46,28 @@ test('evidence stays separate from the schedule and the NSA citation identifies 
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('the footer and source card scope the classroom forecast', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=6&y=5&z=10');
+  const footer = page.locator('.lab-scope');
+  await expect(footer).toContainText('recorded and retained');
+  await expect(footer).toContainText('synthetic session');
+  const sourceCard = page.locator('.evidence-item').filter({ hasText: 'Mosca’s inequality' });
+  await sourceCard.locator('summary').press('Enter');
+  const moscaSource = sourceCard.getByRole('link', { name: /Michele Mosca, IEEE/ });
+  await expect(moscaSource).toHaveAttribute('href', 'https://doi.org/10.1109/MSP.2018.3761723');
+  await expect(sourceCard).toContainText('Illustrative');
+  const verdict = page.locator('article.verdict');
+  await expect(verdict).toContainText('Latest start to finish migration by Q-Day: 2031');
+  await expect(verdict).toContainText('Latest start for the last classical data to age out by Q-Day: 2025');
+  await expect(verdict).toContainText('1 year(s) past Q-Day');
+  await expect(verdict).not.toContainText('data encrypted today alone outlives');
+
+  const axe = await new AxeBuilder({ page })
+    .include('.lab-scope')
+    .include('article.verdict')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(axe.violations).toEqual([]);
+});

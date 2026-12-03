@@ -1399,12 +1399,12 @@ function renderApp(): void {
 
     <footer>
       <p class="lab-scope"><strong>What this lab is for, and what its companion is for.</strong>
-        Two labs here work the same theorem, deliberately. <em>This</em> one is the threat lab:
-        it argues that harvested traffic is already lost, and then proves the mechanism by
-        capturing a live handshake in your browser and breaking it after the fact. Its output is
-        a verdict about <em>your</em> data —
+        This lab models how encrypted traffic may be exposed if it was recorded and retained,
+        still has sensitive contents, and used quantum-vulnerable key establishment. The browser
+        exercise uses a synthetic session. The calendar is a planning scenario based on the
+        inputs you enter.
         <a href="https://systemslibrarian.github.io/crypto-lab-harvest-timeline/" target="_blank" rel="noopener">crypto-lab-harvest-timeline</a>
-        is the planning lab: it takes a fleet of systems with different shelf lives and migration
+        is the companion planning lab: it takes a fleet of systems with different shelf lives and migration
         costs and projects which of them cross Q-Day unprotected, and what each year of delay adds.
         Read this one to understand the threat; read that one to schedule against it.</p>
       <p>Related demos:

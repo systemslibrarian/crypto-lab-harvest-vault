@@ -108,10 +108,14 @@ function buildExplanation(
   Z: number,
 ): string {
   if (atRisk) {
-    return `At risk: X + Y = ${XplusY} is greater than Z = ${Z}. Data encrypted today is likely still sensitive ${riskMargin} year(s) after Q-Day.`;
+    return `At risk: X + Y = ${XplusY} is greater than Z = ${Z}. The last data protected during migration stays sensitive ${riskMargin} year(s) past the modeled Q-Day.`;
   }
 
-  const yearsBuffer = Math.abs(riskMargin);
+  if (riskMargin === 0) {
+    return `X + Y = Z = ${Z}. The last data protected during migration reaches the end of its shelf life at the modeled Q-Day, with zero spare years.`;
+  }
+
+  const yearsBuffer = -riskMargin;
   if (yearsBuffer <= 5) {
     return `Low buffer: X + Y = ${XplusY} is only ${yearsBuffer} year(s) below Z = ${Z}. Any delay could move this into at-risk territory.`;
   }

@@ -48,12 +48,12 @@ export const SOURCES: SourceItem[] = [
     url: 'https://csrc.nist.gov/projects/post-quantum-cryptography',
   },
   {
-    claim: "Mosca's theorem (X + Y > Z) frames the urgency.",
-    confidence: 'standardized',
+    claim: "Mosca’s inequality (X + Y > Z) helps assess migration timing.",
+    confidence: 'illustrative',
     detail:
-      'Michele Mosca formalized the risk condition and estimated roughly a 1-in-2 chance of RSA-2048 falling by 2031.',
-    source: 'Mosca, "Cybersecurity in an era with quantum computers" (IACR ePrint 2015/1075)',
-    url: 'https://eprint.iacr.org/2015/1075',
+      'The planning model compares data shelf life plus migration time with a hypothetical time to quantum capability. It provides a schedule test for those inputs, without forecasting a date.',
+    source: 'Michele Mosca, IEEE Security & Privacy 16(5), 2018, pp. 38–41',
+    url: 'https://doi.org/10.1109/MSP.2018.3761723',
   },
   {
     claim: 'CNSA 2.0 has milestones for National Security Systems.',
