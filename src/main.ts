@@ -944,11 +944,11 @@ function harvestBarInner(qDayYearAbsolute: number): string {
   const total = Math.max(horizon - timelineMin, 1);
   const pastPct = ((CURRENT_YEAR - timelineMin) / total) * 100;
   const nowPct = ((qDayYearAbsolute - CURRENT_YEAR) / total) * 100;
-  const decryptPct = ((horizon - qDayYearAbsolute) / total) * 100;
+  const afterPct = ((horizon - qDayYearAbsolute) / total) * 100;
   return `
-    <div class="harvested-past" style="width:${Math.max(pastPct, 0)}%">already harvested</div>
-    <div class="harvested-now" style="width:${Math.max(nowPct, 0)}%">being harvested now</div>
-    <div class="harvested-qday" style="width:${Math.max(decryptPct, 0)}%">decryptable at Q-Day</div>
+    <div class="harvested-past" style="width:${Math.max(pastPct, 0)}%">Past</div>
+    <div class="harvested-now" style="width:${Math.max(nowPct, 0)}%">Before Q-Day</div>
+    <div class="harvested-qday" style="width:${Math.max(afterPct, 0)}%">After Q-Day</div>
   `;
 }
 
@@ -1263,8 +1263,9 @@ function renderApp(): void {
         </article>
 
         <div class="harvest-bar-wrap">
-          <h3>Harvested Data Accumulation</h3>
-          <div class="harvest-bar" id="harvest-bar" role="img" aria-label="Illustrative accumulation of recorded encrypted traffic before an assumed Q-Day">${harvestBarInner(qDayYearAbsolute)}</div>
+          <h3>Modeled time periods</h3>
+          <p class="small-note">Bar widths represent years. The scenario assumes an adversary can record traffic before Q-Day. Decryption afterward depends on which session keys the adversary can recover.</p>
+          <div class="harvest-bar" id="harvest-bar" role="img" aria-label="Elapsed years before today, from today to Q-Day, and after Q-Day">${harvestBarInner(qDayYearAbsolute)}</div>
         </div>
         ${checkpoint(
           'can deploying PQC today protect traffic captured last year?',
