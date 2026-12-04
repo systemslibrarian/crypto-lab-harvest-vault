@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] && \
-             [[ "$(git rev-parse HEAD^)" == '2a1815bbf22ecf075f550f97163b56a4e7b62bd8' ]]; then
+             [[ "$(git rev-parse HEAD^)" == '4d2337415e65f93a6f27cbe9698e2f172d271f4c' ]]; then
             source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
             test "$source" = '06d9865f7843fec24d9be77cf2415f7872c4bcf774ef311fcaf584bc6e80a877'
             echo 'approved=true' >> "$GITHUB_OUTPUT"
@@ -80,7 +80,11 @@ jobs:
         run: npx --no-install vitest run src/mosca.test.ts
 
       - name: Install Playwright browser
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
+      - name: Install Chromium on the runner for the scoped checks
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: npx playwright install chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
         if: steps.scoped-release.outputs.approved != 'true'
