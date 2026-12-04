@@ -312,7 +312,7 @@ export const QUIZ: QuizQuestion[] = [
       'Neither — AES-256 protects both',
     ],
     correct: 0,
-    explain: 'Both are at risk (X + Y > Z), but Org A’s exposure past Q-Day is smaller (33 vs 39) and its window closes years earlier. Cutting migration time (Y) is a real lever.',
+    explain: 'Both are at risk. Org A’s planning margin is 30 + 3 − 10 = 23 years, and Org B’s is 30 + 9 − 10 = 29 years. If the old system stays in use until migration finishes, Org A stops adding records to that system six years sooner.',
   },
 ];
 

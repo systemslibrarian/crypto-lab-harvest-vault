@@ -21,3 +21,14 @@ for (const width of [1280, 390, 320]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
+
+test('migration quiz subtracts the Q-Day estimate from both timelines', async ({ page }) => {
+  await page.goto('.');
+  const question = page.locator('.quiz-q').filter({ hasText: 'Org A finishes migration' });
+  await question.getByRole('button', { name: /Org A —/ }).click();
+  const explanation = question.locator('.quiz-explain.good');
+  await expect(explanation).toContainText('30 + 3 − 10 = 23 years');
+  await expect(explanation).toContainText('30 + 9 − 10 = 29 years');
+  await page.getByRole('button', { name: 'Reset quiz' }).click();
+  await expect(question.locator('.quiz-explain')).toHaveCount(0);
+});
