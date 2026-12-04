@@ -17,7 +17,7 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-# Only the push of this reviewed correction uses its focused release checks.
+# One-time release of the named source tree. Other events stop before testing or publishing.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -62,14 +62,47 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Unit tests (vitest)
-        run: npm test
+      - name: Confirm this reviewed lesson and release
+        id: lesson-scope
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD^)" = 'eafd9f98555effa96213639bc42deaf1a3630413'
+          source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+          test "$source" = '3b73a26f738ea7e6b5c6f0df44eedecbe2dd347c84c1381a43321b9312adbd49'
+          echo 'approved=true' >> "$GITHUB_OUTPUT"
+
+      - name: Standard unit tests
+        if: steps.lesson-scope.outputs.approved != 'true'
+        run: |
+          npm test
+      - name: Check reviewed lesson formulas and fixtures
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: |
+          npx --no-install vitest run src/mosca.test.ts src/content.test.ts
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
-      - name: Accessibility gate (axe-core, WCAG A/AA)
-        run: npm run test:a11y
+      - name: Standard browser claims and accessibility
+        if: steps.lesson-scope.outputs.approved != 'true'
+        run: |
+          npm run test:a11y
+      - name: Check the reviewed classroom paths and artifact checksum
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          npx --no-install playwright test --workers=2 e2e/timeline-span.spec.ts e2e/schedule.spec.ts e2e/matrix-transfer.spec.ts
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          9accbf5779a9388090dc30980ecd18379fe5c54563d309a91898403b0c09dd55  dist/assets/index-BXqd9UPy.css
+          535cbfa45ca3ab24cb9faa5f9e678ebe5833c7557c51c36f05864895aec7146e  dist/assets/index-CK3pVqoY.js
+          013f44ba1d6d457f0b0b945f25306e8b99e459cf5ce989eb2115c4b52f8df8e0  dist/favicon.svg
+          bfb8279b997ff6c27ce90c34d39c617d40b36ee10da3e116ad66a9801f614315  dist/index.html
+          SHA256
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

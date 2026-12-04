@@ -168,18 +168,18 @@ const STATES: State[] = [
     // palette, all three scenario chips flip to `ok`, the custom tab
     // activates, and the brief regenerates — the entire not-at-risk rendering,
     // which the at-risk defaults never paint.
-    label: 'calculator safe / green verdict',
+    label: 'calculator positive buffer / green verdict',
     drive: async (page) => {
       await page.locator('#x-slider').press('Home');
       await page.locator('#y-slider').press('Home');
       await page.locator('#z-slider').press('End');
       await expect(page.locator('.verdict.safe .verdict-line')).toContainText(
-        'NOT AT RISK - SAFE'
+        'Buffer in this scenario'
       );
       await expect(page.locator('.scenario-chip.ok')).toHaveCount(3);
       await expect(page.locator('.scenario-chip.at-risk')).toHaveCount(0);
       await expect(page.locator('.sector-tab[data-sector="custom"]')).toHaveClass(/active/);
-      await expect(page.locator('#brief-pre')).toContainText('NOT AT RISK (SAFE)');
+      await expect(page.locator('#brief-pre')).toContainText('Buffer in this scenario');
     },
   },
   {

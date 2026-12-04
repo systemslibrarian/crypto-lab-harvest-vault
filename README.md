@@ -19,7 +19,7 @@ capture and the recorded session still comes back byte-identical; deploy it
 *before* and the same attacker solves the same discrete log and still fails,
 because the lattice half of the key was never on the wire.
 
-The planner estimates exposure under its assumptions. Whether any session
+The planner estimates a confidentiality schedule under its assumptions. Sector presets and color bands are classroom examples. A zero-year buffer means the confidentiality lifetime ends at the assumed Q-Day. Whether any session
 was recorded depends on the adversary’s access and retention.
 
 Features Mosca’s planning inequality (X + Y > Z) as an interactive risk calculator
@@ -136,7 +136,7 @@ npm run dev
 
 ## Related Demos
 
-- [crypto-lab-harvest-timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) — the companion HNDL timeline and PQC-migration planner. **These two labs share a theorem on purpose.** This one is the *threat* lab: it argues the harvest is already happening, proves the retroactivity mechanism by capturing and breaking a live handshake, and produces a verdict about your data. That one is the *planning* lab: it takes a fleet of systems with different shelf lives and migration costs, projects which cross Q-Day unprotected, and prices each year of delay.
+- [crypto-lab-harvest-timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) — the companion HNDL timeline and PQC-migration planner. **These two labs share a theorem on purpose.** This one is the *threat* lab: it illustrates why replacing key establishment for future sessions cannot protect earlier captures and calculates a schedule for the selected inputs. That one is the *planning* lab: it takes a fleet of systems with different shelf lives and migration costs, projects which cross Q-Day unprotected, and prices each year of delay.
 - [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — Shor's algorithm, the quantum attack that makes Q-Day real.
 - [crypto-lab-grover](https://systemslibrarian.github.io/crypto-lab-grover/) — the symmetric-key side of the quantum story (why AES-256 survives).
 - [crypto-lab-pq-rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) — planning and rotating to post-quantum key material.

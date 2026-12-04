@@ -236,7 +236,7 @@ function createMatrixDots(): string {
         { migrationYears: preset.migrationYears, sensitivityYears: preset.sensitivityYears, qDayYears: matrixZ },
         CURRENT_YEAR,
       );
-      return `<button class="matrix-dot ${risk.riskLevel}" style="left:${x}%;bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${preset.label}: ${risk.atRisk ? 'at risk' : 'not at risk'} at Z=${matrixZ}. Activate to load this sector and Q-Day into the calculator.">${preset.label}</button>`;
+      return `<button class="matrix-dot ${risk.riskLevel}" style="left:${x}%;bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${preset.label}: ${scenarioVerdict(risk)} at Z=${matrixZ}. Activate to load this sector and Q-Day into the calculator.">${preset.label}</button>`;
     })
     .join('');
 }
@@ -264,7 +264,7 @@ function createScenarioStrip(): string {
     return `
       <div class="scenario-chip ${m.atRisk ? 'at-risk' : 'ok'}">
         <span class="sc-label">${s.label} · Q-Day ${s.year}</span>
-        <span class="sc-verdict">${m.atRisk ? 'AT RISK' : 'NOT AT RISK'}</span>
+        <span class="sc-verdict">${scenarioVerdict(m)}</span>
         <span class="sc-math">X+Y=${m.XplusY} vs Z=${m.Z}</span>
         <span class="small-note">${s.note}</span>
       </div>`;
@@ -920,7 +920,7 @@ function renderSectorContext(): string {
   if (selectedSector === 'custom') {
     return `
       <h3>CUSTOM CONTEXT</h3>
-      <p>Use the sliders to model your own environment and sensitivity horizon. The risk condition remains fixed: X + Y > Z means the data is at risk.</p>
+      <p>Use the sliders to model your own environment and sensitivity horizon. If X + Y > Z, the modeled confidentiality lifetime extends past Q-Day.</p>
       <ul>
         <li>Model your real migration timeline, not your best case</li>
         <li>Use conservative and optimistic Q-Day estimates</li>
@@ -952,10 +952,16 @@ function harvestBarInner(qDayYearAbsolute: number): string {
   `;
 }
 
+function scenarioVerdict(result: MoscaResult): string {
+  if (result.atRisk) return 'Risk in this scenario';
+  if (result.riskMargin === 0) return 'Zero-year buffer in this scenario';
+  return 'Buffer in this scenario';
+}
+
 // One short line for the polite live region — announcing the full verdict block on
 // every slider 'input' would flood a screen reader. This coalesces to the latest.
 function moscaStatus(mosca: MoscaResult): string {
-  return `${mosca.atRisk ? 'At risk' : 'Not at risk'}, ${mosca.riskLevel}. X plus Y is ${mosca.XplusY} years, Z is ${mosca.Z} years.`;
+  return `${scenarioVerdict(mosca)}. X plus Y is ${mosca.XplusY} years, Z is ${mosca.Z} years.`;
 }
 
 function moscaForState(): MoscaResult {
@@ -978,7 +984,7 @@ function topMitigations(): string[] {
 
 function verdictText(m: MoscaResult): string {
   const sign = m.XplusY > m.Z ? '>' : m.XplusY === m.Z ? '=' : '<';
-  return `${sectorLabel()}: X+Y = ${m.XplusY} ${sign} Z = ${m.Z} => ${m.atRisk ? 'AT RISK' : 'NOT AT RISK'} (${m.riskLevel}).`;
+  return `${sectorLabel()}. X+Y = ${m.XplusY} ${sign} Z = ${m.Z}. ${scenarioVerdict(m)}. ${scheduleMargin(m)}`;
 }
 
 const briefEvidenceItems = [
@@ -1025,7 +1031,7 @@ function briefText(): string {
     ``,
     `MOSCA’S PLANNING INEQUALITY`,
     `  X + Y = ${m.XplusY}   vs   Z = ${m.Z}   =>   ${m.XplusY} ${sign} ${m.Z}`,
-    `  VERDICT: ${m.atRisk ? 'AT RISK' : 'NOT AT RISK'} (${m.riskLevel.toUpperCase()})`,
+    `  VERDICT: ${scenarioVerdict(m)}`,
     ``,
     `SCHEDULE`,
     `  Q-Day estimate year ........... ${m.dataExposureYear}`,
@@ -1084,11 +1090,7 @@ function verdictInner(mosca: MoscaResult): string {
     <p class="math">X + Y = ${mosca.X} + ${mosca.Y} = ${mosca.XplusY} years</p>
     <p class="math">Z = ${mosca.Z} years</p>
     <p class="math">${mosca.XplusY} ${sign} ${mosca.Z}</p>
-    <p class="verdict-line">${
-      mosca.atRisk
-        ? `AT RISK - ${mosca.riskLevel.toUpperCase()}`
-        : `NOT AT RISK - ${mosca.riskLevel.toUpperCase()}`
-    }</p>
+    <p class="verdict-line">${scenarioVerdict(mosca)}</p>
     <p>${atRiskBody}</p>
     <p>Q-Day estimate year: ${mosca.dataExposureYear}. Latest start to finish migration by Q-Day: ${mosca.migrationDeadline}.</p>
     <p>Latest start for the last classical data to age out by Q-Day: ${mosca.confidentialityStartYear}. ${scheduleMargin(mosca)}</p>
@@ -1277,6 +1279,7 @@ function renderApp(): void {
 
       <section class="panel calculator-panel" id="mosca">
         <h2>MOSCA’S PLANNING INEQUALITY: X + Y &gt; Z</h2>
+        <p class="small-note">Sector presets and color bands are classroom examples. The result is a schedule calculation for the selected inputs.</p>
         <div class="sector-tabs" role="group" aria-label="Sector selector">${createSectorTabs()}</div>
 
         <div class="sliders">
@@ -1330,6 +1333,7 @@ function renderApp(): void {
 
       <section class="panel matrix-panel" id="mitigations">
         <h2>SECTOR RISK MATRIX + MITIGATIONS</h2>
+        <p class="small-note">The dots use classroom presets. Focus a dot to see its schedule calculation for the selected Q-Day.</p>
         <div class="matrix-wrap">
           <div class="matrix-controls">
             <span class="small-note">Q-Day assumption:</span>
@@ -1341,8 +1345,8 @@ function renderApp(): void {
             ${createMatrixDots()}
           </div>
           <div class="matrix-legend small-note">
-            <span><span class="legend-dot at"></span> at risk (X + Y &gt; Z)</span>
-            <span><span class="legend-dot ok"></span> not at risk</span>
+            <span><span class="legend-dot at"></span> risk in this scenario (X + Y &gt; Z)</span>
+            <span><span class="legend-dot ok"></span> zero or positive buffer (X + Y ≤ Z)</span>
             <span>Use the matrix Q-Day buttons to watch dots cross between states.</span>
           </div>
           <article class="matrix-info" id="matrix-info" aria-live="polite">
@@ -1489,7 +1493,7 @@ function renderApp(): void {
       );
       const info = document.querySelector<HTMLElement>('#matrix-info');
       if (info) {
-        info.innerHTML = `<strong>${preset.label}</strong> — X=${result.X}, Y=${result.Y}, Z=${matrixZ} ⇒ X+Y=${result.XplusY}. <strong>${result.riskLevel.toUpperCase()}</strong> (${result.atRisk ? 'at risk' : 'not at risk'}).<br><span class="small-note">${SECTOR_RATIONALE[key] ?? ''} Activate to load this sector and Q-Day into the calculator.</span>`;
+        info.innerHTML = `<strong>${preset.label}</strong> — X=${result.X}, Y=${result.Y}, Z=${matrixZ} ⇒ X+Y=${result.XplusY}. <strong>${scenarioVerdict(result)}.</strong> ${scheduleMargin(result)}<br><span class="small-note">${SECTOR_RATIONALE[key] ?? ''} Activate to load this sector and Q-Day into the calculator.</span>`;
       }
     };
 

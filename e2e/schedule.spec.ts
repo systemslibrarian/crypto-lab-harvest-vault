@@ -108,3 +108,25 @@ test('hybrid mitigation and glossary qualify confidentiality and require profile
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('the calculator and both copied outputs distinguish risk, zero buffer, and buffer', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=6&y=4&z=10');
+  const verdict = page.locator('article.verdict');
+  await expect(page.locator('#mosca')).toContainText('Sector presets and color bands are classroom examples');
+  for (const [x, result] of [[7, 'Risk in this scenario'], [6, 'Zero-year buffer in this scenario'], [1, 'Buffer in this scenario']] as const) {
+    await page.locator('#x-slider').fill(String(x));
+    await expect(verdict.locator('.verdict-line')).toHaveText(result);
+    await expect(page.locator('#mosca-status')).toContainText(result);
+    await expect(page.locator('#brief-pre')).toContainText(result);
+    await page.locator('#copy-verdict').click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(result);
+    await page.locator('#copy-brief').click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(result);
+  }
+  await expect(verdict).toContainText('5 spare year(s)');
+  const scan = await new AxeBuilder({ page }).include('article.verdict').include('#scenario-strip').include('#brief')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

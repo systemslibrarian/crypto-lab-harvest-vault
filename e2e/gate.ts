@@ -157,7 +157,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('.act-static')).toBeVisible();
   await expect(page.locator('.counter-value')).toHaveText('~23 TB / second');
   // Healthcare preset (X=50, Y=7, Z=8) is the default: risk margin 49, critical.
-  await expect(page.locator('.verdict.critical .verdict-line')).toContainText('AT RISK - CRITICAL');
+  await expect(page.locator('.verdict.critical .verdict-line')).toContainText('Risk in this scenario');
   await expect(page.locator('#capture-status')).toContainText('Nothing captured yet');
 
   await settle(page);
