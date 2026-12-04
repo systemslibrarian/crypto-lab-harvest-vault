@@ -89,3 +89,22 @@ test('the footer and source card scope the classroom forecast', async ({ page })
     .analyze();
   expect(axe.violations).toEqual([]);
 });
+
+
+
+test('hybrid mitigation and glossary qualify confidentiality and require profile evidence', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=5&y=6&z=8');
+  const card = page.locator('.mitigation-card', { hasText: '3. USE HYBRID CRYPTOGRAPHY' });
+  await card.locator('summary').click();
+  await expect(card).toContainText('A sound combiner aims to protect confidentiality if either component remains secure');
+  await expect(card).toContainText('Peer authentication and fallback policy are separate requirements');
+  const glossary = page.locator('#glossary');
+  await expect(glossary).toContainText('Combining classical and post-quantum key establishment');
+  await expect(glossary).toContainText('Module-LWE key-encapsulation mechanism derived from CRYSTALS-Kyber');
+  await expect(page.locator('#brief-pre')).toContainText('Check that new connections negotiate the intended hybrid key-establishment profile');
+  await expect(page.locator('#brief-pre')).toContainText('Latest start to finish migration by Q-Day: 2028');
+  const scan = await new AxeBuilder({ page }).include('.mitigation-card').include('#glossary')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

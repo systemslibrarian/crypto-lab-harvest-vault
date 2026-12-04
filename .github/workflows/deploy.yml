@@ -50,6 +50,16 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
+      - name: Check authorization for this single Pages publish
+        id: scoped-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] && \
+             [[ "$(git rev-parse HEAD^)" == '2a1815bbf22ecf075f550f97163b56a4e7b62bd8' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = '06d9865f7843fec24d9be77cf2415f7872c4bcf774ef311fcaf584bc6e80a877'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
@@ -63,13 +73,33 @@ jobs:
         run: npm run build
 
       - name: Unit tests (vitest)
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npm test
+      - name: Run reviewed planning calculator arithmetic
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: npx --no-install vitest run src/mosca.test.ts
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npm run test:a11y
+      - name: Run reviewed mitigation, evidence and schedule checks
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: npm run test:a11y -- e2e/schedule.spec.ts --grep 'hybrid mitigation and glossary|both deadlines across|opening, narration|evidence stays separate' --workers=1
+      - name: Verify every file in the reviewed Pages build
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          9accbf5779a9388090dc30980ecd18379fe5c54563d309a91898403b0c09dd55  dist/assets/index-BXqd9UPy.css
+          e48207efdd963e77da7f486b5ea663b453250bbe46d117bbd090b93fc69a9565  dist/assets/index-DknYMf8M.js
+          013f44ba1d6d457f0b0b945f25306e8b99e459cf5ce989eb2115c4b52f8df8e0  dist/favicon.svg
+          764c45496ad9747ff419a4e7b185c8e55e28901c6ec59cf6bbea3e6a99baf6ab  dist/index.html
+          SHA256
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

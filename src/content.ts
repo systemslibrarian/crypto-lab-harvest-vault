@@ -206,13 +206,13 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'Mosca’s theorem', def: 'You have a problem when X (data sensitivity lifetime) + Y (migration time) exceeds Z (years until Q-Day).' },
   { term: 'PQC', def: 'Post-Quantum Cryptography — algorithms designed to resist quantum attacks (e.g. ML-KEM, ML-DSA).' },
   { term: 'PFS', def: 'Perfect Forward Secrecy — ephemeral per-session keys, so compromising a long-term key doesn’t expose past sessions. Classical PFS does not prevent a quantum attacker from solving the recorded ephemeral public exchange.' },
-  { term: 'ML-KEM (FIPS 203)', def: 'NIST-standardized post-quantum key-encapsulation mechanism (formerly Kyber).' },
+  { term: 'ML-KEM (FIPS 203)', def: 'NIST-standardized Module-LWE key-encapsulation mechanism derived from CRYSTALS-Kyber.' },
   { term: 'ML-DSA (FIPS 204)', def: 'NIST-standardized post-quantum digital signature algorithm (formerly Dilithium).' },
   { term: 'Shor’s algorithm', def: 'Quantum algorithm that efficiently breaks RSA and elliptic-curve crypto — the engine behind HNDL.' },
   { term: 'Grover’s algorithm', def: 'Quantum search with only a quadratic speedup; it halves symmetric security, so AES-256 → ~128-bit (still safe).' },
   { term: 'RSA / ECC', def: 'Public-key systems used for key exchange and signatures; both broken by Shor.' },
   { term: 'ECDHE', def: 'Elliptic-Curve Diffie–Hellman Ephemeral — classical forward secrecy, but still quantum-vulnerable if the handshake is captured.' },
-  { term: 'Hybrid key exchange', def: 'Running a classical (X25519) and post-quantum (ML-KEM) exchange together, so an attacker must defeat both.' },
+  { term: 'Hybrid key exchange', def: 'Combining classical and post-quantum key establishment. A sound combiner aims to protect confidentiality when either component remains secure.' },
 ];
 
 export interface ActionPhase {

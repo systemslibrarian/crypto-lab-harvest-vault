@@ -426,9 +426,9 @@ const mitigationCards = [
     title: '3. USE HYBRID CRYPTOGRAPHY',
     lines: [
       'X25519 + ML-KEM simultaneously in TLS handshake',
-      'Attacker must break both classical and post-quantum components',
+      'A sound combiner aims to protect confidentiality if either component remains secure',
       'Defense-in-depth during migration years',
-      'Deployed by Chrome 124+, Cloudflare, and Signal',
+      'Check that the connection negotiated the intended profile. Peer authentication and fallback policy are separate requirements.',
     ],
   },
   {
@@ -969,7 +969,7 @@ function sectorLabel(): string {
 function topMitigations(): string[] {
   return [
     'Inventory all public-key crypto (TLS, VPN, SSH, S/MIME, code signing, APIs) and stand up a PQC migration plan (ML-KEM / ML-DSA).',
-    'Deploy hybrid key exchange (X25519 + ML-KEM) on new connections so traffic is protected from today onward.',
+    'Check that new connections negotiate the intended hybrid key-establishment profile, and record the peer authentication and fallback policy separately.',
     sensitivityYears > 15
       ? 'Minimize retention of long-sensitivity data — once harvested it can never be re-protected.'
       : 'Enable TLS 1.3 with classical forward secrecy against later key compromise; add appropriate PQ/hybrid key establishment for HNDL.',
