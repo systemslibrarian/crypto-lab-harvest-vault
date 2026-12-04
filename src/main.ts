@@ -236,7 +236,7 @@ function createMatrixDots(): string {
         { migrationYears: preset.migrationYears, sensitivityYears: preset.sensitivityYears, qDayYears: matrixZ },
         CURRENT_YEAR,
       );
-      return `<button class="matrix-dot ${risk.riskLevel}" style="left:${x}%;bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${preset.label}: ${risk.atRisk ? 'at risk' : 'not at risk'} at Z=${matrixZ}. Activate to load into the calculator.">${preset.label}</button>`;
+      return `<button class="matrix-dot ${risk.riskLevel}" style="left:${x}%;bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${preset.label}: ${risk.atRisk ? 'at risk' : 'not at risk'} at Z=${matrixZ}. Activate to load this sector and Q-Day into the calculator.">${preset.label}</button>`;
     })
     .join('');
 }
@@ -1342,10 +1342,10 @@ function renderApp(): void {
           <div class="matrix-legend small-note">
             <span><span class="legend-dot at"></span> at risk (X + Y &gt; Z)</span>
             <span><span class="legend-dot ok"></span> not at risk</span>
-            <span>Move the Q-Day slider above to watch dots cross between states.</span>
+            <span>Use the matrix Q-Day buttons to watch dots cross between states.</span>
           </div>
           <article class="matrix-info" id="matrix-info" aria-live="polite">
-            Hover or focus a sector dot to see its profile at the selected Q-Day; activate it to load that sector into the calculator above.
+            Hover or focus a sector dot to see its profile at the selected Q-Day; activate it to load that sector and Q-Day into the calculator above.
           </article>
         </div>
 
@@ -1488,7 +1488,7 @@ function renderApp(): void {
       );
       const info = document.querySelector<HTMLElement>('#matrix-info');
       if (info) {
-        info.innerHTML = `<strong>${preset.label}</strong> — X=${result.X}, Y=${result.Y}, Z=${matrixZ} ⇒ X+Y=${result.XplusY}. <strong>${result.riskLevel.toUpperCase()}</strong> (${result.atRisk ? 'at risk' : 'not at risk'}).<br><span class="small-note">${SECTOR_RATIONALE[key] ?? ''} Activate to load this sector into the calculator.</span>`;
+        info.innerHTML = `<strong>${preset.label}</strong> — X=${result.X}, Y=${result.Y}, Z=${matrixZ} ⇒ X+Y=${result.XplusY}. <strong>${result.riskLevel.toUpperCase()}</strong> (${result.atRisk ? 'at risk' : 'not at risk'}).<br><span class="small-note">${SECTOR_RATIONALE[key] ?? ''} Activate to load this sector and Q-Day into the calculator.</span>`;
       }
     };
 
@@ -1500,6 +1500,7 @@ function renderApp(): void {
       selectedSector = key;
       migrationYears = SECTOR_PRESETS[key].migrationYears;
       sensitivityYears = SECTOR_PRESETS[key].sensitivityYears;
+      qDayYears = matrixZ;
       renderApp();
       document
         .querySelector<HTMLElement>('#mosca')
