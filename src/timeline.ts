@@ -55,24 +55,27 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     label: 'Gidney: RSA-2048 under 1M qubits',
     category: 'quantum-progress',
     description:
-      'Google researcher Craig Gidney reduces the RSA-2048 breaking estimate from ~20M (2019) to under 1M physical qubits in under a week. A 20x drop in six years — the timeline is compressing, not holding.',
+      'Gidney estimates that a fault-tolerant machine could factor RSA-2048 in under a week using fewer than one million noisy qubits under the stated hardware assumptions. The 2019 estimate used 20 million qubits and eight hours under the same hardware assumptions. The new estimate trades longer runtime for fewer qubits.',
     source: 'Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits," 2025 (arXiv 2505.15917).',
+    sourceUrl: 'https://arxiv.org/abs/2505.15917',
   },
   {
     year: 2026,
-    label: 'Google: ECC-256 under 500K qubits',
+    label: 'Google: ECC-256 resource estimate',
     category: 'quantum-progress',
     description:
-      'Google Quantum AI (Babbush et al., March 2026) estimates a 256-bit elliptic curve discrete log breakable with ~500K physical qubits — down from ~9M (Litinski 2023). Demonstrated on secp256k1 (Bitcoin); NIST P-256 is comparable. Blockchain and TLS implications severe.',
+      'The paper models a circuit for secp256k1, the curve used by Bitcoin. Under its surface-code assumptions and a physical error rate of 0.1%, the authors estimate fewer than 500,000 physical qubits. This is a resource projection for a fault-tolerant machine.',
     source: 'Google Quantum AI resource-estimate whitepaper, 2026 (arXiv 2603.28846).',
+    sourceUrl: 'https://arxiv.org/abs/2603.28846',
   },
   {
     year: 2026,
-    label: 'Oratomic: RSA-2048 under 100K qubits',
+    label: 'Oratomic: RSA-2048 resource estimate',
     category: 'quantum-progress',
     description:
-      'Neutral-atom architecture (Oratomic, co-founded by Caltech\'s Manuel Endres) estimates RSA-2048 in ~97 days with ~100K qubits, or as few as 10K qubits given years of runtime. Today\'s largest neutral-atom array is ~6,100 qubits — the gap is engineering, not physics.',
+      'The modeled parallel neutral-atom architecture projects RSA-2048 factoring with about 102,000 physical qubits and 97 days of runtime. The paper also models designs using 11,000 to 14,000 qubits with much longer runtimes. These are resource trade-offs under the paper’s hardware assumptions.',
     source: 'Oratomic resource-estimate paper, 2026 (arXiv 2603.28627).',
+    sourceUrl: 'https://arxiv.org/abs/2603.28627',
   },
   {
     year: 2026,

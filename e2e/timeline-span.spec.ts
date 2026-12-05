@@ -1,6 +1,41 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('the timeline keeps an out-of-range Q-Day estimate in view', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('./?z=20');
+  const estimate = page.locator('#timeline-qday');
+  const marker = page.locator('#qday-marker');
+  await expect(estimate).toHaveText('Q-Day estimate (2046) falls after the timeline’s last year (2035).');
+  await expect(marker).toBeHidden();
+  await page.locator('#z-slider').fill('8');
+  await expect(estimate).toHaveText('Q-Day estimate (2034).');
+  await expect(marker).toBeVisible();
+  const position = await marker.evaluate(element => parseFloat(element.style.left));
+  expect(position).toBeCloseTo((2034 - 2013) / (2035 - 2013) * 100);
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.locator('#z-slider').fill('20');
+  await expect(estimate).toBeVisible();
+  await expect(estimate).toContainText('2046');
+});
+
+test('the timeline labels quantum estimates as projections', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('.');
+  const timeline = page.locator('#timeline');
+  const detail = timeline.locator('#timeline-details');
+  await timeline.getByRole('button', { name: /Google: ECC-256 resource estimate/ }).click();
+  await expect(detail).toContainText('models a circuit for secp256k1');
+  await expect(detail).toContainText('physical error rate of 0.1%');
+  await expect(detail.getByRole('link')).toHaveAttribute('href', 'https://arxiv.org/abs/2603.28846');
+  await timeline.getByRole('button', { name: /Oratomic: RSA-2048 resource estimate/ }).click();
+  await expect(detail).toContainText('about 102,000 physical qubits and 97 days');
+  await expect(detail.getByRole('link')).toHaveAttribute('href', 'https://arxiv.org/abs/2603.28627');
+  await timeline.getByRole('button', { name: /Gidney: RSA-2048/ }).click();
+  await expect(detail).toContainText('trades longer runtime for fewer qubits');
+  await expect(detail.getByRole('link')).toHaveAttribute('href', 'https://arxiv.org/abs/2505.15917');
+});
+
 test('timeline bars measure years under the scenario', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./?x=12&y=4&z=10');

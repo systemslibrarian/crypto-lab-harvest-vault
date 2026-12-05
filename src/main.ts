@@ -833,6 +833,17 @@ function getEventPosition(year: number): number {
   return ((year - timelineMin) / (timelineMax - timelineMin)) * 100;
 }
 
+function timelineEstimate(year: number) {
+  const inRange = year <= timelineMax;
+  return {
+    inRange,
+    position: inRange ? getEventPosition(year) : 100,
+    summary: inRange
+      ? `Q-Day estimate (${year}).`
+      : `Q-Day estimate (${year}) falls after the timeline’s last year (${timelineMax}).`,
+  };
+}
+
 function categoryClass(event: TimelineEvent): string {
   switch (event.category) {
     case 'harvest':
@@ -1129,10 +1140,13 @@ function refreshDynamic(): void {
   });
 
   const marker = document.querySelector<HTMLElement>('#qday-marker');
+  const estimate = timelineEstimate(qDayYearAbsolute);
   if (marker) {
-    marker.style.left = `${getEventPosition(qDayYearAbsolute)}%`;
+    marker.style.left = `${estimate.position}%`;
+    marker.hidden = !estimate.inRange;
     marker.textContent = `Q-Day estimate (${qDayYearAbsolute})`;
   }
+  setText('#timeline-qday', estimate.summary);
 
   const bar = document.querySelector<HTMLElement>('#harvest-bar');
   if (bar) bar.innerHTML = harvestBarInner(qDayYearAbsolute);
@@ -1145,7 +1159,7 @@ function refreshDynamic(): void {
 
 function renderApp(): void {
   const qDayYearAbsolute = CURRENT_YEAR + qDayYears;
-  const qDayPos = getEventPosition(qDayYearAbsolute);
+  const estimate = timelineEstimate(qDayYearAbsolute);
   const nowPos = getEventPosition(CURRENT_YEAR);
   const bandStart = getEventPosition(2028);
   const bandEnd = getEventPosition(2035);
@@ -1244,6 +1258,7 @@ function renderApp(): void {
 
       <section class="panel timeline-panel" id="timeline">
         <h2>THE HNDL TIMELINE</h2>
+        <p class="small-note" id="timeline-qday" role="status">${estimate.summary}</p>
         <div class="timeline-ribbon-wrap">
           <div class="timeline-ribbon" style="min-width:1200px;">
             <div class="qday-band" style="left:${bandStart}%;width:${Math.max(bandEnd - bandStart, 1)}%;">
@@ -1253,7 +1268,7 @@ function renderApp(): void {
             <div class="you-are-here" style="left:${nowPos}%">
               <span>YOU ARE HERE</span>
             </div>
-            <div class="qday-estimate-marker" id="qday-marker" style="left:${qDayPos}%">Q-Day estimate (${qDayYearAbsolute})</div>
+            <div class="qday-estimate-marker" id="qday-marker" style="left:${estimate.position}%" aria-hidden="true" ${estimate.inRange ? '' : 'hidden'}>Q-Day estimate (${qDayYearAbsolute})</div>
             ${createTimelineMarkers()}
           </div>
         </div>
