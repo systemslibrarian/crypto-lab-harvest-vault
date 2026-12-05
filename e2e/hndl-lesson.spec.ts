@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 for (const width of [1280, 390, 320]) {
@@ -31,4 +32,20 @@ test('migration quiz subtracts the Q-Day estimate from both timelines', async ({
   await expect(explanation).toContainText('30 + 9 − 10 = 29 years');
   await page.getByRole('button', { name: 'Reset quiz' }).click();
   await expect(question.locator('.quiz-explain')).toHaveCount(0);
+});
+
+test('the myths distinguish possible collection from a recorded session', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('.');
+  const myths = page.locator('#myths');
+  await expect(myths).toContainText('If an adversary records a session');
+  await expect(myths).toContainText('record and retain traffic protected by quantum-vulnerable key establishment');
+  await expect(myths).toContainText('must still be confidential');
+  await expect(myths).toContainText('An elliptic-curve signature by itself does not expose old ciphertext.');
+  const checkpoint = page.locator('details').filter({ hasText: 'can deploying PQC today protect traffic captured last year?' });
+  await checkpoint.locator('summary').click();
+  await expect(checkpoint).toContainText('actually negotiate suitable quantum-resistant key establishment');
+  const { violations } = await new AxeBuilder({ page }).include('#myths')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
 });

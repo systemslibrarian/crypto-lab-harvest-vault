@@ -1296,7 +1296,7 @@ function renderApp(): void {
         </div>
         ${checkpoint(
           'can deploying PQC today protect traffic captured last year?',
-          'No. PQC protects new sessions from deployment onward. Last year’s captured ciphertext is already in the adversary’s store; only protection in place before collection — or never sending it — helps.',
+          'A later upgrade leaves the protection of last year’s capture unchanged. New sessions benefit when they actually negotiate suitable quantum-resistant key establishment.',
         )}
       </section>
 

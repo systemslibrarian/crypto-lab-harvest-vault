@@ -171,12 +171,12 @@ export const MISCONCEPTIONS: Misconception[] = [
   {
     myth: '“We use AES-256, so we’re safe.”',
     reality:
-      'Mostly wrong for HNDL. AES-256 is fine — but the AES session key is delivered by an RSA/ECC handshake that Shor breaks. Recover the handshake, recover the key, read the session.',
+      'The session’s confidentiality also depends on how its key was established. If an adversary records a session that used quantum-vulnerable RSA key transport or classical Diffie–Hellman, a sufficiently capable quantum computer could help recover the session key. An elliptic-curve signature by itself does not expose old ciphertext.',
   },
   {
     myth: '“We can wait until quantum computers actually arrive.”',
     reality:
-      'Wrong. The ciphertext is being collected now. Waiting means an adversary already holds years of your traffic before you even begin migrating.',
+      'Waiting leaves more time for an adversary to record and retain traffic protected by quantum-vulnerable key establishment. The risk matters for records that must still be confidential when the adversary could recover the session key.',
   },
   {
     myth: '“Migrating to PQC fixes our old traffic too.”',
