@@ -17,7 +17,7 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-# The pinned student correction uses focused release checks once.
+# Only the push of this reviewed correction uses its focused release checks.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -62,43 +62,14 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Identify the one reviewed source revision
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD^)" == '00377707048d9ef658e2cc9ba4412ad3436dfa0f' && "$source" == 'dcbb7bcbd385f842f3088bef50bac7e0513ee39218c42d95e270ab2c54e7b654' ]]; then
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Unit tests (vitest)
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm test
-
-      - name: Verify reviewed lesson calculations
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: npx --no-install vitest run src/content.test.ts src/mosca.test.ts
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run test:a11y
-
-      - name: Verify reviewed browser behavior and artifact checksums
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          npx --no-install playwright test --workers=2 e2e/schedule.spec.ts --grep 'the provider card distinguishes|the panel and copyable brief|the footer and source card'
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          9accbf5779a9388090dc30980ecd18379fe5c54563d309a91898403b0c09dd55  dist/assets/index-BXqd9UPy.css
-          70777ce02eb3a5c4ae2513725d0c4f14c2956757093068e15767fd6eabbbb71e  dist/assets/index-DhD1X0Hc.js
-          013f44ba1d6d457f0b0b945f25306e8b99e459cf5ce989eb2115c4b52f8df8e0  dist/favicon.svg
-          9d9366d6013f3347b2cb12d382a8040e1f735d131c546a539e30960822fb1a84  dist/index.html
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
