@@ -169,3 +169,20 @@ test('profile changes clear brief evidence and changing only Q-Day preserves it'
     .analyze();
   expect(axe.violations).toEqual([]);
 });
+
+test('the provider card distinguishes origin authentication from the 2029 roadmap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const evidence = page.locator('.evidence-item').filter({ hasText: 'Major providers are already migrating.' });
+  await evidence.locator('summary').press('Enter');
+  await expect(evidence).toContainText('ML-DSA certificates for configured edge-to-origin authentication');
+  await expect(evidence.getByRole('link')).toHaveAttribute('href', /pqc-to-origin/);
+  await page.getByRole('button', { name: /Cloudflare full PQC target/ })
+    .filter({ visible: true }).first().click();
+  const roadmap = page.locator('#timeline-details');
+  await expect(roadmap).toContainText('targets full post-quantum security');
+  await expect(roadmap.getByRole('link')).toHaveAttribute('href', 'https://blog.cloudflare.com/post-quantum-roadmap/');
+  const scan = await new AxeBuilder({ page }).include('.evidence-item').include('#timeline-details')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

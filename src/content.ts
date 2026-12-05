@@ -90,9 +90,9 @@ export const SOURCES: SourceItem[] = [
     claim: 'Major providers are already migrating.',
     confidence: 'confirmed',
     detail:
-      'Cloudflare deploys hybrid X25519+ML-KEM key exchange and ML-DSA authentication, and (after the 2025–2026 estimate papers) moved its target for full post-quantum security, including authentication, to 2029. Chrome and Signal ship hybrid key exchange.',
-    source: 'Cloudflare — post-quantum roadmap',
-    url: 'https://blog.cloudflare.com/post-quantum-roadmap/',
+      'Cloudflare supports hybrid X25519+ML-KEM key agreement and ML-DSA certificates for configured edge-to-origin authentication. Its separate 2029 target covers post-quantum authentication across its product suite. Chrome and Signal ship hybrid key exchange.',
+    source: 'Cloudflare — origin TLS documentation',
+    url: 'https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/#post-quantum-signatures',
   },
   {
     claim: 'The TB/second storage counter is illustrative.',

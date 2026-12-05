@@ -107,6 +107,8 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     category: 'migration',
     description:
       'Cloudflare targets full post-quantum security including authentication for all products.',
+    source: 'Cloudflare — post-quantum roadmap',
+    sourceUrl: 'https://blog.cloudflare.com/post-quantum-roadmap/',
   },
   {
     year: 2030,
