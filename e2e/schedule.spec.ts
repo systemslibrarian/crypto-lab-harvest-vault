@@ -130,3 +130,42 @@ test('the calculator and both copied outputs distinguish risk, zero buffer, and 
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('profile changes clear brief evidence and changing only Q-Day preserves it', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('./?sector=personal&z=11');
+  const brief = page.locator('#brief-pre');
+  const profile = page.getByLabel('Negotiated key-establishment profile');
+  const inventory = page.getByLabel('Inventory recency');
+  await profile.selectOption('Supported by evidence');
+  await inventory.selectOption('Reported');
+  await expect(page.locator('.verdict-line')).toHaveText('Zero-year buffer in this scenario');
+  await page.locator('#z-slider').press('ArrowRight');
+  await expect(page.locator('.verdict-line')).toHaveText('Buffer in this scenario');
+  await expect(brief).toContainText('Negotiated key-establishment profile: Supported by evidence');
+
+  const shelfLife = page.locator('#x-slider');
+  await shelfLife.press('ArrowRight');
+  await expect(shelfLife).toBeFocused();
+  await expect(page.locator('#mosca-status')).toContainText('Evidence entries cleared for the changed profile');
+  await expect(brief).toContainText('Custom profile');
+  await expect(profile).toHaveValue('Not recorded');
+  await expect(inventory).toHaveValue('Not recorded');
+  await expect(brief).toContainText('Inventory recency: Not recorded');
+
+  await profile.selectOption('Reported');
+  await page.locator('#y-slider').press('ArrowRight');
+  await expect(profile).toHaveValue('Not recorded');
+  await page.getByRole('button', { name: 'Copy brief' }).click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('Negotiated key-establishment profile: Not recorded');
+  expect(copied).toContain('Risk in this scenario');
+
+  const axe = await new AxeBuilder({ page })
+    .include('#mosca')
+    .include('#brief')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(axe.violations).toEqual([]);
+});

@@ -1009,6 +1009,15 @@ const briefEvidenceItems = [
 const evidenceStatuses = ['Not recorded', 'Reported', 'Supported by evidence'];
 const briefEvidence = new Map<string, string>();
 
+function resetBriefEvidence(): boolean {
+  if (briefEvidence.size === 0) return false;
+  briefEvidence.clear();
+  document.querySelectorAll<HTMLSelectElement>('[data-brief-evidence]').forEach(select => {
+    select.selectedIndex = 0;
+  });
+  return true;
+}
+
 function briefEvidenceFields(): string {
   return briefEvidenceItems.map(([key, label]) => `
     <label>${label}
@@ -1111,7 +1120,7 @@ function verdictInner(mosca: MoscaResult): string {
 // Update only the parts of the DOM that depend on the X/Y/Z sliders, WITHOUT
 // rebuilding the whole app — rebuilding would destroy the <input> the user is
 // dragging (breaking continuous drag, badly so on touch/mobile).
-function refreshDynamic(): void {
+function refreshDynamic(evidenceReset = false): void {
   const qDayYearAbsolute = CURRENT_YEAR + qDayYears;
   const mosca = computeMosca({ migrationYears, sensitivityYears, qDayYears }, CURRENT_YEAR);
 
@@ -1125,7 +1134,8 @@ function refreshDynamic(): void {
     verdict.className = `verdict ${mosca.riskLevel}`;
     verdict.innerHTML = verdictInner(mosca);
   }
-  setText('#mosca-status', moscaStatus(mosca));
+  const status = moscaStatus(mosca);
+  setText('#mosca-status', evidenceReset ? `${status} Evidence entries cleared for the changed profile.` : status);
 
   const scenarioStrip = document.querySelector<HTMLElement>('#scenario-strip');
   if (scenarioStrip) scenarioStrip.innerHTML = createScenarioStrip();
@@ -1336,7 +1346,7 @@ function renderApp(): void {
         <p class="lead">A copyable planning summary based on your inputs. Sector defaults and severity bands are teaching heuristics.</p>
         <fieldset class="brief-evidence no-print" aria-describedby="brief-evidence-note">
           <legend>Optional evidence check</legend>
-          <p id="brief-evidence-note" class="small-note">Record fictional evidence statuses separately from the exposure estimate. Change a preset or reset the calculator to clear them.</p>
+          <p id="brief-evidence-note" class="small-note">Record fictional evidence statuses separately from the exposure estimate. Changing the sector, X or Y, or resetting the calculator clears them. Varying only Q-Day keeps them.</p>
           ${briefEvidenceFields()}
         </fieldset>
         <div class="brief-actions no-print">
@@ -1479,17 +1489,23 @@ function renderApp(): void {
   // Slider input updates the DOM in place (refreshDynamic) rather than re-rendering
   // the whole app — re-rendering would replace the <input> mid-drag and break the gesture.
   xSlider?.addEventListener('input', () => {
-    sensitivityYears = Number(xSlider.value);
+    const next = Number(xSlider.value);
+    if (next === sensitivityYears) return;
+    const evidenceReset = resetBriefEvidence();
+    sensitivityYears = next;
     selectedSector = 'custom';
     updateSlider(xSlider, sensitivityYears);
-    refreshDynamic();
+    refreshDynamic(evidenceReset);
   });
 
   ySlider?.addEventListener('input', () => {
-    migrationYears = Number(ySlider.value);
+    const next = Number(ySlider.value);
+    if (next === migrationYears) return;
+    const evidenceReset = resetBriefEvidence();
+    migrationYears = next;
     selectedSector = 'custom';
     updateSlider(ySlider, migrationYears);
-    refreshDynamic();
+    refreshDynamic(evidenceReset);
   });
 
   zSlider?.addEventListener('input', () => {
