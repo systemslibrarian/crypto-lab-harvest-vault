@@ -1077,16 +1077,27 @@ function briefText(): string {
   ].join('\n');
 }
 
+const copyFeedback = new WeakMap<HTMLButtonElement, { label: string; timer?: number }>();
+
 async function copyToClipboard(text: string, btn: HTMLButtonElement): Promise<void> {
-  const original = btn.textContent;
+  const previous = copyFeedback.get(btn);
+  window.clearTimeout(previous?.timer);
+  const feedback: { label: string; timer?: number } = {
+    label: previous?.label ?? btn.textContent ?? '',
+  };
+  copyFeedback.set(btn, feedback);
+
+  let message = 'Copied!';
   try {
     await navigator.clipboard.writeText(text);
-    btn.textContent = 'Copied!';
   } catch {
-    btn.textContent = 'Copy failed — select & copy manually';
+    message = 'Copy failed — select & copy manually';
   }
-  window.setTimeout(() => {
-    btn.textContent = original;
+  if (copyFeedback.get(btn) !== feedback) return;
+  btn.textContent = message;
+  feedback.timer = window.setTimeout(() => {
+    btn.textContent = feedback.label;
+    copyFeedback.delete(btn);
   }, 1800);
 }
 

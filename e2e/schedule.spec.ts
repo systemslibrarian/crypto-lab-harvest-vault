@@ -217,3 +217,35 @@ test('blank shared-link inputs keep the preset years and preserve the lesson sec
   await expect(page).toHaveURL(/x=31.*#brief$/);
   await expect(page.locator('article.verdict')).toContainText('X + Y = 31 + 4 = 35 years');
 });
+
+test('repeated copy attempts restore the action label and report the latest result', async ({ page }) => {
+  await page.goto('./?sector=personal&z=11');
+  await page.clock.install();
+  await page.evaluate(() => {
+    let count = 0;
+    Object.defineProperty(navigator.clipboard, 'writeText', {
+      configurable: true,
+      value: async () => {
+        if (++count === 2) throw new Error('Copy permission was denied');
+      },
+    });
+  });
+
+  const brief = page.locator('#copy-brief');
+  await brief.press('Enter');
+  await expect(brief).toHaveText('Copied!');
+  await brief.press('Enter');
+  await expect(brief).toHaveText('Copy failed — select & copy manually');
+  await page.clock.fastForward(2000);
+  await expect(brief).toHaveText('Copy brief');
+  await expect(brief).toBeFocused();
+
+  const verdict = page.locator('#copy-verdict');
+  await verdict.press('Enter');
+  await expect(verdict).toHaveText('Copied!');
+  await verdict.press('Enter');
+  await expect(verdict).toHaveText('Copied!');
+  await page.clock.fastForward(2000);
+  await expect(verdict).toHaveText('Copy verdict');
+  await expect(verdict).toBeFocused();
+});
