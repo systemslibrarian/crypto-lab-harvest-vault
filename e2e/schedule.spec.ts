@@ -249,3 +249,25 @@ test('repeated copy attempts restore the action label and report the latest resu
   await expect(verdict).toHaveText('Copy verdict');
   await expect(verdict).toBeFocused();
 });
+
+
+test('the glossary scopes quantum search and the schedule identifies its baseline', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=6&y=4&z=10');
+  const glossary = page.locator('#glossary');
+  await expect(glossary).toContainText('on the order of 2¹²⁸ queries');
+  await expect(glossary).toContainText('Practical costs depend on the circuit, available hardware and depth limits.');
+  await expect(glossary).toContainText('recording and retaining traffic now');
+  await expect(glossary).toContainText('quantum-vulnerable key establishment');
+  await expect(page.locator('#threatmodel')).toContainText('key search, hash preimages and hash collisions');
+  await expect(page.locator('#mosca')).toContainText('fixed 2026 planning baseline');
+  await expect(page.locator('#brief-pre')).toContainText(/Planning baseline\s*\.*\s*2026/);
+  await expect(page.locator('#brief-pre')).toContainText('Latest start to finish migration by Q-Day: 2032');
+  await expect(page.locator('#brief-pre')).toContainText('Latest start for the last classical data to age out by Q-Day: 2026');
+  await page.locator('#z-slider').fill('11');
+  await expect(page.locator('#brief-pre')).toContainText('Latest start to finish migration by Q-Day: 2033');
+  await expect(page.locator('#brief-pre')).toContainText('Latest start for the last classical data to age out by Q-Day: 2027');
+  const scan = await new AxeBuilder({ page }).include('#glossary').include('#mosca')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

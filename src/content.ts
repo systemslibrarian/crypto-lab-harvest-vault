@@ -127,7 +127,7 @@ export const THREAT_MODEL: ThreatRow[] = [
   },
   {
     label: 'Non-goal (what this does NOT claim)',
-    body: 'It does not claim AES-256, SHA-2/3, or every encrypted database is broken. Symmetric crypto is only weakened (Grover), not collapsed.',
+    body: 'The scenario concerns sessions whose key establishment fails. Generic quantum search affects brute-force costs, with different implications for key search, hash preimages and hash collisions.',
   },
 ];
 
@@ -201,7 +201,7 @@ export interface GlossaryTerm {
 }
 
 export const GLOSSARY: GlossaryTerm[] = [
-  { term: 'HNDL', def: 'Harvest Now, Decrypt Later — collecting encrypted data today to decrypt once quantum computers arrive.' },
+  { term: 'HNDL', def: 'Harvest Now, Decrypt Later: recording and retaining traffic now in the hope of recovering its session keys later by breaking quantum-vulnerable key establishment.' },
   { term: 'Q-Day', def: 'The (uncertain) day a cryptographically relevant quantum computer can break RSA/ECC. A probability range, not a fixed date.' },
   { term: 'Mosca’s theorem', def: 'You have a problem when X (data sensitivity lifetime) + Y (migration time) exceeds Z (years until Q-Day).' },
   { term: 'PQC', def: 'Post-Quantum Cryptography — algorithms designed to resist quantum attacks (e.g. ML-KEM, ML-DSA).' },
@@ -209,7 +209,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'ML-KEM (FIPS 203)', def: 'NIST-standardized Module-LWE key-encapsulation mechanism derived from CRYSTALS-Kyber.' },
   { term: 'ML-DSA (FIPS 204)', def: 'NIST-standardized post-quantum digital signature algorithm (formerly Dilithium).' },
   { term: 'Shor’s algorithm', def: 'Quantum algorithm that efficiently breaks RSA and elliptic-curve crypto — the engine behind HNDL.' },
-  { term: 'Grover’s algorithm', def: 'Quantum search with only a quadratic speedup; it halves symmetric security, so AES-256 → ~128-bit (still safe).' },
+  { term: 'Grover’s algorithm', def: 'An ideal quantum search of N candidates uses on the order of √N queries. For AES-256 key search, that is on the order of 2¹²⁸ queries. Practical costs depend on the circuit, available hardware and depth limits.' },
   { term: 'RSA / ECC', def: 'Public-key systems used for key exchange and signatures; both broken by Shor.' },
   { term: 'ECDHE', def: 'Elliptic-Curve Diffie–Hellman Ephemeral — classical forward secrecy, but still quantum-vulnerable if the handshake is captured.' },
   { term: 'Hybrid key exchange', def: 'Combining classical and post-quantum key establishment. A sound combiner aims to protect confidentiality when either component remains secure.' },

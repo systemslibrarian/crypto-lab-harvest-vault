@@ -225,7 +225,7 @@ function createMatrixZToggle(): string {
   return [4, 8, 12]
     .map(
       (z) =>
-        `<button type="button" class="matrix-z-btn ${z === matrixZ ? 'active' : ''}" aria-pressed="${z === matrixZ}" data-matrix-z="${z}">Z = ${z} yr (${CURRENT_YEAR + z})</button>`,
+        `<button type="button" class="matrix-z-btn ${z === matrixZ ? 'active' : ''}" aria-pressed="${z === matrixZ}" data-matrix-z="${z}">Z = ${z} yr (${PLANNING_BASE_YEAR + z})</button>`,
     )
     .join('');
 }
@@ -237,7 +237,7 @@ function createMatrixDots(): string {
       const y = Math.min(Math.max((preset.sensitivityYears / 50) * 100, 10), 95);
       const risk = computeMosca(
         { migrationYears: preset.migrationYears, sensitivityYears: preset.sensitivityYears, qDayYears: matrixZ },
-        CURRENT_YEAR,
+        PLANNING_BASE_YEAR,
       );
       return `<button class="matrix-dot ${risk.riskLevel}" style="left:${x}%;bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${preset.label}: ${scenarioVerdict(risk)} at Z=${matrixZ}. Activate to load this sector and Q-Day into the calculator.">${preset.label}</button>`;
     })
@@ -262,8 +262,8 @@ function createMisconceptions(): string {
 // plausible Q-Day. Teaches "survive the range", not "guess the date".
 function createScenarioStrip(): string {
   return Z_SCENARIOS.map((s) => {
-    const qd = Math.max(s.year - CURRENT_YEAR, 1);
-    const m = computeMosca({ migrationYears, sensitivityYears, qDayYears: qd }, CURRENT_YEAR);
+    const qd = Math.max(s.year - PLANNING_BASE_YEAR, 1);
+    const m = computeMosca({ migrationYears, sensitivityYears, qDayYears: qd }, PLANNING_BASE_YEAR);
     return `
       <div class="scenario-chip ${m.atRisk ? 'at-risk' : 'ok'}">
         <span class="sc-label">${s.label} · Q-Day ${s.year}</span>
@@ -290,7 +290,7 @@ function createEvidence(): string {
 
 type SectorKey = keyof typeof SECTOR_PRESETS | 'custom';
 
-const CURRENT_YEAR = 2026;
+const PLANNING_BASE_YEAR = 2026;
 const ILLUSTRATIVE_TB_PER_SECOND = 23;
 
 const sectorOrder: SectorKey[] = [
@@ -956,8 +956,8 @@ function harvestBarInner(qDayYearAbsolute: number): string {
   // segments are proportional and sum to 100% — no fixed-width fudge factor.
   const horizon = Math.max(qDayYearAbsolute + 5, timelineMax);
   const total = Math.max(horizon - timelineMin, 1);
-  const pastPct = ((CURRENT_YEAR - timelineMin) / total) * 100;
-  const nowPct = ((qDayYearAbsolute - CURRENT_YEAR) / total) * 100;
+  const pastPct = ((PLANNING_BASE_YEAR - timelineMin) / total) * 100;
+  const nowPct = ((qDayYearAbsolute - PLANNING_BASE_YEAR) / total) * 100;
   const afterPct = ((horizon - qDayYearAbsolute) / total) * 100;
   return `
     <div class="harvested-past" style="width:${Math.max(pastPct, 0)}%">Past</div>
@@ -979,7 +979,7 @@ function moscaStatus(mosca: MoscaResult): string {
 }
 
 function moscaForState(): MoscaResult {
-  return computeMosca({ migrationYears, sensitivityYears, qDayYears }, CURRENT_YEAR);
+  return computeMosca({ migrationYears, sensitivityYears, qDayYears }, PLANNING_BASE_YEAR);
 }
 
 function sectorLabel(): string {
@@ -1048,6 +1048,7 @@ function briefText(): string {
     `  Sector defaults and severity bands are teaching heuristics. This brief does not establish that traffic was captured.`,
     ``,
     `INPUTS`,
+    `  Planning baseline .............. ${PLANNING_BASE_YEAR}`,
     `  X  data sensitivity lifetime ... ${m.X} years`,
     `  Y  migration time .............. ${m.Y} years`,
     `  Z  Q-Day estimate .............. ${m.Z} years (~${m.dataExposureYear})`,
@@ -1135,8 +1136,8 @@ function verdictInner(mosca: MoscaResult): string {
 // rebuilding the whole app — rebuilding would destroy the <input> the user is
 // dragging (breaking continuous drag, badly so on touch/mobile).
 function refreshDynamic(evidenceReset = false): void {
-  const qDayYearAbsolute = CURRENT_YEAR + qDayYears;
-  const mosca = computeMosca({ migrationYears, sensitivityYears, qDayYears }, CURRENT_YEAR);
+  const qDayYearAbsolute = PLANNING_BASE_YEAR + qDayYears;
+  const mosca = computeMosca({ migrationYears, sensitivityYears, qDayYears }, PLANNING_BASE_YEAR);
 
   setText('#x-value', String(sensitivityYears));
   setText('#y-value', String(migrationYears));
@@ -1182,13 +1183,13 @@ function refreshDynamic(evidenceReset = false): void {
 }
 
 function renderApp(): void {
-  const qDayYearAbsolute = CURRENT_YEAR + qDayYears;
+  const qDayYearAbsolute = PLANNING_BASE_YEAR + qDayYears;
   const estimate = timelineEstimate(qDayYearAbsolute);
-  const nowPos = getEventPosition(CURRENT_YEAR);
+  const nowPos = getEventPosition(PLANNING_BASE_YEAR);
   const bandStart = getEventPosition(2028);
   const bandEnd = getEventPosition(2035);
 
-  const mosca = computeMosca({ migrationYears, sensitivityYears, qDayYears }, CURRENT_YEAR);
+  const mosca = computeMosca({ migrationYears, sensitivityYears, qDayYears }, PLANNING_BASE_YEAR);
 
   app.innerHTML = `
     <main>
@@ -1318,7 +1319,7 @@ function renderApp(): void {
 
       <section class="panel calculator-panel" id="mosca">
         <h2>MOSCA’S PLANNING INEQUALITY: X + Y &gt; Z</h2>
-        <p class="small-note">Sector presets and color bands are classroom examples. The result is a schedule calculation for the selected inputs.</p>
+        <p class="small-note">Sector presets and color bands are classroom examples. Calendar years use a fixed ${PLANNING_BASE_YEAR} planning baseline. Z is measured from that baseline.</p>
         <div class="sector-tabs" role="group" aria-label="Sector selector">${createSectorTabs()}</div>
 
         <div class="sliders">
@@ -1534,7 +1535,7 @@ function renderApp(): void {
       const preset = SECTOR_PRESETS[key];
       const result = computeMosca(
         { migrationYears: preset.migrationYears, sensitivityYears: preset.sensitivityYears, qDayYears: matrixZ },
-        CURRENT_YEAR,
+        PLANNING_BASE_YEAR,
       );
       const info = document.querySelector<HTMLElement>('#matrix-info');
       if (info) {

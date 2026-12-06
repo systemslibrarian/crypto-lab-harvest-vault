@@ -156,7 +156,7 @@ mitigations help, and a self-check.
   recovered, byte-identical or not, fingerprint unchanged or not, exponents
   tried, milliseconds spent — is measured from that run.
 - **Mosca calculator** with a three-scenario Q-Day comparison (early 2028, middle 2030,
-  late 2035) for testing how a plan behaves at different assumed dates.
+  late 2035) for testing how a plan behaves at different assumed dates. Calendar dates use a fixed 2026 baseline.
 - **Interactive sector matrix**: click a dot to load that sector and the matrix’s current
   Q-Day assumption into the calculator. Use the matrix’s Z = 4 / 8 / 12 buttons
   to watch sectors cross between risk states.
