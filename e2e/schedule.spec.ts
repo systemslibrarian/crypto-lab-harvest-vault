@@ -204,3 +204,16 @@ test('the provider card distinguishes origin authentication from the 2029 roadma
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+
+test('blank shared-link inputs keep the preset years and preserve the lesson section', async ({ page }) => {
+  await page.goto('./?sector=library&x=&y=%20&z=#brief');
+  await expect(page.locator('#x-slider')).toHaveValue('30');
+  await expect(page.locator('#y-slider')).toHaveValue('4');
+  await expect(page.locator('#z-slider')).toHaveValue('8');
+  await expect(page.locator('article.verdict')).toContainText('X + Y = 30 + 4 = 34 years');
+  await expect(page.locator('#brief-pre')).toContainText('Latest start for the last classical data to age out by Q-Day: 2000');
+  await page.locator('#x-slider').press('ArrowRight');
+  await expect(page).toHaveURL(/x=31.*#brief$/);
+  await expect(page.locator('article.verdict')).toContainText('X + Y = 31 + 4 = 35 years');
+});

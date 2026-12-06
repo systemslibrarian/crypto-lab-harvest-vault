@@ -82,12 +82,15 @@ function parseStateFromUrl(): void {
 
   // URL uses the canonical Mosca convention: x = data shelf life (X),
   // y = migration time (Y), z = years to Q-Day (Z).
-  const x = Number(p.get('x'));
-  const y = Number(p.get('y'));
-  const z = Number(p.get('z'));
-  if (p.has('x') && Number.isFinite(x)) sensitivityYears = clamp(Math.round(x), 1, 80);
-  if (p.has('y') && Number.isFinite(y)) migrationYears = clamp(Math.round(y), 1, 15);
-  if (p.has('z') && Number.isFinite(z)) qDayYears = clamp(Math.round(z), 1, 20);
+  const readYears = (key: string, maximum: number, fallback: number): number => {
+    const text = p.get(key)?.trim();
+    if (!text) return fallback;
+    const years = Number(text);
+    return Number.isFinite(years) ? clamp(Math.round(years), 1, maximum) : fallback;
+  };
+  sensitivityYears = readYears('x', 80, sensitivityYears);
+  migrationYears = readYears('y', 15, migrationYears);
+  qDayYears = readYears('z', 20, qDayYears);
 
   // Reconcile: keep the named sector only if the values still match its preset;
   // otherwise (or if no/invalid sector param but custom values were given) it's custom.
@@ -109,7 +112,7 @@ function syncUrl(): void {
   p.set('x', String(sensitivityYears));
   p.set('y', String(migrationYears));
   p.set('z', String(qDayYears));
-  window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}`);
+  window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}${window.location.hash}`);
 }
 
 // Debounced variant for high-frequency callers (slider 'input'): WebKit throws
