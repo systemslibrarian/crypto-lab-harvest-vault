@@ -142,7 +142,7 @@ export const SECTOR_RATIONALE: Record<string, string> = {
   legal:
     'Attorney–client privilege is effectively indefinite, so even moderate migration time keeps it firmly at risk.',
   library:
-    'Patron-privacy obligations are long-lived and IT is under-resourced — a soft target with statutory duties.',
+    'The classroom preset gives patron records a long confidentiality lifetime. Replace it with an assumption for your records and assess retention separately.',
   enterprise:
     'Lower sensitivity (~10 years) and faster migration make it the closest to safe, but roadmaps still outlast an optimistic Z.',
   personal:

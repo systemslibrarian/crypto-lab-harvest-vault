@@ -10,9 +10,9 @@ to defeat its key establishment while the contents are still sensitive.
 
 Most of the page is a strategic threat model rather than an algorithm — but
 the central claim, that a PQC upgrade cannot reach backwards, is demonstrated
-rather than asserted. The **Prove it** panel runs a real key exchange in the
-browser, keeps a real wiretap copy of it, and then runs a real break against
-that stored copy: exhaustive discrete-log search over a 24-bit
+rather than asserted. The **Prove it** panel runs a toy key exchange in the
+browser and stores a copy of the generated ciphertext inside that tab. The
+exercise uses a 24-bit
 Diffie-Hellman group, HKDF-SHA-256, AES-256-GCM, and a Ring-LWE KEM
 (n = 256, q = 3329) for the hybrid upgrade. Deploy the upgrade *after* a
 capture and the recorded session still comes back byte-identical; deploy it
@@ -53,7 +53,7 @@ match the literature.
 
 **[systemslibrarian.github.io/crypto-lab-harvest-vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/)**
 
-Capture a real handshake in the **Prove it** panel, deploy the PQC upgrade after the fact, and run Q-Day to watch the recorded session come back byte-identical while the post-upgrade one does not. Then work the Mosca calculator (X + Y > Z) with sector presets and three Q-Day scenarios, click the sector risk matrix to load a sector and watch it cross risk states as Z changes, and generate a copyable risk brief of your inputs, verdict, and top actions. Threat-model, evidence-and-confidence, and self-check panels keep the claim precise; selected sector and slider values are encoded in the URL so a configured view can be shared directly.
+Generate a classroom capture in the **Prove it** panel and compare the results of upgrading before or after that capture. Then work the Mosca calculator (X + Y > Z) with sector presets and three Q-Day scenarios, click the sector risk matrix to load a sector and watch it cross risk states as Z changes, and generate a copyable risk brief of your inputs, verdict, and top actions. Threat-model, evidence-and-confidence, and self-check panels keep the claim precise; selected sector and slider values are encoded in the URL so a configured view can be shared directly.
 
 ## What Can Go Wrong
 

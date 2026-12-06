@@ -1,6 +1,24 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('library confidentiality and record retention are separate from the classroom preset', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=5&y=6&z=8&sector=custom');
+  const sector = page.locator('.sector-context');
+  await expect(sector).toContainText('the end of the last classically protected record’s confidentiality lifetime');
+  await page.locator('.sector-tab[data-sector="library"]').click();
+  await expect(sector).toContainText('30-year preset is a classroom confidentiality assumption');
+  await expect(sector).toContainText('Check retention requirements separately');
+  await expect(sector.getByRole('link', { name: 'Florida Statutes §257.261' }))
+    .toHaveAttribute('href', 'https://flsenate.gov/Laws/Statutes/2026/0257.261');
+  await expect(sector.getByRole('link', { name: /ALA’s library management system/ }))
+    .toHaveAttribute('href', 'https://www.ala.org/advocacy/privacy/guidelines/library-management-systems');
+  await expect(page.getByText('This exercise creates a toy key exchange', { exact: false })).toHaveCount(1);
+  const { violations } = await new AxeBuilder({ page }).include('.sector-context')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});
+
 test('the panel and copyable brief distinguish both deadlines across the boundary', async ({ page }) => {
   await page.goto('./?x=6&y=4&z=10');
   for (const [id, value] of [['y-slider','4'], ['z-slider','10']]) await page.locator('#'+id).fill(value);

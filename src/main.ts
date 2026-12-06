@@ -364,14 +364,14 @@ const sectorContext: Record<Exclude<SectorKey, 'custom'>, { heading: string; bod
   library: {
     heading: 'LIBRARY PATRON PRIVACY CONTEXT',
     body: [
-      'Federal and state library privacy statutes protect patron reading records indefinitely in most jurisdictions. RSA/TLS-encrypted ILS API traffic and patron portal sessions are potential HNDL targets.',
-      'If an adversary is collecting library system traffic today, later decryption can expose patron identities, registration PII, and reading history relationships.',
-      'This is not hypothetical. Libraries are soft targets: high-sensitivity data, under-resourced IT, and legacy ILS upgrade cycles.',
+      `Patron records can remain sensitive for years. The ${SECTOR_PRESETS.library.sensitivityYears}-year preset is a classroom confidentiality assumption. Local law and library policy determine which records are confidential, when disclosure is allowed, and how long records are kept.`,
+      'For example, <a href="https://flsenate.gov/Laws/Statutes/2026/0257.261">Florida Statutes §257.261</a> makes public-library registration and circulation records confidential, subject to specified exceptions. The <a href="https://www.ala.org/advocacy/privacy/guidelines/library-management-systems">ALA’s library management system privacy guidelines</a> address retention and secure disposal.',
+      'A recorded library-system session could expose patron identities or borrowing information if its key establishment is later defeated while the data is still sensitive.',
     ],
     bullets: [
-      'Patron identities linked to reading records may be exposed at Q-Day',
-      'Patron registration PII has long sensitivity under library privacy obligations',
-      'After migration, pre-migration ciphertext remains exposed to future decryption',
+      'Assess the confidentiality lifetime of each kind of patron record',
+      'Check retention requirements separately and minimize unnecessary copies',
+      'Upgrading future sessions cannot change traffic already recorded',
     ],
   },
   enterprise: {
@@ -781,7 +781,7 @@ function createCaptureSection(): string {
   return `
       <section class="panel capture-panel" id="capture">
         <h2>PROVE IT: CAPTURE A HANDSHAKE, THEN UPGRADE</h2>
-        <p class="lead">Everything above this line is arithmetic about calendars. This part is cryptography, run here, in this tab: a real key exchange, a real wiretap copy of it, and a real break against that copy. Then you deploy the upgrade — <em>after</em> the capture — and watch what it does and does not reach.</p>
+        <p class="lead">This exercise creates a toy key exchange and stores a copy of the generated ciphertext inside this tab. Compare the modeled effect of upgrading before or after a classroom capture.</p>
         <p class="capture-scale small-note"><strong>Toy scale, stated plainly.</strong> The classical handshake is Diffie–Hellman in a ${DH_BITS}-bit group (p = ${DH_P.toLocaleString('en-US')}), chosen small enough that the attacker below can exhaust every exponent while you watch. This exercise models finite-field DH. ECDH uses a discrete logarithm over an elliptic-curve group, and RSA key transport has a different mathematical basis. The toy upgrade adds an unreviewed Ring-LWE-style construction at n = ${RLWE_N}, q = ${RLWE_Q}. FIPS 203 specifies a distinct <a href="https://csrc.nist.gov/pubs/fips/203/final">Module-LWE-based ML-KEM</a>. The exercise shows what happens to this recording and key derivation under its classroom assumptions.</p>
         <div class="capture-controls no-print">
           <label for="capture-message">Message to send</label>
@@ -931,7 +931,7 @@ function renderSectorContext(): string {
   if (selectedSector === 'custom') {
     return `
       <h3>CUSTOM CONTEXT</h3>
-      <p>Use the sliders to model your own environment and sensitivity horizon. If X + Y > Z, the modeled confidentiality lifetime extends past Q-Day.</p>
+      <p>Use the sliders to model your environment and sensitivity horizon. If X + Y &gt; Z, the plan puts the end of the last classically protected record’s confidentiality lifetime after the assumed Q-Day.</p>
       <ul>
         <li>Model your real migration timeline, not your best case</li>
         <li>Use conservative and optimistic Q-Day estimates</li>
