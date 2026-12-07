@@ -295,3 +295,15 @@ test('the glossary scopes quantum search and the schedule identifies its baselin
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('mitigation cards distinguish local retention from prior capture and QKD from authentication', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('.');
+  const retention = page.locator('.mitigation-card').filter({ hasText: 'MINIMIZE DATA RETENTION' });
+  const qkd = page.locator('.mitigation-card').filter({ hasText: 'QUANTUM KEY DISTRIBUTION' });
+  await retention.locator('summary').press('Enter');
+  await qkd.locator('summary').press('Enter');
+  await expect(retention).toContainText('Deleting your copy cannot remove a recording already held elsewhere');
+  await expect(qkd).toContainText('The classical discussion still needs authentication.');
+  await expect(qkd).toContainText('depends on the protocol, authentication and implementation');
+});

@@ -438,18 +438,18 @@ const mitigationCards = [
     title: '4. MINIMIZE DATA RETENTION',
     lines: [
       'Delete sensitive communications after useful life',
-      'Data that does not exist cannot be decrypted later',
-      'Reduces historical exposure surface',
+      'Deleting your copy cannot remove a recording already held elsewhere',
+      'Shorter retention reduces the material still stored in systems you control',
       'Applies to email archives, logs, and session recordings',
     ],
   },
   {
-    title: '5. QUANTUM KEY DISTRIBUTION (HIGH VALUE ONLY)',
+    title: '5. QUANTUM KEY DISTRIBUTION',
     lines: [
-      'Physics-based key exchange via photon polarization',
-      'Immune to Shor attacks on RSA/ECC key exchange',
-      'Point-to-point constraints and infrastructure cost are high',
-      'See crypto-lab-bb84 for a live simulation',
+      'Uses quantum states and specialized links to distribute key material',
+      'The quantum exchange does not rely on RSA or elliptic-curve discrete logs. The classical discussion still needs authentication.',
+      'The security claim depends on the protocol, authentication and implementation. Specialized links and hardware add deployment constraints.',
+      'See <a href="https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/">NSA’s QKD overview</a> for the authentication and deployment limits.',
     ],
   },
 ];
