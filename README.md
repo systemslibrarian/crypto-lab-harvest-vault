@@ -37,6 +37,8 @@ match the literature.
 
 **Two planning dates.** Subtracting Y from the estimated Q-Day tells you when to start a migration that finishes on Q-Day. Protecting newly encrypted records for their full shelf life X moves the start X years earlier. For a hypothetical Q-Day in 2040, a three-year migration and records that must stay confidential for ten years, those dates are 2037 and 2027 respectively. Finishing in 2030 gives the last records encrypted under the old system ten years before 2040. This example assumes the old system keeps encrypting records during migration. Changing future encryption also cannot change a ciphertext already copied by somebody else.
 
+A shortfall in every tested scenario describes the migration schedule across that range. Exposure also depends on an adversary recording and retaining traffic, recovering its session keys, and the data remaining sensitive. The sector lifetimes are classroom assumptions. [CISA, NSA and NIST, Quantum-Readiness, p. 1](https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf#page=1).
+
 ## When to Use It
 
 - Explaining to leadership why PQC migration is urgent NOW, not when

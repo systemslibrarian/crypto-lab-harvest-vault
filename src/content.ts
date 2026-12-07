@@ -134,19 +134,19 @@ export const THREAT_MODEL: ThreatRow[] = [
 // Why each sector sits where it does on the risk matrix.
 export const SECTOR_RATIONALE: Record<string, string> = {
   government:
-    'High sensitivity (decades) plus slow migration (legacy systems, certification, coalition interop) puts it deep in the danger zone.',
+    'This scenario combines a long confidentiality lifetime with a migration that includes legacy systems and certification.',
   healthcare:
-    'Genomic and EHR data stay sensitive 50–80+ years while clinical ecosystems migrate slowly — the worst combination of long Y and large X.',
+    'The 50-year classroom assumption illustrates long-lived sensitivity. Estimate X for the actual records and Y for the systems in scope.',
   finance:
-    'Shorter sensitivity than health, but deal flow and strategy data plus fast-but-not-instant migration still cross the line.',
+    'Deal and strategy records can have different confidentiality lifetimes. The dot uses the same classroom X and Y at each selected Z.',
   legal:
-    'Attorney–client privilege is effectively indefinite, so even moderate migration time keeps it firmly at risk.',
+    'The 40-year classroom assumption illustrates the effect of a long confidentiality lifetime for sensitive correspondence.',
   library:
     'The classroom preset gives patron records a long confidentiality lifetime. Replace it with an assumption for your records and assess retention separately.',
   enterprise:
-    'Lower sensitivity (~10 years) and faster migration make it the closest to safe, but roadmaps still outlast an optimistic Z.',
+    'The 10-year confidentiality assumption and 5-year migration are classroom values. The selected Z determines their schedule margin.',
   personal:
-    'You can switch providers quickly (small Y), but financial and health records keep multi-year sensitivity (large X).',
+    'This example assumes a one-year migration. Provider support can change that estimate.',
 };
 
 export interface ZScenario {
@@ -186,12 +186,12 @@ export const MISCONCEPTIONS: Misconception[] = [
   {
     myth: '“This only matters if Q-Day is exactly 2030.”',
     reality:
-      'Wrong. Mosca’s theorem works across the whole plausible range. If X + Y exceeds even the optimistic Z, you are exposed regardless of the exact date.',
+      'Use the planning inequality at each assumed date. When X + Y exceeds even the largest Z in the range, every scenario has a schedule shortfall. Actual exposure also requires traffic an adversary can record, retain and later decrypt.',
   },
   {
     myth: '“This is only a government problem.”',
     reality:
-      'Wrong. Healthcare, legal, finance, libraries, and research hold data that must stay secret for decades — far longer than the migration-plus-Q-Day window.',
+      'Any sector can have data that must stay confidential long after collection. Use the specific records, their protection and the planned migration to assess the scenario.',
   },
 ];
 

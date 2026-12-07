@@ -320,7 +320,7 @@ const sectorContext: Record<Exclude<SectorKey, 'custom'>, { heading: string; bod
     heading: 'GOVERNMENT / CLASSIFIED CONTEXT',
     body: [
       'Classified data often keeps sensitivity for decades. Migration is slowed by legacy systems, coalition interoperability, and certification gates.',
-      'HNDL is not a future threat - it is a present collection strategy targeting high-value state communications now.',
+      'The HNDL planning scenario assumes an adversary could record and retain traffic today. The scenario supplies no evidence that anyone has collected these communications for future quantum decryption.',
     ],
     bullets: [
       'Diplomatic cables and source identities can remain sensitive long after Q-Day',
@@ -331,7 +331,7 @@ const sectorContext: Record<Exclude<SectorKey, 'custom'>, { heading: string; bod
   healthcare: {
     heading: 'HEALTHCARE CONTEXT',
     body: [
-      'Patient records and genomic data can require confidentiality for 50 to 80+ years. Clinical ecosystems are difficult to migrate quickly.',
+      `Patient records and genomic data can remain sensitive for years. The ${SECTOR_PRESETS.healthcare.sensitivityYears}-year preset is a classroom confidentiality assumption. Choose a lifetime for the records in scope.`,
       'Captured encrypted traffic from provider portals and hospital APIs may remain sensitive long after Q-Day.',
     ],
     bullets: [
@@ -344,7 +344,7 @@ const sectorContext: Record<Exclude<SectorKey, 'custom'>, { heading: string; bod
     heading: 'FINANCIAL SERVICES CONTEXT',
     body: [
       'Financial messaging, trading strategy, and deal flow can have multi-year to multi-decade sensitivity windows.',
-      'Adversaries harvesting market-sensitive encrypted traffic gain delayed intelligence once quantum capability arrives.',
+      'An adversary could gain intelligence if they retain captured traffic, later recover its session keys and the information is still valuable.',
     ],
     bullets: [
       'SWIFT and interbank channels are persistent strategic targets',
@@ -355,13 +355,13 @@ const sectorContext: Record<Exclude<SectorKey, 'custom'>, { heading: string; bod
   legal: {
     heading: 'LEGAL / LAW FIRM CONTEXT',
     body: [
-      'Attorney-client privilege can effectively be indefinite. Encrypted legal communication captured now may be readable later.',
+      `Privileged communications can remain sensitive for years. The ${SECTOR_PRESETS.legal.sensitivityYears}-year preset is a classroom confidentiality assumption.`,
       'Long case timelines mean historical confidentiality failures can still produce current harm.',
     ],
     bullets: [
       'Privileged correspondence is high-value long-sensitivity data',
       'Discovery archives and litigation records raise retention exposure',
-      'Transition delay increases permanent privilege risk',
+      'Transition delays can increase the amount of traffic that is still sensitive if a captured session can later be decrypted',
     ],
   },
   library: {

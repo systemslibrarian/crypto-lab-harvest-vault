@@ -1,6 +1,30 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('sector examples distinguish schedule shortfalls from actual traffic exposure', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=10&y=4');
+  const scenarios = page.locator('#scenario-strip .sc-verdict');
+  await expect(scenarios).toHaveText(Array(3).fill('Risk in this scenario'));
+  const dateClaim = page.locator('.myth-card').filter({ hasText: 'exactly 2030' });
+  await expect(dateClaim).toContainText('every scenario has a schedule shortfall');
+  await expect(dateClaim).toContainText('record, retain and later decrypt');
+  await page.locator('#x-slider').fill('2');
+  await expect(scenarios.first()).toHaveText('Risk in this scenario');
+  await expect(scenarios.last()).toHaveText('Buffer in this scenario');
+
+  const context = page.locator('.sector-context');
+  await page.locator('.sector-tab[data-sector="government"]').click();
+  await expect(context).toContainText('supplies no evidence that anyone has collected these communications');
+  await page.locator('.sector-tab[data-sector="healthcare"]').click();
+  await expect(context).toContainText('50-year preset is a classroom confidentiality assumption');
+  await page.locator('.sector-tab[data-sector="legal"]').click();
+  await expect(context).toContainText('40-year preset is a classroom confidentiality assumption');
+  const { violations } = await new AxeBuilder({ page }).include('.sector-context').include('.myth-card')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});
+
 test('library confidentiality and record retention are separate from the classroom preset', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./?x=5&y=6&z=8&sector=custom');
