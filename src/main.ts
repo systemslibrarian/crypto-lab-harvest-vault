@@ -1081,7 +1081,8 @@ function briefText(): string {
 
 const copyFeedback = new WeakMap<HTMLButtonElement, { label: string; timer?: number }>();
 
-async function copyToClipboard(text: string, btn: HTMLButtonElement): Promise<void> {
+async function copyToClipboard(currentText: () => string, btn: HTMLButtonElement): Promise<void> {
+  const text = currentText();
   const previous = copyFeedback.get(btn);
   window.clearTimeout(previous?.timer);
   const feedback: { label: string; timer?: number } = {
@@ -1092,6 +1093,7 @@ async function copyToClipboard(text: string, btn: HTMLButtonElement): Promise<vo
   let message = 'Copied!';
   try {
     await navigator.clipboard.writeText(text);
+    if (currentText() !== text) message = 'Earlier result copied — copy again for current values';
   } catch {
     message = 'Copy failed — select & copy manually';
   }
@@ -1563,7 +1565,7 @@ function renderApp(): void {
   });
 
   const copyVerdictBtn = document.querySelector<HTMLButtonElement>('#copy-verdict');
-  copyVerdictBtn?.addEventListener('click', () => copyToClipboard(verdictText(moscaForState()), copyVerdictBtn));
+  copyVerdictBtn?.addEventListener('click', () => copyToClipboard(() => verdictText(moscaForState()), copyVerdictBtn));
 
   document.querySelectorAll<HTMLSelectElement>('[data-brief-evidence]').forEach(select => {
     select.addEventListener('change', () => {
@@ -1574,7 +1576,7 @@ function renderApp(): void {
   });
 
   const copyBriefBtn = document.querySelector<HTMLButtonElement>('#copy-brief');
-  copyBriefBtn?.addEventListener('click', () => copyToClipboard(briefText(), copyBriefBtn));
+  copyBriefBtn?.addEventListener('click', () => copyToClipboard(briefText, copyBriefBtn));
 
   document.querySelector<HTMLButtonElement>('#print-brief')?.addEventListener('click', () => window.print());
 
