@@ -72,7 +72,7 @@ const STATES: State[] = [
       await expect(page.locator('.capture-empty')).toContainText('store is empty');
       await expect(page.locator('#timeline-details h3')).toContainText('YOU ARE HERE');
       await expect(page.locator('.quiz-score')).toContainText('Answer to check');
-      await expect(page.locator('#matrix-info')).toContainText('Hover or focus a sector dot');
+      await expect(page.locator('#matrix-info')).toContainText('Focus a sector to see its profile at the selected Q-Day');
     },
   },
   {
@@ -199,7 +199,7 @@ const STATES: State[] = [
       // Focusing the dot repopulates the aria-live profile the rebuild reset.
       await page.locator('.matrix-dot', { hasText: 'Government' }).focus();
       await expect(page.locator('#matrix-info')).toContainText('Government / Classified');
-      await expect(page.locator('#matrix-info')).toContainText('CRITICAL');
+      await expect(page.locator('#matrix-info')).toContainText('Risk in this scenario');
     },
   },
   {
