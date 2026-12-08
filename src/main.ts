@@ -239,7 +239,8 @@ function createMatrixDots(): string {
         { migrationYears: preset.migrationYears, sensitivityYears: preset.sensitivityYears, qDayYears: matrixZ },
         PLANNING_BASE_YEAR,
       );
-      return `<button class="matrix-dot ${risk.riskLevel}" style="left:${x}%;bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${preset.label}: ${scenarioVerdict(risk)} at Z=${matrixZ}. Activate to load this sector and Q-Day into the calculator.">${preset.label}</button>`;
+      const summary = `X=${risk.X}, Y=${risk.Y} · ${scenarioVerdict(risk)}`;
+      return `<button class="matrix-dot ${risk.riskLevel}" style="--matrix-left:${x}%;--matrix-bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${preset.label} ${summary} at Z=${matrixZ}. Activate to load this sector and Q-Day into the calculator.">${preset.label} <span class="matrix-dot-values">${summary}</span></button>`;
     })
     .join('');
 }
@@ -1373,24 +1374,24 @@ function renderApp(): void {
 
       <section class="panel matrix-panel" id="mitigations">
         <h2>SECTOR RISK MATRIX + MITIGATIONS</h2>
-        <p class="small-note">The dots use classroom presets. Focus a dot to see its schedule calculation for the selected Q-Day.</p>
+        <p class="small-note">Focus a sector to see its schedule calculation for the selected Q-Day. X is the confidentiality lifetime and Y is migration time, both in years.</p>
         <div class="matrix-wrap">
           <div class="matrix-controls">
             <span class="small-note">Q-Day assumption:</span>
             <div class="matrix-z" role="group" aria-label="Q-Day assumption for the matrix">${createMatrixZToggle()}</div>
           </div>
-          <div class="matrix-grid" id="matrix-grid" role="group" aria-label="Sector risk matrix: horizontal axis migration difficulty, vertical axis data sensitivity">
-            <div class="matrix-axis-x">Migration Difficulty: Easy → Hard</div>
-            <div class="matrix-axis-y">Data Sensitivity: Low → High</div>
+          <div class="matrix-grid" id="matrix-grid" role="group" aria-label="Sector planning scenarios">
+            <div class="matrix-axis-x">Migration time (Y): short → long</div>
+            <div class="matrix-axis-y">Confidentiality lifetime (X): short → long</div>
             ${createMatrixDots()}
           </div>
           <div class="matrix-legend small-note">
             <span><span class="legend-dot at"></span> risk in this scenario (X + Y &gt; Z)</span>
             <span><span class="legend-dot ok"></span> zero or positive buffer (X + Y ≤ Z)</span>
-            <span>Use the matrix Q-Day buttons to watch dots cross between states.</span>
+            <span>Change Z to compare the sector verdicts.</span>
           </div>
           <article class="matrix-info" id="matrix-info" aria-live="polite">
-            Hover or focus a sector dot to see its profile at the selected Q-Day; activate it to load that sector and Q-Day into the calculator above.
+            Focus a sector to see its profile at the selected Q-Day. Activate it to load that sector and Q-Day into the calculator above.
           </article>
         </div>
 

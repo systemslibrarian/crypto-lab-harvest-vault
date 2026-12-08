@@ -770,10 +770,6 @@ input[type='range'] {
   min-height: 340px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  /* Clip edge dots so they can't spill past the panel and trigger horizontal
-     page scroll on narrow screens (WCAG 1.4.10). */
-  overflow: hidden;
-  background: linear-gradient(90deg, rgba(0, 204, 102, 0.08), rgba(255, 34, 34, 0.13));
 }
 
 .matrix-axis-x,
@@ -795,6 +791,8 @@ input[type='range'] {
 
 .matrix-dot {
   position: absolute;
+  left: clamp(80px, var(--matrix-left), calc(100% - 80px));
+  bottom: clamp(42px, var(--matrix-bottom), calc(100% - 40px));
   transform: translate(-50%, 50%);
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -805,6 +803,10 @@ input[type='range'] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.matrix-dot-values {
+  display: none;
 }
 
 .matrix-dot.critical,
@@ -1748,12 +1750,29 @@ html[data-theme='light'] .act-3 {
   }
 
   .matrix-grid {
-    min-height: 300px;
+    display: grid;
+    gap: 0.45rem;
+    min-height: 0;
+    padding: 0.55rem;
+  }
+
+  .matrix-axis-x,
+  .matrix-axis-y {
+    display: none;
   }
 
   .matrix-dot {
-    max-width: 118px;
+    position: static;
+    transform: none;
+    border-radius: 0.5rem;
+    max-width: none;
     min-height: 44px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .matrix-dot-values {
+    display: block;
   }
 
   /* Keep the segments proportional on mobile too (don't force equal thirds — that
