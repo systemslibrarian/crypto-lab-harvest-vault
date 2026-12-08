@@ -4,9 +4,9 @@
  *
  * Everything here is computed. Nothing is narrated. The three moving parts:
  *
- *  1. A classical handshake whose hardness is a discrete log — at 24 bits, so the
- *     page's own attacker can actually solve it in the browser. This stands in for
- *     ECDH/RSA, whose discrete log / factoring falls to Shor at real sizes.
+ *  1. A finite-field Diffie–Hellman handshake uses a deliberately small,
+ *     24-bit prime. ECDH uses a different group and RSA key transport relies
+ *     on the difficulty of factoring. This exhibit implements neither.
  *  2. A hybrid handshake that mixes that same discrete-log secret with a Ring-LWE
  *     KEM secret (see lattice.ts). The attacker still solves the discrete log — it
  *     just no longer has all the key material.
@@ -31,12 +31,10 @@ import {
  * Toy Diffie-Hellman group. p is a 24-bit safe prime (p = 2q + 1) and g = 4
  * generates the order-q subgroup, so private exponents live in [1, q).
  *
- * SCALE, STATED PLAINLY: real DH uses 2048-bit or larger p (or a 256-bit elliptic
- * curve). 24 bits is roughly 10^610 times smaller than RSA-2048's key space, and
- * is chosen precisely so the exhaustive search below finishes while you watch.
- * The point is not that small groups are weak — everyone knows that. The point is
- * that once the search finishes, the *stored* ciphertext opens, however long ago
- * it was recorded.
+ * The prime is small so the classroom simulation can finish in the browser.
+ * A modulus width alone does not express equivalent security across systems.
+ * The demonstration compares whether a later upgrade changes previously
+ * recorded ciphertext.
  */
 export const DH_P = 16776899;
 export const DH_G = 4;

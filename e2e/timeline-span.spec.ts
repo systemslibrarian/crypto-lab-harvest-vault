@@ -53,3 +53,24 @@ test('timeline bars measure years under the scenario', async ({ page }) => {
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(violations).toEqual([]);
 });
+
+test('timeline distinguishes a capture scenario from evidence and dates the NIST submissions', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./#timeline');
+  const detail = page.locator('#timeline-details');
+  await expect(detail).toContainText('Someone with access could record and retain encrypted traffic');
+  await expect(detail).toContainText('A signature compromise alone does not expose past session keys.');
+  await expect(detail).toContainText('This timeline provides no evidence of actual collection.');
+  await expect(detail.getByRole('link', { name: /NIST IR 8547/ })).toHaveAttribute('href', /NIST\.IR\.8547\.ipd\.pdf/);
+
+  const call = page.getByRole('button', { name: /NIST PQC process begins/ }).filter({ visible: true });
+  await call.press('Enter');
+  await expect(detail).toContainText('In 2017 it received 82 submissions and announced 69 first-round candidates.');
+  await expect(call).toHaveAttribute('aria-current', 'true');
+  await expect(detail).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(detail.getByRole('link', { name: /NIST Post-Quantum Cryptography Standardization Timeline/ })).toBeFocused();
+  const result = await new AxeBuilder({ page }).include('#timeline')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+});

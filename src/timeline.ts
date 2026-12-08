@@ -34,7 +34,9 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     label: 'NIST PQC process begins',
     category: 'standard',
     description:
-      'NIST initiates post-quantum cryptography standardization. 82 initial submissions from global researchers.',
+      'NIST issued its call for proposals in 2016. In 2017 it received 82 submissions and announced 69 first-round candidates.',
+    source: 'NIST Post-Quantum Cryptography Standardization Timeline, slide 7.',
+    sourceUrl: 'https://csrc.nist.gov/csrc/media/presentations/2025/nist-pqc-migration-project-and-crypto-agility-proj/nist_pqc_migration_project-newhouse_2.10.pdf#page=7',
   },
   {
     year: 2022,
@@ -48,7 +50,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     label: 'NIST FIPS 203/204/205 finalized',
     category: 'standard',
     description:
-      'ML-KEM, ML-DSA, SLH-DSA standardized. First PQC standards available for deployment.',
+      'ML-KEM, ML-DSA, SLH-DSA standardized. These were the first finalized FIPS standards from this NIST project.',
   },
   {
     year: 2025,
@@ -82,7 +84,9 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     label: 'YOU ARE HERE — data encrypted today',
     category: 'harvest',
     description:
-      'Every RSA/ECC-encrypted communication sent today is potentially stored by state-level adversaries. The harvest is ongoing.',
+      'Someone with access could record and retain encrypted traffic. Later decryption would require recovering the session keys, for example from vulnerable RSA key transport or classical Diffie–Hellman. A signature compromise alone does not expose past session keys. This timeline provides no evidence of actual collection.',
+    source: 'NIST IR 8547 initial public draft, §§3, 3.1.2–3.1.3.',
+    sourceUrl: 'https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf#page=15',
   },
   {
     year: 2026,

@@ -208,9 +208,9 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'PFS', def: 'Perfect Forward Secrecy — ephemeral per-session keys, so compromising a long-term key doesn’t expose past sessions. Classical PFS does not prevent a quantum attacker from solving the recorded ephemeral public exchange.' },
   { term: 'ML-KEM (FIPS 203)', def: 'NIST-standardized Module-LWE key-encapsulation mechanism derived from CRYSTALS-Kyber.' },
   { term: 'ML-DSA (FIPS 204)', def: 'NIST-standardized post-quantum digital signature algorithm (formerly Dilithium).' },
-  { term: 'Shor’s algorithm', def: 'Quantum algorithm that efficiently breaks RSA and elliptic-curve crypto — the engine behind HNDL.' },
+  { term: 'Shor’s algorithm', def: 'On a sufficiently capable quantum computer, Shor’s algorithms can solve integer factoring and discrete logarithms in the classical groups discussed here. For this threat model, the exposed operation is vulnerable key establishment.' },
   { term: 'Grover’s algorithm', def: 'An ideal quantum search of N candidates uses on the order of √N queries. For AES-256 key search, that is on the order of 2¹²⁸ queries. Practical costs depend on the circuit, available hardware and depth limits.' },
-  { term: 'RSA / ECC', def: 'Public-key systems used for key exchange and signatures; both broken by Shor.' },
+  { term: 'RSA / ECC', def: 'RSA key transport relies on RSA and can be undermined by factoring. Elliptic-curve Diffie–Hellman relies on the elliptic-curve discrete logarithm problem. RSA signatures and elliptic-curve signatures serve authentication.' },
   { term: 'ECDHE', def: 'Elliptic-Curve Diffie–Hellman Ephemeral — classical forward secrecy, but still quantum-vulnerable if the handshake is captured.' },
   { term: 'Hybrid key exchange', def: 'Combining classical and post-quantum key establishment. A sound combiner aims to protect confidentiality when either component remains secure.' },
 ];

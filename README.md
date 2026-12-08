@@ -169,7 +169,9 @@ mitigations help, and a self-check.
   [migration project](https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc)
   for cryptographic discovery and interoperability context.
 - **Threat-model, protocol-example, and misconception** panels that keep the
-  claim precise (the RSA/ECC handshake is the target; AES-256 is not broken).
+  claim precise. The toy experiment targets finite-field Diffie–Hellman.
+  Recorded RSA key transport and ECDH raise similar confidentiality questions
+  through their own assumptions. A broken signature does not reveal the session key.
 - **Evidence & Confidence** section: every major claim is labelled
   (confirmed / standardized / estimate / illustrative / recommendation) and
   linked to a primary source.
