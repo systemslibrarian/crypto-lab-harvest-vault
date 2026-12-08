@@ -127,6 +127,11 @@ what NIST itself publishes. The joint federal guidance that does exist is the CI
 ([CISA](https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography)),
 which names no year.
 
+**Official guidance — 3 December 2026** (*official guidance · announced revision, not yet published*):
+
+- **Non-NSS (NIST).** The [NIST statement of 3 December 2026](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) says organizations should “aggressively accelerate” their planned post-quantum transition, prioritizing high-risk and critical applications and systems, and that NIST will soon release a revised, more aggressive deprecation timeline. NIST also says it remains confident in the security of its post-quantum standards. The statement sets no dates and does not mention IR 8547, so the IR 8547 quotations above and the lab's calculations are unchanged; no new deadline is assumed.
+- **NSS (NSA).** The [NSA release of 2 December 2026](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) advises an immediate transition to post-quantum cryptography for National Security Systems, where CNSA 2.0 is the applicable suite. The NSS milestones above are unchanged.
+
 ## How to Run Locally
 
 ```bash
