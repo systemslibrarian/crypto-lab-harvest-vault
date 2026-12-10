@@ -85,8 +85,8 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     category: 'harvest',
     description:
       'Someone with access could record and retain encrypted traffic. Later decryption would require recovering the session keys, for example from vulnerable RSA key transport or classical Diffie–Hellman. A signature compromise alone does not expose past session keys. This timeline provides no evidence of actual collection.',
-    source: 'NIST IR 8547 initial public draft, §§3, 3.1.2–3.1.3.',
-    sourceUrl: 'https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf#page=15',
+    source: 'NIST IR 8547 final (October 2026), §§1 and 3.1.3.',
+    sourceUrl: 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=16',
   },
   {
     year: 2026,

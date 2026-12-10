@@ -61,7 +61,9 @@ test('timeline distinguishes a capture scenario from evidence and dates the NIST
   await expect(detail).toContainText('Someone with access could record and retain encrypted traffic');
   await expect(detail).toContainText('A signature compromise alone does not expose past session keys.');
   await expect(detail).toContainText('This timeline provides no evidence of actual collection.');
-  await expect(detail.getByRole('link', { name: /NIST IR 8547/ })).toHaveAttribute('href', /NIST\.IR\.8547\.ipd\.pdf/);
+  await expect(detail.getByRole('link', { name: /NIST IR 8547 final/ })).toHaveAttribute(
+    'href', 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=16',
+  );
 
   const call = page.getByRole('button', { name: /NIST PQC process begins/ }).filter({ visible: true });
   await call.press('Enter');
