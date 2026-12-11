@@ -266,7 +266,7 @@ function createScenarioStrip(): string {
     const qd = Math.max(s.year - PLANNING_BASE_YEAR, 1);
     const m = computeMosca({ migrationYears, sensitivityYears, qDayYears: qd }, PLANNING_BASE_YEAR);
     return `
-      <div class="scenario-chip ${m.atRisk ? 'at-risk' : 'ok'}">
+      <div class="scenario-chip ${m.atRisk ? 'at-risk' : m.riskMargin === 0 ? 'zero-buffer' : 'ok'}">
         <span class="sc-label">${s.label} · Q-Day ${s.year}</span>
         <span class="sc-verdict">${scenarioVerdict(m)}</span>
         <span class="sc-math">X+Y=${m.XplusY} vs Z=${m.Z}</span>
@@ -973,6 +973,10 @@ function scenarioVerdict(result: MoscaResult): string {
   return 'Buffer in this scenario';
 }
 
+function verdictClass(result: MoscaResult): string {
+  return result.riskMargin === 0 ? 'zero-buffer' : result.riskLevel;
+}
+
 // One short line for the polite live region — announcing the full verdict block on
 // every slider 'input' would flood a screen reader. This coalesces to the latest.
 function moscaStatus(mosca: MoscaResult): string {
@@ -1149,7 +1153,7 @@ function refreshDynamic(evidenceReset = false): void {
 
   const verdict = document.querySelector<HTMLElement>('.verdict');
   if (verdict) {
-    verdict.className = `verdict ${mosca.riskLevel}`;
+    verdict.className = `verdict ${verdictClass(mosca)}`;
     verdict.innerHTML = verdictInner(mosca);
   }
   const status = moscaStatus(mosca);
@@ -1340,7 +1344,7 @@ function renderApp(): void {
         </div>
 
         <p class="sr-only" id="mosca-status" role="status" aria-live="polite">${moscaStatus(mosca)}</p>
-        <article class="verdict ${mosca.riskLevel}">${verdictInner(mosca)}</article>
+        <article class="verdict ${verdictClass(mosca)}">${verdictInner(mosca)}</article>
         <div class="verdict-actions no-print">
           <button type="button" id="copy-verdict" class="action-btn small">Copy verdict</button>
           <span class="small-note copy-status" id="copy-verdict-status" role="status" aria-atomic="true"></span>

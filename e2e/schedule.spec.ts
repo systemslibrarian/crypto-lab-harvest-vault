@@ -311,3 +311,28 @@ test('mitigation cards distinguish local retention from prior capture and QKD fr
   await expect(qkd).toContainText('The classical discussion still needs authentication.');
   await expect(qkd).toContainText('depends on the protocol, authentication and implementation');
 });
+
+test('break-even uses a distinct caution treatment in the planner and scenario strip', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=5&y=4&z=9');
+  const verdict = page.locator('article.verdict');
+  const late = page.locator('.scenario-chip').filter({ hasText: 'Q-Day 2035' });
+  await expect(verdict).toContainText('Zero-year buffer in this scenario');
+  await expect(late).toContainText('Zero-year buffer in this scenario');
+  await expect(verdict).toHaveClass(/\bzero-buffer\b/);
+  await expect(late).toHaveClass(/\bzero-buffer\b/);
+  const caution = await verdict.evaluate(node => getComputedStyle(node).borderLeftColor);
+  expect(await late.evaluate(node => getComputedStyle(node).borderLeftColor)).toBe(caution);
+  const audit = await new AxeBuilder({ page }).include('article.verdict').include('#scenario-strip')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(audit.violations).toEqual([]);
+
+  await page.locator('#x-slider').press('ArrowLeft');
+  await expect(verdict).toContainText('Buffer in this scenario');
+  expect(await verdict.evaluate(node => getComputedStyle(node).borderLeftColor)).not.toBe(caution);
+  await expect(late).toHaveClass(/\bok\b/);
+  await page.locator('#x-slider').press('ArrowRight');
+  await page.locator('#x-slider').press('ArrowRight');
+  await expect(verdict).toContainText('Risk in this scenario');
+  await expect(late).toHaveClass(/\bat-risk\b/);
+});

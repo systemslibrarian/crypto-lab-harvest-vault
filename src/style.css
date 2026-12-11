@@ -732,7 +732,8 @@ input[type='range'] {
 }
 
 .verdict.high,
-.verdict.moderate {
+.verdict.moderate,
+.verdict.zero-buffer {
   border-color: var(--warning);
   background-color: rgba(255, 170, 0, 0.15);
 }
@@ -1267,6 +1268,15 @@ input[type='range'] {
 
 .scenario-chip.at-risk .sc-verdict {
   color: var(--danger);
+}
+
+.scenario-chip.zero-buffer {
+  border-left-color: var(--warning);
+  background: rgba(255, 170, 0, 0.08);
+}
+
+.scenario-chip.zero-buffer .sc-verdict {
+  color: var(--warning);
 }
 
 .scenario-chip.ok {
