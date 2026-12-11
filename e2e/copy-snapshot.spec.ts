@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('the copy result identifies a snapshot superseded during the write', async ({ page }) => {
@@ -12,6 +13,7 @@ test('the copy result identifies a snapshot superseded during the write', async 
   const slider = page.locator('#z-slider');
   const brief = page.locator('#copy-brief');
   const current = page.locator('#brief-pre');
+  const status = page.locator('#copy-brief-status');
 
   await brief.press('Enter');
   await expect(page.locator('body')).toHaveAttribute('data-queued-copy', /Zero-year buffer/);
@@ -19,10 +21,16 @@ test('the copy result identifies a snapshot superseded during the write', async 
   await expect(current).toContainText('Buffer in this scenario');
   await expect(current).toContainText('Latest start to finish migration by Q-Day: 2033');
   await page.evaluate(() => window.dispatchEvent(new Event('finish-audit-copy')));
-  await expect(brief).toHaveText('Earlier result copied — copy again for current values');
+  await expect(status).toHaveRole('status');
+  await expect(status).toHaveText('Earlier result copied — copy again for current values');
+  await expect(brief).toHaveAccessibleName('Copy brief');
 
   await brief.press('Enter');
   await expect(page.locator('body')).toHaveAttribute('data-queued-copy', /Latest start to finish migration by Q-Day: 2033/);
   await page.evaluate(() => window.dispatchEvent(new Event('finish-audit-copy')));
-  await expect(brief).toHaveText('Copied!');
+  await expect(status).toHaveText('Copied!');
+  await expect(brief).toBeFocused();
+  const { violations } = await new AxeBuilder({ page }).include('#brief .brief-actions')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
 });

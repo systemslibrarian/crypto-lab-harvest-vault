@@ -220,16 +220,16 @@ const STATES: State[] = [
     },
   },
   {
-    // Both copy chips repaint to "Copied!" for 1.8s after a successful copy —
+    // Both live status regions show "Copied!" for 1.8s after a successful copy —
     // a real, reachable rendering that reverts on a timer, so it is only ever
     // scannable by driving it.
     label: 'copy confirmations',
     drive: async (page) => {
       await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
       await page.click('#copy-verdict');
-      await expect(page.locator('#copy-verdict')).toHaveText('Copied!');
+      await expect(page.locator('#copy-verdict-status')).toHaveText('Copied!');
       await page.click('#copy-brief');
-      await expect(page.locator('#copy-brief')).toHaveText('Copied!');
+      await expect(page.locator('#copy-brief-status')).toHaveText('Copied!');
     },
   },
   {

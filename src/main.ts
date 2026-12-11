@@ -1079,16 +1079,14 @@ function briefText(): string {
   ].join('\n');
 }
 
-const copyFeedback = new WeakMap<HTMLButtonElement, { label: string; timer?: number }>();
+const copyFeedback = new WeakMap<HTMLElement, { timer?: number }>();
 
-async function copyToClipboard(currentText: () => string, btn: HTMLButtonElement): Promise<void> {
+async function copyToClipboard(currentText: () => string, status: HTMLElement): Promise<void> {
   const text = currentText();
-  const previous = copyFeedback.get(btn);
-  window.clearTimeout(previous?.timer);
-  const feedback: { label: string; timer?: number } = {
-    label: previous?.label ?? btn.textContent ?? '',
-  };
-  copyFeedback.set(btn, feedback);
+  window.clearTimeout(copyFeedback.get(status)?.timer);
+  const feedback: { timer?: number } = {};
+  copyFeedback.set(status, feedback);
+  status.textContent = '';
 
   let message = 'Copied!';
   try {
@@ -1097,11 +1095,11 @@ async function copyToClipboard(currentText: () => string, btn: HTMLButtonElement
   } catch {
     message = 'Copy failed — select & copy manually';
   }
-  if (copyFeedback.get(btn) !== feedback) return;
-  btn.textContent = message;
+  if (copyFeedback.get(status) !== feedback) return;
+  status.textContent = message;
   feedback.timer = window.setTimeout(() => {
-    btn.textContent = feedback.label;
-    copyFeedback.delete(btn);
+    status.textContent = '';
+    copyFeedback.delete(status);
   }, 1800);
 }
 
@@ -1139,6 +1137,8 @@ function verdictInner(mosca: MoscaResult): string {
 // rebuilding the whole app — rebuilding would destroy the <input> the user is
 // dragging (breaking continuous drag, badly so on touch/mobile).
 function refreshDynamic(evidenceReset = false): void {
+  setText('#copy-verdict-status', '');
+  setText('#copy-brief-status', '');
   const qDayYearAbsolute = PLANNING_BASE_YEAR + qDayYears;
   const mosca = computeMosca({ migrationYears, sensitivityYears, qDayYears }, PLANNING_BASE_YEAR);
 
@@ -1343,6 +1343,7 @@ function renderApp(): void {
         <article class="verdict ${mosca.riskLevel}">${verdictInner(mosca)}</article>
         <div class="verdict-actions no-print">
           <button type="button" id="copy-verdict" class="action-btn small">Copy verdict</button>
+          <span class="small-note copy-status" id="copy-verdict-status" role="status" aria-atomic="true"></span>
           <button type="button" id="reset-calc" class="action-btn small">Reset</button>
         </div>
 
@@ -1369,6 +1370,7 @@ function renderApp(): void {
         </fieldset>
         <div class="brief-actions no-print">
           <button type="button" id="copy-brief" class="action-btn">Copy brief</button>
+          <span class="small-note copy-status" id="copy-brief-status" role="status" aria-atomic="true"></span>
           <button type="button" id="print-brief" class="action-btn">Print / Save as PDF</button>
         </div>
         <pre class="brief-pre" id="brief-pre" tabindex="0" role="group" aria-label="Generated risk brief">${escapeHtml(briefText())}</pre>
@@ -1565,18 +1567,19 @@ function renderApp(): void {
   });
 
   const copyVerdictBtn = document.querySelector<HTMLButtonElement>('#copy-verdict');
-  copyVerdictBtn?.addEventListener('click', () => copyToClipboard(() => verdictText(moscaForState()), copyVerdictBtn));
+  copyVerdictBtn?.addEventListener('click', () => copyToClipboard(() => verdictText(moscaForState()), document.querySelector<HTMLElement>('#copy-verdict-status')!));
 
   document.querySelectorAll<HTMLSelectElement>('[data-brief-evidence]').forEach(select => {
     select.addEventListener('change', () => {
       if (!evidenceStatuses.includes(select.value)) return;
       briefEvidence.set(select.dataset.briefEvidence!, select.value);
+      setText('#copy-brief-status', '');
       setText('#brief-pre', briefText());
     });
   });
 
   const copyBriefBtn = document.querySelector<HTMLButtonElement>('#copy-brief');
-  copyBriefBtn?.addEventListener('click', () => copyToClipboard(briefText, copyBriefBtn));
+  copyBriefBtn?.addEventListener('click', () => copyToClipboard(briefText, document.querySelector<HTMLElement>('#copy-brief-status')!));
 
   document.querySelector<HTMLButtonElement>('#print-brief')?.addEventListener('click', () => window.print());
 

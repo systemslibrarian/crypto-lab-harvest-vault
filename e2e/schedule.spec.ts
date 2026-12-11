@@ -242,7 +242,7 @@ test('blank shared-link inputs keep the preset years and preserve the lesson sec
   await expect(page.locator('article.verdict')).toContainText('X + Y = 31 + 4 = 35 years');
 });
 
-test('repeated copy attempts restore the action label and report the latest result', async ({ page }) => {
+test('repeated copy attempts keep the action name and announce the latest result', async ({ page }) => {
   await page.goto('./?sector=personal&z=11');
   await page.clock.install();
   await page.evaluate(() => {
@@ -256,21 +256,25 @@ test('repeated copy attempts restore the action label and report the latest resu
   });
 
   const brief = page.locator('#copy-brief');
+  const briefStatus = page.locator('#copy-brief-status');
   await brief.press('Enter');
-  await expect(brief).toHaveText('Copied!');
+  await expect(briefStatus).toHaveText('Copied!');
   await brief.press('Enter');
-  await expect(brief).toHaveText('Copy failed — select & copy manually');
+  await expect(briefStatus).toHaveText('Copy failed — select & copy manually');
   await page.clock.fastForward(2000);
-  await expect(brief).toHaveText('Copy brief');
+  await expect(briefStatus).toBeEmpty();
+  await expect(brief).toHaveAccessibleName('Copy brief');
   await expect(brief).toBeFocused();
 
   const verdict = page.locator('#copy-verdict');
+  const verdictStatus = page.locator('#copy-verdict-status');
   await verdict.press('Enter');
-  await expect(verdict).toHaveText('Copied!');
+  await expect(verdictStatus).toHaveText('Copied!');
   await verdict.press('Enter');
-  await expect(verdict).toHaveText('Copied!');
+  await expect(verdictStatus).toHaveText('Copied!');
   await page.clock.fastForward(2000);
-  await expect(verdict).toHaveText('Copy verdict');
+  await expect(verdictStatus).toBeEmpty();
+  await expect(verdict).toHaveAccessibleName('Copy verdict');
   await expect(verdict).toBeFocused();
 });
 

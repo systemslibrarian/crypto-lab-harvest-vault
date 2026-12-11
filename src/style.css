@@ -1562,6 +1562,11 @@ section[id] {
   margin: 0.7rem 0;
 }
 
+.copy-status {
+  align-self: center;
+  margin: 0;
+}
+
 .brief-evidence {
   min-width: 0;
   margin: 0.85rem 0;
