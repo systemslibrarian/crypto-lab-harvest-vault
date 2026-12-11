@@ -3,6 +3,8 @@ export const CNSA_FAQ = {
   url: 'https://www.nsa.gov/Press-Room/Digital-Media-Center/Document-Gallery/igphoto/2003071836/',
 };
 export const FEDERAL_PQC_ORDER = 'https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/';
+export const PLANNING_BASE_YEAR = 2026;
+export const PLANNING_BASELINE_LABEL = `${PLANNING_BASE_YEAR} planning baseline`;
 
 export interface TimelineEvent {
   year: number;
@@ -82,8 +84,8 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     sourceUrl: 'https://arxiv.org/abs/2603.28627',
   },
   {
-    year: 2026,
-    label: 'YOU ARE HERE — data encrypted today',
+    year: PLANNING_BASE_YEAR,
+    label: PLANNING_BASELINE_LABEL,
     category: 'harvest',
     description:
       'Someone with access could record and retain encrypted traffic. Later decryption would require recovering the session keys, for example from vulnerable RSA key transport or classical Diffie–Hellman. A signature compromise alone does not expose past session keys. This timeline provides no evidence of actual collection.',

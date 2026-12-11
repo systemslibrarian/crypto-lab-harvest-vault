@@ -70,7 +70,7 @@ const STATES: State[] = [
     drive: async (page) => {
       await expect(page.locator('.act-static .step')).toHaveCount(3);
       await expect(page.locator('.capture-empty')).toContainText('store is empty');
-      await expect(page.locator('#timeline-details h3')).toContainText('YOU ARE HERE');
+      await expect(page.locator('#timeline-details h3')).toHaveText('2026 planning baseline');
       await expect(page.locator('.quiz-score')).toContainText('Answer to check');
       await expect(page.locator('#matrix-info')).toContainText('Focus a sector to see its profile at the selected Q-Day');
     },
@@ -105,7 +105,7 @@ const STATES: State[] = [
     // The 2031 event, deliberately: it has a source line the default event
     // lacks, and its marker is one of the few whose centre no later sibling's
     // 120px-wide box covers. (The 2025/2026 cluster genuinely overlaps — the
-    // "YOU ARE HERE" button intercepts pointer clicks aimed at the Gidney
+    // planning baseline button intercepts pointer clicks aimed at the Gidney
     // marker — which is a finding of its own, outside this gate's oracles.)
     label: 'timeline event selected',
     drive: async (page) => {

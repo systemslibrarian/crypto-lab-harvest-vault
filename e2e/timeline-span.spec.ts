@@ -56,14 +56,21 @@ test('the Mosca timeline entry cites the 2013 workshop proceedings', async ({ pa
 test('timeline bars measure years under the scenario', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./?x=12&y=4&z=10');
-  const chart = page.getByRole('img', { name: /elapsed years before today/i });
+  const chart = page.locator('#harvest-bar');
+  await expect(chart).toHaveAccessibleName('Modeled time periods');
+  await expect(page.locator('#timeline-details h3')).toHaveText('2026 planning baseline');
   await expect(chart).toContainText('After Q-Day');
   await expect(page.locator('.harvest-bar-wrap')).toContainText('Bar widths represent years');
-  for (const years of [10, 20]) {
+  for (const [years, qDay, horizon] of [[1, 2027, 2035], [10, 2036, 2041], [20, 2046, 2051]]) {
     await page.locator('#z-slider').fill(String(years));
+    await expect(chart).toHaveAccessibleDescription(
+      `2013–2026 before the planning baseline: 13 years. 2026–${qDay} until modeled Q-Day: ${years} ${years === 1 ? 'year' : 'years'}. ${qDay}–${horizon} after modeled Q-Day: ${horizon - qDay} years.`,
+    );
+    await expect(page.locator('#harvest-period-values')).toBeVisible();
     const widths = await chart.locator('div').evaluateAll(segments =>
       segments.map(segment => parseFloat((segment as HTMLElement).style.width)));
     expect(widths[1] / widths[0]).toBeCloseTo(years / 13);
+    expect(widths[2] / widths[0]).toBeCloseTo((horizon - qDay) / 13);
     expect(widths.reduce((total, width) => total + width, 0)).toBeCloseTo(100);
   }
   const { violations } = await new AxeBuilder({ page }).include('.harvest-bar-wrap')

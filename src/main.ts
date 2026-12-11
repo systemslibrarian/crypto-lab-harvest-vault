@@ -1,6 +1,6 @@
 import './style.css';
 import { computeMosca, SECTOR_PRESETS, type MoscaResult } from './mosca';
-import { TIMELINE_EVENTS, type TimelineEvent } from './timeline';
+import { PLANNING_BASE_YEAR, PLANNING_BASELINE_LABEL, TIMELINE_EVENTS, type TimelineEvent } from './timeline';
 import { RLWE_KEYSPACE_LOG10, RLWE_N, RLWE_Q } from './lattice';
 import {
   DH_ORDER,
@@ -291,7 +291,6 @@ function createEvidence(): string {
 
 type SectorKey = keyof typeof SECTOR_PRESETS | 'custom';
 
-const PLANNING_BASE_YEAR = 2026;
 const ILLUSTRATIVE_TB_PER_SECOND = 23;
 
 const sectorOrder: SectorKey[] = [
@@ -550,7 +549,7 @@ let scrollSpy: IntersectionObserver | null = null;
 // unsorted source — otherwise the initial highlight points at the wrong event
 // the moment timeline.ts is reordered.
 let selectedEventIndex = Math.max(
-  timelineSorted.findIndex((event) => event.label.includes('YOU ARE HERE')),
+  timelineSorted.findIndex((event) => event.label === PLANNING_BASELINE_LABEL),
   0,
 );
 let storageCounterTb = 0;
@@ -952,18 +951,19 @@ function renderSectorContext(): string {
   `;
 }
 
-function harvestBarInner(qDayYearAbsolute: number): string {
-  // One shared scale from 2013 to a horizon just past Q-Day, so all three
-  // segments are proportional and sum to 100% — no fixed-width fudge factor.
+function harvestPeriods(qDayYearAbsolute: number): string {
   const horizon = Math.max(qDayYearAbsolute + 5, timelineMax);
-  const total = Math.max(horizon - timelineMin, 1);
-  const pastPct = ((PLANNING_BASE_YEAR - timelineMin) / total) * 100;
-  const nowPct = ((qDayYearAbsolute - PLANNING_BASE_YEAR) / total) * 100;
-  const afterPct = ((horizon - qDayYearAbsolute) / total) * 100;
+  const total = horizon - timelineMin;
+  const past = PLANNING_BASE_YEAR - timelineMin;
+  const before = qDayYearAbsolute - PLANNING_BASE_YEAR;
+  const after = horizon - qDayYearAbsolute;
   return `
-    <div class="harvested-past" style="width:${Math.max(pastPct, 0)}%">Past</div>
-    <div class="harvested-now" style="width:${Math.max(nowPct, 0)}%">Before Q-Day</div>
-    <div class="harvested-qday" style="width:${Math.max(afterPct, 0)}%">After Q-Day</div>
+    <div class="harvest-bar" id="harvest-bar" role="img" aria-labelledby="harvest-period-label" aria-describedby="harvest-period-values">
+      <div class="harvested-past" style="width:${100 * past / total}%">Past</div>
+      <div class="harvested-now" style="width:${100 * before / total}%">Before Q-Day</div>
+      <div class="harvested-qday" style="width:${100 * after / total}%">After Q-Day</div>
+    </div>
+    <p class="small-note" id="harvest-period-values">${timelineMin}–${PLANNING_BASE_YEAR} before the planning baseline: ${past} years. ${PLANNING_BASE_YEAR}–${qDayYearAbsolute} until modeled Q-Day: ${before} ${before === 1 ? 'year' : 'years'}. ${qDayYearAbsolute}–${horizon} after modeled Q-Day: ${after} years.</p>
   `;
 }
 
@@ -1176,8 +1176,8 @@ function refreshDynamic(evidenceReset = false): void {
   }
   setText('#timeline-qday', estimate.summary);
 
-  const bar = document.querySelector<HTMLElement>('#harvest-bar');
-  if (bar) bar.innerHTML = harvestBarInner(qDayYearAbsolute);
+  const periods = document.querySelector<HTMLElement>('#harvest-periods');
+  if (periods) periods.innerHTML = harvestPeriods(qDayYearAbsolute);
 
   const brief = document.querySelector<HTMLElement>('#brief-pre');
   if (brief) brief.textContent = briefText();
@@ -1294,7 +1294,7 @@ function renderApp(): void {
             </div>
             <div class="timeline-line"></div>
             <div class="you-are-here" style="left:${nowPos}%">
-              <span>YOU ARE HERE</span>
+              <span>${PLANNING_BASELINE_LABEL}</span>
             </div>
             <div class="qday-estimate-marker" id="qday-marker" style="left:${estimate.position}%" aria-hidden="true" ${estimate.inRange ? '' : 'hidden'}>Q-Day estimate (${qDayYearAbsolute})</div>
             ${createTimelineMarkers()}
@@ -1308,9 +1308,9 @@ function renderApp(): void {
         </article>
 
         <div class="harvest-bar-wrap">
-          <h3>Modeled time periods</h3>
+          <h3 id="harvest-period-label">Modeled time periods</h3>
           <p class="small-note">Bar widths represent years. The scenario assumes an adversary can record traffic before Q-Day. Decryption afterward depends on which session keys the adversary can recover.</p>
-          <div class="harvest-bar" id="harvest-bar" role="img" aria-label="Elapsed years before today, from today to Q-Day, and after Q-Day">${harvestBarInner(qDayYearAbsolute)}</div>
+          <div id="harvest-periods">${harvestPeriods(qDayYearAbsolute)}</div>
         </div>
         ${checkpoint(
           'can deploying PQC today protect traffic captured last year?',
