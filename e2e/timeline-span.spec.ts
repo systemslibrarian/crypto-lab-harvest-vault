@@ -36,6 +36,23 @@ test('the timeline labels quantum estimates as projections', async ({ page }) =>
   await expect(detail.getByRole('link')).toHaveAttribute('href', 'https://arxiv.org/abs/2505.15917');
 });
 
+test('the Mosca timeline entry cites the 2013 workshop proceedings', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./#timeline');
+  const event = page.getByRole('button', { name: /Mosca/ }).filter({ visible: true });
+  await event.press('Enter');
+  const detail = page.locator('#timeline-details');
+  await expect(detail).toContainText('2013');
+  await expect(detail).toContainText('X + Y > Z');
+  await expect(detail.getByRole('link', { name: /ETSI Quantum-Safe-Crypto Workshop/ })).toHaveAttribute(
+    'href', 'https://docbox.etsi.org/Workshop/2013/201309_CRYPTO/e-proceedings_Crypto_2013.pdf#page=26',
+  );
+  await expect(detail).toBeFocused();
+  const scan = await new AxeBuilder({ page }).include('#timeline')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
+
 test('timeline bars measure years under the scenario', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./?x=12&y=4&z=10');

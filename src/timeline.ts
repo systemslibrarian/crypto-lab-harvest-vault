@@ -23,11 +23,13 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     source: 'https://www.nsa.gov/portals/75/documents/about/civil-liberties/resources/pclob_section_702_report.pdf',
   },
   {
-    year: 2015,
-    label: "Mosca's Theorem published",
+    year: 2013,
+    label: "Mosca presents the planning inequality",
     category: 'standard',
     description:
-      'Michele Mosca formalizes X+Y>Z risk condition. Provides first mathematical framework for HNDL urgency.',
+      'At the 2013 ETSI workshop, Michele Mosca described X + Y > Z as a reason to act now. X is the confidentiality lifetime, Y is the migration time, and Z is the time until current cryptography can be broken.',
+    source: 'Michele Mosca, ETSI Quantum-Safe-Crypto Workshop proceedings (2013), p. 26.',
+    sourceUrl: 'https://docbox.etsi.org/Workshop/2013/201309_CRYPTO/e-proceedings_Crypto_2013.pdf#page=26',
   },
   {
     year: 2016,
