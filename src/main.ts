@@ -1446,6 +1446,8 @@ function renderApp(): void {
             .join('')}
         </div>
         <div class="evidence-list">${createEvidence()}</div>
+        <h3>Further reading</h3>
+        <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener">Curve status · Dec 2026</a> — shared dated notice and source links.</p>
       </section>
 
       <section class="panel glossary-panel" id="glossary">
