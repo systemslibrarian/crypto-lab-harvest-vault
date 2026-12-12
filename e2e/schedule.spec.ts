@@ -51,9 +51,22 @@ test('the panel and copyable brief distinguish both deadlines across the boundar
     for (const panel of [page.locator('article.verdict'), page.locator('#brief-pre')]) {
       await expect(panel).toContainText('Latest start to finish migration by Q-Day: 2032');
       await expect(panel).toContainText('Latest start for the last classical data to age out by Q-Day: '+(2032-x));
+      await expect(panel).toContainText('Starting at the 2026 planning baseline');
       await expect(panel).toContainText(x === 6 ? 'exactly zero spare years' : x === 10 ? '4 year(s) past' : '4 spare year(s)');
     }
   }
+});
+
+test('the verdict dates baseline traffic separately from the end of migration', async ({ page }) => {
+  await page.goto('./?x=6&y=4&z=5');
+  const verdict = page.locator('article.verdict');
+  await expect(verdict).toContainText('data encrypted at the 2026 planning baseline outlives Q-Day by 1 year(s)');
+  await expect(verdict).toContainText('migration stays sensitive up to 5 year(s) past Q-Day');
+  const qDay = page.locator('#z-slider');
+  await qDay.press('ArrowRight');
+  await expect(verdict).not.toContainText('data encrypted at the 2026 planning baseline outlives');
+  await expect(verdict).toContainText('migration stays sensitive up to 4 year(s) past Q-Day');
+  await expect(page.locator('#brief-pre')).toContainText('Starting at the 2026 planning baseline is 4 year(s) past');
 });
 
 test('the lesson scopes collection, the classroom model and the planning brief', async ({ page }) => {
@@ -122,7 +135,7 @@ test('the footer and source card scope the classroom forecast', async ({ page })
   await expect(verdict).toContainText('Latest start to finish migration by Q-Day: 2031');
   await expect(verdict).toContainText('Latest start for the last classical data to age out by Q-Day: 2025');
   await expect(verdict).toContainText('1 year(s) past Q-Day');
-  await expect(verdict).not.toContainText('data encrypted today alone outlives');
+  await expect(verdict).not.toContainText('data encrypted at the 2026 planning baseline outlives');
 
   const axe = await new AxeBuilder({ page })
     .include('.lab-scope')

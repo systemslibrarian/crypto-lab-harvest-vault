@@ -1108,20 +1108,21 @@ async function copyToClipboard(currentText: () => string, status: HTMLElement): 
 }
 
 function scheduleMargin(m: MoscaResult): string {
-  if (m.riskMargin === 0) return 'Starting now leaves exactly zero spare years for confidentiality.';
+  const start = `Starting at the ${PLANNING_BASE_YEAR} planning baseline`;
+  if (m.riskMargin === 0) return `${start} leaves exactly zero spare years for confidentiality.`;
   return m.riskMargin > 0
-    ? `Starting now is ${m.riskMargin} year(s) past the confidentiality start date.`
-    : `Starting now leaves ${-m.riskMargin} spare year(s) for confidentiality.`;
+    ? `${start} is ${m.riskMargin} year(s) past the confidentiality start date.`
+    : `${start} leaves ${-m.riskMargin} spare year(s) for confidentiality.`;
 }
 
 function verdictInner(mosca: MoscaResult): string {
   const sign = mosca.XplusY > mosca.Z ? '>' : mosca.XplusY === mosca.Z ? '=' : '<';
-  // Data encrypted *today* has shelf life X, so it outlives Q-Day by X - Z.
+  // Data encrypted at the planning baseline has shelf life X, so it outlives Q-Day by X - Z.
   // The full X + Y - Z margin applies to data encrypted at the END of migration.
-  const todayMargin = mosca.X - mosca.Z;
+  const baselineMargin = mosca.X - mosca.Z;
   const atRiskBody = mosca.atRisk
     ? `Data encrypted during your ${mosca.Y}-year migration stays sensitive up to ${mosca.riskMargin} year(s) past Q-Day${
-        todayMargin > 0 ? `; data encrypted today alone outlives Q-Day by ${todayMargin} year(s)` : ''
+        baselineMargin > 0 ? `; data encrypted at the ${PLANNING_BASE_YEAR} planning baseline outlives Q-Day by ${baselineMargin} year(s)` : ''
       }. Classical ciphertext recorded before the upgrade could therefore be exposed while its contents are still sensitive.`
     : mosca.riskMargin === 0
       ? 'The last data protected by classical encryption reaches the end of its sensitive life at the estimated Q-Day.'

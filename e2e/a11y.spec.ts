@@ -165,9 +165,9 @@ const STATES: State[] = [
   {
     // The calculator driven to its green end by real keyboard input: X and Y
     // to their minimum, Z to its maximum. The verdict flips to the `safe`
-    // palette, all three scenario chips flip to `ok`, the custom tab
-    // activates, and the brief regenerates — the entire not-at-risk rendering,
-    // which the at-risk defaults never paint.
+    // palette. The earliest stress test has zero buffer at the minimum X and
+    // Y. The later two show positive buffer. The custom tab activates and
+    // the brief regenerates.
     label: 'calculator positive buffer / green verdict',
     drive: async (page) => {
       await page.locator('#x-slider').press('Home');
@@ -176,7 +176,14 @@ const STATES: State[] = [
       await expect(page.locator('.verdict.safe .verdict-line')).toContainText(
         'Buffer in this scenario'
       );
-      await expect(page.locator('.scenario-chip.ok')).toHaveCount(3);
+      const scenarios = page.locator('.scenario-chip');
+      await expect(scenarios.locator('.sc-verdict')).toHaveText([
+        'Zero-year buffer in this scenario',
+        'Buffer in this scenario',
+        'Buffer in this scenario',
+      ]);
+      await expect(scenarios.first()).toHaveClass(/zero-buffer/);
+      await expect(page.locator('.scenario-chip.ok')).toHaveCount(2);
       await expect(page.locator('.scenario-chip.at-risk')).toHaveCount(0);
       await expect(page.locator('.sector-tab[data-sector="custom"]')).toHaveClass(/active/);
       await expect(page.locator('#brief-pre')).toContainText('Buffer in this scenario');
