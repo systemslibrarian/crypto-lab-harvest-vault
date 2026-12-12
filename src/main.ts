@@ -553,6 +553,7 @@ let selectedEventIndex = Math.max(
   0,
 );
 let storageCounterTb = 0;
+let storageCounterPaused = false;
 
 // ---------------------------------------------------------------------------
 // The capture-then-upgrade exhibit. State lives at module scope because
@@ -1226,10 +1227,11 @@ function renderApp(): void {
             prefersReducedMotion
               ? `<p>Assumed input rate in this example:</p>
           <p class="counter-value">~${ILLUSTRATIVE_TB_PER_SECOND} TB / second</p>`
-              : `<p>Example volume at ${ILLUSTRATIVE_TB_PER_SECOND} TB per second since this page loaded:</p>
+              : `<p>Example volume at ${ILLUSTRATIVE_TB_PER_SECOND} TB per second while the counter runs:</p>
           <p class="counter-value"><span id="traffic-counter">${storageCounterTb.toLocaleString('en-US', {
             maximumFractionDigits: 0,
-          })}</span> TB</p>`
+          })}</span> TB</p>
+          <button type="button" id="toggle-traffic-counter" class="action-btn small">${storageCounterPaused ? 'Resume example counter' : 'Pause example counter'}</button>`
           }
           <p class="small-note">The rate is chosen for illustration. The counter has no access to real traffic, collection rates, or storage prices.</p>
         </div>
@@ -1625,6 +1627,11 @@ function renderApp(): void {
     });
   });
 
+  document.querySelector<HTMLButtonElement>('#toggle-traffic-counter')?.addEventListener('click', (event) => {
+    storageCounterPaused = !storageCounterPaused;
+    const button = event.currentTarget as HTMLButtonElement;
+    button.textContent = storageCounterPaused ? 'Resume example counter' : 'Pause example counter';
+  });
   wireCaptureSection();
   syncHeaderOffset();
   setupScrollSpy();
@@ -1639,6 +1646,7 @@ window.addEventListener('resize', syncHeaderOffset);
 // not running it at all — the markup shows a static rate instead (see counter-box).
 if (!prefersReducedMotion) {
   setInterval(() => {
+    if (storageCounterPaused) return;
     storageCounterTb += ILLUSTRATIVE_TB_PER_SECOND;
     const counter = document.querySelector<HTMLElement>('#traffic-counter');
     if (counter) {

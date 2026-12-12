@@ -57,6 +57,31 @@ test('the panel and copyable brief distinguish both deadlines across the boundar
   }
 });
 
+test('the example counter pauses across a render and resumes without catch-up', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.clock.install();
+  await page.goto('./');
+  const counter = page.locator('#traffic-counter');
+  const toggle = page.locator('#toggle-traffic-counter');
+  await page.clock.runFor(1000);
+  const startingVolume = Number(await counter.innerText());
+  await expect(toggle).toHaveText('Pause example counter');
+  await toggle.press('Enter');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveText('Resume example counter');
+  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await page.clock.runFor(3000);
+  await expect(counter).toHaveText(String(startingVolume));
+  await expect(toggle).toHaveText('Resume example counter');
+  await toggle.press('Enter');
+  await page.clock.runFor(1000);
+  await expect(counter).toHaveText(String(startingVolume + 23));
+  await expect(toggle).toHaveText('Pause example counter');
+  const { violations } = await new AxeBuilder({ page }).include('.counter-box')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});
+
 test('the verdict dates baseline traffic separately from the end of migration', async ({ page }) => {
   await page.goto('./?x=6&y=4&z=5');
   const verdict = page.locator('article.verdict');

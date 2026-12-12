@@ -89,7 +89,9 @@ Generate a classroom capture in the **Prove it** panel and compare the results o
   captures unchanged. It provides no production-hybrid security assurance.
 - **The storage counter is illustrative.** The assumed 23 TB/second illustrates
   accumulation in a classroom scenario. The lesson does not measure global
-  traffic, an actor’s collection or storage prices.
+  traffic, an actor’s collection or storage prices. Pause holds the example
+  total. Resume continues from that total, and reduced motion shows the rate
+  without an updating total.
 
 ## Real-World Usage
 
