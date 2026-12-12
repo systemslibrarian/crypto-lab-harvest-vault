@@ -1,8 +1,8 @@
 {
-  "capturedFrom": "main @ 1d970ab (pre-edit build); #guidance-dec-2026 removed",
-  "capturedAt": "2026-12-08",
-  "sha256": "07f1da029a8ad7f6df9a7c4e023319eee6e6e5a987c09eccd51fbb4c5c92cc57",
-  "length": 23480,
-  "textContentSha256": "a75614e4c68770aca12545668197b2d8d351a7a79516aa08dde6c49d822f683e",
-  "textContentLength": 33162
+  "capturedFrom": "main @ 302c3d27fba61d28077704a7b665bc3b786117ba; #guidance-dec-2026 removed. Refresh includes the shared Further reading link and prior published counter, fixed-baseline, timeline-period, Mosca and NIST copy. Original 1d970ab hashes reproduced; pre-link ca46e0ad matches this build with only the new reading nodes removed.",
+  "capturedAt": "2026-12-12",
+  "sha256": "3877959faa7f71c12d215b1c9770877071c71a338d8b5937a038f9cb1e1520ed",
+  "length": 23776,
+  "textContentSha256": "b09e91de21c01f04bf18f76798f81a9c5841398d1e0efd25346dd853616c6eed",
+  "textContentLength": 33458
 }
