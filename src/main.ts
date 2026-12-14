@@ -1004,7 +1004,7 @@ function topMitigations(): string[] {
 
 function verdictText(m: MoscaResult): string {
   const sign = m.XplusY > m.Z ? '>' : m.XplusY === m.Z ? '=' : '<';
-  return `${sectorLabel()}. X+Y = ${m.XplusY} ${sign} Z = ${m.Z}. ${scenarioVerdict(m)}. ${scheduleMargin(m)}`;
+  return `${sectorLabel()}. X+Y = ${m.XplusY} ${sign} Z = ${m.Z}. ${scenarioVerdict(m)}. ${scheduleMargin(m)} ${baselineRecord(m)}`;
 }
 
 const briefEvidenceItems = [
@@ -1068,6 +1068,7 @@ function briefText(): string {
     `  Latest start to finish migration by Q-Day: ${m.migrationDeadline}`,
     `  Latest start for the last classical data to age out by Q-Day: ${m.confidentialityStartYear}`,
     `  ${scheduleMargin(m)}`,
+    `  ${baselineRecord(m)}`,
     ``,
     `TOP 3 ACTIONS FOR THIS PROFILE`,
     mit,
@@ -1116,15 +1117,20 @@ function scheduleMargin(m: MoscaResult): string {
     : `${start} leaves ${-m.riskMargin} spare year(s) for confidentiality.`;
 }
 
+function baselineRecord(m: MoscaResult): string {
+  const endYear = PLANNING_BASE_YEAR + m.X;
+  const margin = m.X - m.Z;
+  const years = Math.abs(margin);
+  const relative = margin === 0
+    ? 'at the assumed Q-Day'
+    : `${years} ${years === 1 ? 'year' : 'years'} ${margin < 0 ? 'before' : 'after'} the assumed Q-Day`;
+  return `A record protected at the ${PLANNING_BASE_YEAR} planning baseline reaches the end of its confidentiality lifetime in ${endYear}, ${relative}.`;
+}
+
 function verdictInner(mosca: MoscaResult): string {
   const sign = mosca.XplusY > mosca.Z ? '>' : mosca.XplusY === mosca.Z ? '=' : '<';
-  // Data encrypted at the planning baseline has shelf life X, so it outlives Q-Day by X - Z.
-  // The full X + Y - Z margin applies to data encrypted at the END of migration.
-  const baselineMargin = mosca.X - mosca.Z;
   const atRiskBody = mosca.atRisk
-    ? `Data encrypted during your ${mosca.Y}-year migration stays sensitive up to ${mosca.riskMargin} year(s) past Q-Day${
-        baselineMargin > 0 ? `; data encrypted at the ${PLANNING_BASE_YEAR} planning baseline outlives Q-Day by ${baselineMargin} year(s)` : ''
-      }. Classical ciphertext recorded before the upgrade could therefore be exposed while its contents are still sensitive.`
+    ? `The last records protected just before your ${mosca.Y}-year migration finishes stay sensitive ${mosca.riskMargin} year(s) past Q-Day. Recorded sessions could be exposed while their contents are still sensitive if they used quantum-vulnerable key establishment.`
     : mosca.riskMargin === 0
       ? 'The last data protected by classical encryption reaches the end of its sensitive life at the estimated Q-Day.'
       : `The last data protected by classical encryption reaches the end of its sensitive life ${-mosca.riskMargin} year(s) before the estimated Q-Day.`;
@@ -1134,6 +1140,7 @@ function verdictInner(mosca: MoscaResult): string {
     <p class="math">${mosca.XplusY} ${sign} ${mosca.Z}</p>
     <p class="verdict-line">${scenarioVerdict(mosca)}</p>
     <p>${atRiskBody}</p>
+    <p>${baselineRecord(mosca)}</p>
     <p>Q-Day estimate year: ${mosca.dataExposureYear}. Latest start to finish migration by Q-Day: ${mosca.migrationDeadline}.</p>
     <p>Latest start for the last classical data to age out by Q-Day: ${mosca.confidentialityStartYear}. ${scheduleMargin(mosca)}</p>
   `;

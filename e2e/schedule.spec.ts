@@ -85,13 +85,24 @@ test('the example counter pauses across a render and resumes without catch-up', 
 test('the verdict dates baseline traffic separately from the end of migration', async ({ page }) => {
   await page.goto('./?x=6&y=4&z=5');
   const verdict = page.locator('article.verdict');
-  await expect(verdict).toContainText('data encrypted at the 2026 planning baseline outlives Q-Day by 1 year(s)');
-  await expect(verdict).toContainText('migration stays sensitive up to 5 year(s) past Q-Day');
+  const brief = page.locator('#brief-pre');
+  await expect(verdict).toContainText('migration finishes stay sensitive 5 year(s) past Q-Day');
+  await expect(verdict).toContainText('if they used quantum-vulnerable key establishment');
+  for (const panel of [verdict, brief]) {
+    await expect(panel).toContainText('in 2032, 1 year after the assumed Q-Day');
+  }
   const qDay = page.locator('#z-slider');
   await qDay.press('ArrowRight');
-  await expect(verdict).not.toContainText('data encrypted at the 2026 planning baseline outlives');
-  await expect(verdict).toContainText('migration stays sensitive up to 4 year(s) past Q-Day');
-  await expect(page.locator('#brief-pre')).toContainText('Starting at the 2026 planning baseline is 4 year(s) past');
+  for (const panel of [verdict, brief]) {
+    await expect(panel).toContainText('in 2032, at the assumed Q-Day');
+  }
+  await expect(verdict).toContainText('migration finishes stay sensitive 4 year(s) past Q-Day');
+  await expect(brief).toContainText('Starting at the 2026 planning baseline is 4 year(s) past');
+  await qDay.press('ArrowRight');
+  for (const panel of [verdict, brief]) {
+    await expect(panel).toContainText('in 2032, 1 year before the assumed Q-Day');
+    await expect(panel).toContainText('Risk in this scenario');
+  }
 });
 
 test('the lesson scopes collection, the classroom model and the planning brief', async ({ page }) => {
