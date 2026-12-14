@@ -1,16 +1,24 @@
 {
-  "capturedFrom": "Production candidate at main 7c00e23060aae89bdf778ae587f34336239bd698 plus the dated baseline-record verdict and brief changes. Both earlier hashes reproduced on reviewed source 302c3d27 and exact public Pages 49207682913 at 28d025ad. Only the timing/scope verdict paragraph and the new baseline-record sentence in the visible verdict and brief change.",
+  "capturedFrom": "Production candidate at main 3300165ae9bd0a222cacd01068d595e6e0d0d322 plus survey methodology and Q-Day wording. Both prior hashes reproduced from Pages 49269228480 at a9c727b4f69ec22ba5ae51b0ab449722a9c68044 with the fixed sample of 23 TB. Rendered differences are limited to the survey evidence and citation, the calculator subtitle and the glossary definition.",
   "capturedAt": "2026-12-14",
-  "sha256": "9ad5554a25e2e7200a87fac09af49e20372180e0d31eb1cf40a4c868034da79f",
-  "length": 24011,
-  "textContentSha256": "1c5ba9e68e10c67c563b1d6e92fd385592b6daecda0013dcaf181ba0e0371552",
-  "textContentLength": 33693,
+  "sha256": "9a2c4354f1d811ca5fee5fd8d8162478ff72e083c5448b24e11d6e94a8f38019",
+  "length": 24084,
+  "textContentSha256": "bd0d4b1b2576d1302657e5ec7c9a4b7fe6ae49a5b52092109903dbfb256e2bf3",
+  "textContentLength": 33936,
   "previous": {
-    "capturedFrom": "main @ 302c3d27fba61d28077704a7b665bc3b786117ba; #guidance-dec-2026 removed. Refresh includes the shared Further reading link and prior published counter, fixed-baseline, timeline-period, Mosca and NIST copy. Original 1d970ab hashes reproduced; pre-link ca46e0ad matches this build with only the new reading nodes removed.",
-    "capturedAt": "2026-12-12",
-    "sha256": "3877959faa7f71c12d215b1c9770877071c71a338d8b5937a038f9cb1e1520ed",
-    "length": 23776,
-    "textContentSha256": "b09e91de21c01f04bf18f76798f81a9c5841398d1e0efd25346dd853616c6eed",
-    "textContentLength": 33458
+    "capturedFrom": "Production candidate at main 7c00e23060aae89bdf778ae587f34336239bd698 plus the dated baseline-record verdict and brief changes. Both earlier hashes reproduced on reviewed source 302c3d27 and exact public Pages 49207682913 at 28d025ad. Only the timing/scope verdict paragraph and the new baseline-record sentence in the visible verdict and brief change.",
+    "capturedAt": "2026-12-14",
+    "sha256": "9ad5554a25e2e7200a87fac09af49e20372180e0d31eb1cf40a4c868034da79f",
+    "length": 24011,
+    "textContentSha256": "1c5ba9e68e10c67c563b1d6e92fd385592b6daecda0013dcaf181ba0e0371552",
+    "textContentLength": 33693,
+    "previous": {
+      "capturedFrom": "main @ 302c3d27fba61d28077704a7b665bc3b786117ba; #guidance-dec-2026 removed. Refresh includes the shared Further reading link and prior published counter, fixed-baseline, timeline-period, Mosca and NIST copy. Original 1d970ab hashes reproduced; pre-link ca46e0ad matches this build with only the new reading nodes removed.",
+      "capturedAt": "2026-12-12",
+      "sha256": "3877959faa7f71c12d215b1c9770877071c71a338d8b5937a038f9cb1e1520ed",
+      "length": 23776,
+      "textContentSha256": "b09e91de21c01f04bf18f76798f81a9c5841398d1e0efd25346dd853616c6eed",
+      "textContentLength": 33458
+    }
   }
 }

@@ -72,7 +72,10 @@ Generate a classroom capture in the **Prove it** panel and compare the results o
   key-derivation secret; an authentication-only PSK is not equivalent.
 - **Q-Day planning scenarios.** The 2028, 2030, and 2035 presets are hypothetical.
   The [2025 Global Risk Institute and evolutionQ survey](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)
-  reports probability ranges over 10- and 15-year horizons. Hold X and Y fixed
+  asked 26 experts when a quantum computer might be built that could factor a
+  2048-bit RSA modulus in under 24 hours. Averaging the ends of their answer ranges
+  gives 28–49% within 10 years and 51–70% within 15 years (March 2026 report,
+  §4.2.1 and Appendix A.4). The scenario uses your chosen Z. Hold X and Y fixed
   and vary Z to see when X + Y exceeds the available time.
 - **Key establishment determines this exposure.** A recording is at risk if
   the attacker can recover the session keys. A signature compromise alone can

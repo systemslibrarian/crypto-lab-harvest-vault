@@ -1350,7 +1350,7 @@ function renderApp(): void {
 
           <label for="z-slider">Z - Q-Day estimate (years until cryptographically relevant quantum computer): <span id="z-value">${qDayYears}</span> years (<span id="z-year">${qDayYearAbsolute}</span>)</label>
           <input id="z-slider" type="range" min="1" max="20" value="${qDayYears}" aria-valuemin="1" aria-valuemax="20" aria-valuenow="${qDayYears}" aria-valuetext="${qDayYears} years" />
-          <p class="small-note">The dates 2028, 2030 and 2035 are illustrative stress tests. The <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">2025 expert survey</a> reports probabilities over 10- and 15-year horizons.</p>
+          <p class="small-note">The dates 2028, 2030 and 2035 are illustrative stress tests. The <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">2025 expert survey</a> summarizes opinions over 10- and 15-year horizons. Your chosen Z determines this scenario’s date.</p>
         </div>
 
         <p class="sr-only" id="mosca-status" role="status" aria-live="polite">${moscaStatus(mosca)}</p>

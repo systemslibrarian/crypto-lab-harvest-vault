@@ -64,18 +64,18 @@ test('the example counter pauses across a render and resumes without catch-up', 
   const counter = page.locator('#traffic-counter');
   const toggle = page.locator('#toggle-traffic-counter');
   await page.clock.runFor(1000);
-  const startingVolume = Number(await counter.innerText());
   await expect(toggle).toHaveText('Pause example counter');
   await toggle.press('Enter');
   await expect(toggle).toBeFocused();
   await expect(toggle).toHaveText('Resume example counter');
+  const pausedVolume = Number(await counter.innerText());
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
   await page.clock.runFor(3000);
-  await expect(counter).toHaveText(String(startingVolume));
+  await expect(counter).toHaveText(String(pausedVolume));
   await expect(toggle).toHaveText('Resume example counter');
   await toggle.press('Enter');
   await page.clock.runFor(1000);
-  await expect(counter).toHaveText(String(startingVolume + 23));
+  await expect(counter).toHaveText(String(pausedVolume + 23));
   await expect(toggle).toHaveText('Pause example counter');
   const { violations } = await new AxeBuilder({ page }).include('.counter-box')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -179,6 +179,23 @@ test('the footer and source card scope the classroom forecast', async ({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
   expect(axe.violations).toEqual([]);
+});
+
+test('the Q-Day survey describes expert opinions and leaves the scenario input to the student', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=6&y=4&z=10');
+  const source = page.locator('.evidence-item').filter({ hasText: 'Q-Day timing is genuinely uncertain' });
+  await source.locator('summary').press('Enter');
+  await expect(source).toContainText('factor a 2048-bit RSA modulus in under 24 hours');
+  await expect(source).toContainText('Averaging the lower and upper ends of their answer ranges gives 28–49% within 10 years and 51–70% within 15 years');
+  await expect(source).toContainText('§4.2.1 and Appendix A.4');
+  await expect(source.getByRole('link')).toHaveAttribute('href', /quantum-threat-timeline-report-2025b/);
+  await expect(page.locator('article.verdict')).toContainText('Zero-year buffer');
+  await page.locator('#z-slider').press('ArrowRight');
+  await expect(page.locator('article.verdict')).toContainText('Buffer in this scenario');
+  const scan = await new AxeBuilder({ page }).include('#mosca').include('#evidence')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 });
 
 

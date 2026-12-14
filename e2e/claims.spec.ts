@@ -92,9 +92,13 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     const baseline = JSON.parse(readFileSync(join(here, 'claims-baseline.json'), 'utf8'));
     await page.goto('./');
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(800);
-    const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.body.innerText`));
-    const all = String(await page.evaluate(`document.body.textContent`));
+    const { visible, all } = await page.evaluate(() => {
+      document.getElementById('guidance-dec-2026')?.remove();
+      // Use a fixed counter sample for this copy snapshot. Timer behavior has its own test.
+      const counter = document.getElementById('traffic-counter');
+      if (counter) counter.textContent = '23';
+      return { visible: document.body.innerText, all: document.body.textContent ?? '' };
+    });
     const sha = (s: string) => createHash('sha256').update(normalise(s)).digest('hex');
     expect(sha(visible)).toBe(baseline.sha256);
     expect(sha(all)).toBe(baseline.textContentSha256);

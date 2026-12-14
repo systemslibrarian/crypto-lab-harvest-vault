@@ -41,8 +41,11 @@ describe('timeline and threat model claims', () => {
   });
   it('distinguishes survey horizons from illustrative scenario years', () => {
     const source = SOURCES.find(item => item.url?.includes('quantum-threat-timeline-report-2025b'))!;
+    expect(source.detail).toContain('factor a 2048-bit RSA modulus in under 24 hours');
+    expect(source.detail).toContain('Averaging the lower and upper ends of their answer ranges');
     expect(source.detail).toContain('28–49%');
     expect(source.detail).toContain('51–70%');
+    expect(source.source).toContain('§4.2.1 and Appendix A.4');
     expect(Z_SCENARIOS.map(item => item.year)).toEqual([2028, 2030, 2035]);
     expect(Z_SCENARIOS.every(item => item.note.includes('illustrative'))).toBe(true);
   });

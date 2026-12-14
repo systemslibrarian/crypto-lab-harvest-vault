@@ -82,8 +82,8 @@ export const SOURCES: SourceItem[] = [
     claim: 'Q-Day timing is genuinely uncertain.',
     confidence: 'estimate',
     detail:
-      'The 2025 report surveyed 26 experts. It gives a 28–49% chance of a cryptographically relevant quantum computer within 10 years and 51–70% within 15 years. Use different values of Z to see how timing changes your migration decision.',
-    source: 'Global Risk Institute and evolutionQ, Quantum Threat Timeline Report 2025',
+      'The 2025 survey asked 26 experts when a quantum computer might be built that could factor a 2048-bit RSA modulus in under 24 hours. Averaging the lower and upper ends of their answer ranges gives 28–49% within 10 years and 51–70% within 15 years. These bounds describe the average of the respondents’ opinions. The calculator uses your chosen Z for each scenario.',
+    source: 'Global Risk Institute and evolutionQ, Quantum Threat Timeline Report 2025 (March 2026), §4.2.1 and Appendix A.4',
     url: 'https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/',
   },
   {
@@ -202,7 +202,7 @@ export interface GlossaryTerm {
 
 export const GLOSSARY: GlossaryTerm[] = [
   { term: 'HNDL', def: 'Harvest Now, Decrypt Later: recording and retaining traffic now in the hope of recovering its session keys later by breaking quantum-vulnerable key establishment.' },
-  { term: 'Q-Day', def: 'The (uncertain) day a cryptographically relevant quantum computer can break RSA/ECC. A probability range, not a fixed date.' },
+  { term: 'Q-Day', def: 'A hypothetical date when a quantum computer could break the vulnerable public-key protection in the scenario. The calculator lets you choose that date.' },
   { term: 'Mosca’s theorem', def: 'You have a problem when X (data sensitivity lifetime) + Y (migration time) exceeds Z (years until Q-Day).' },
   { term: 'PQC', def: 'Post-Quantum Cryptography — algorithms designed to resist quantum attacks (e.g. ML-KEM, ML-DSA).' },
   { term: 'PFS', def: 'Perfect Forward Secrecy — ephemeral per-session keys, so compromising a long-term key doesn’t expose past sessions. Classical PFS does not prevent a quantum attacker from solving the recorded ephemeral public exchange.' },
