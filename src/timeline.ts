@@ -139,7 +139,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     label: 'Q-Day planning scenario (2033)',
     category: 'qday-estimate',
     description:
-      'This illustrative timeline marker shows how additional migration time changes the planning calculation.',
+      'From the 2026 planning baseline, 2033 means Z = 7 years. With the same confidentiality lifetime X and migration duration Y, this gives three more years of schedule slack than a 2030 Q-Day. Try both years with the Z slider and compare the two latest start dates.',
   },
   {
     year: 2035,

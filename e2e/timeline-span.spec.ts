@@ -100,3 +100,26 @@ test('timeline distinguishes a capture scenario from evidence and dates the NIST
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
 });
+
+test('moving Q-Day later gives more slack while migration duration stays fixed', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=4&y=2&z=4#timeline');
+  const marker = page.getByRole('button', { name: /Q-Day planning scenario \(2033\)/ }).filter({ visible: true });
+  await marker.press('Enter');
+  const detail = page.locator('#timeline-details');
+  await expect(detail).toBeFocused();
+  await expect(detail).toContainText('2033 means Z = 7 years');
+  await expect(detail).toContainText('the same confidentiality lifetime X and migration duration Y');
+  await expect(detail).toContainText('three more years of schedule slack than a 2030 Q-Day');
+
+  const verdict = page.locator('article.verdict');
+  await expect(verdict).toContainText('Risk in this scenario');
+  await expect(verdict).toContainText('Latest start to finish migration by Q-Day: 2028');
+  await expect(verdict).toContainText('Latest start for the last classical data to age out by Q-Day: 2024');
+  await page.locator('#z-slider').fill('7');
+  await expect(page.locator('#x-slider')).toHaveValue('4');
+  await expect(page.locator('#y-slider')).toHaveValue('2');
+  await expect(verdict).toContainText('Buffer in this scenario');
+  await expect(verdict).toContainText('Latest start to finish migration by Q-Day: 2031');
+  await expect(verdict).toContainText('Latest start for the last classical data to age out by Q-Day: 2027');
+});
