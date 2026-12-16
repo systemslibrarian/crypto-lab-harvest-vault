@@ -865,7 +865,8 @@ function categoryClass(event: TimelineEvent): string {
   }
 }
 
-function timelineRow(event: TimelineEvent): 'above' | 'below' {
+function timelineRow(event: TimelineEvent): 'above' | 'middle' | 'below' {
+  if (event.ribbonRow) return event.ribbonRow;
   return event.category === 'harvest' || event.category === 'quantum-progress' ? 'above' : 'below';
 }
 

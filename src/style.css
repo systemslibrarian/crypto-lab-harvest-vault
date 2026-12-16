@@ -559,6 +559,10 @@ p {
   top: 16%;
 }
 
+.timeline-event.middle {
+  top: 38%;
+}
+
 .timeline-event.below {
   top: 62%;
 }

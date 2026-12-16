@@ -115,9 +115,10 @@ Generate a classroom capture in the **Prove it** panel and compare the results o
   to exceptions. The overarching NSM-10 goal is 2035. [Executive Order 14412,
   section 4(b)](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/)
   covers federal high-impact systems and high-value assets separately.
-- **Operators are pulling deadlines forward** - Cloudflare moved up its internal
-  Q-Day readiness target (full post-quantum security by 2029) following 2025-2026
-  resource-estimate papers.
+- **Cloudflare’s deployment target.** The [December 3, 2026 roadmap](https://blog.cloudflare.com/project-quantum-leap/)
+  targets full post-quantum protection across its products and internal
+  infrastructure by the end of 2027. See the [origin TLS documentation](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/)
+  for current support on the Cloudflare-to-origin connection.
 - **The migration window is open** - and the long gap between the harvest phase and the decrypt phase is exactly why acting early matters.
 
 **Standards reviewed 15 November 2026:** the NIST quotations above are from the final NIST IR 8547

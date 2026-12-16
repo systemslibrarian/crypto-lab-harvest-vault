@@ -278,21 +278,29 @@ test('profile changes clear brief evidence and changing only Q-Day preserves it'
   expect(axe.violations).toEqual([]);
 });
 
-test('the provider card distinguishes origin authentication from the 2029 roadmap', async ({ page }) => {
+test('the provider card distinguishes origin authentication from the 2027 roadmap', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');
   const evidence = page.locator('.evidence-item').filter({ hasText: 'Major providers are already migrating.' });
   await evidence.locator('summary').press('Enter');
   await expect(evidence).toContainText('ML-DSA certificates for configured edge-to-origin authentication');
   await expect(evidence.getByRole('link')).toHaveAttribute('href', /pqc-to-origin/);
-  await page.getByRole('button', { name: /Cloudflare full PQC target/ })
+  await expect(evidence).toContainText('by the end of 2027');
+  await page.getByRole('button', { name: /^2027 Cloudflare full PQC target$/ })
     .filter({ visible: true }).first().click();
   const roadmap = page.locator('#timeline-details');
-  await expect(roadmap).toContainText('targets full post-quantum security');
-  await expect(roadmap.getByRole('link')).toHaveAttribute('href', 'https://blog.cloudflare.com/post-quantum-roadmap/');
+  await expect(roadmap).toContainText('by the end of 2027');
+  await expect(roadmap).toContainText('This is a deployment target');
+  await expect(roadmap.getByRole('link')).toHaveAttribute('href', 'https://blog.cloudflare.com/project-quantum-leap/');
   const scan = await new AxeBuilder({ page }).include('.evidence-item').include('#timeline-details')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByRole('button', { name: /^2027 CNSA 2.0 for new NSS acquisitions$/ }).click();
+  await expect(roadmap).toContainText('January 1, 2027');
+  await page.getByRole('button', { name: /^2027 Cloudflare full PQC target$/ }).click();
+  await expect(roadmap.getByRole('link')).toHaveAttribute('href', 'https://blog.cloudflare.com/project-quantum-leap/');
 });
 
 

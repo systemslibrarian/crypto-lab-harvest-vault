@@ -11,6 +11,7 @@ export interface TimelineEvent {
   label: string;
   description: string;
   category: 'harvest' | 'quantum-progress' | 'standard' | 'qday-estimate' | 'migration';
+  ribbonRow?: 'middle';
   source?: string;
   sourceUrl?: string;
 }
@@ -110,13 +111,14 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     sourceUrl: CNSA_FAQ.url,
   },
   {
-    year: 2029,
+    year: 2027,
     label: 'Cloudflare full PQC target',
     category: 'migration',
+    ribbonRow: 'middle',
     description:
-      'Cloudflare targets full post-quantum security including authentication for all products.',
-    source: 'Cloudflare — post-quantum roadmap',
-    sourceUrl: 'https://blog.cloudflare.com/post-quantum-roadmap/',
+      'Cloudflare’s December 3, 2026 roadmap targets full post-quantum protection for its products and internal infrastructure by the end of 2027. This is a deployment target. The origin TLS documentation describes what is available today.',
+    source: 'Cloudflare, Project Quantum Leap (December 3, 2026)',
+    sourceUrl: 'https://blog.cloudflare.com/project-quantum-leap/',
   },
   {
     year: 2030,
