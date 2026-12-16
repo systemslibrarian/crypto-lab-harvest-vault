@@ -260,15 +260,15 @@ export interface QuizQuestion {
 // Retrieval practice, not an exam — five questions covering the core lesson.
 export const QUIZ: QuizQuestion[] = [
   {
-    q: 'Data must stay secret for 20 years (X=20), migration takes 6 (Y=6), Q-Day is ~10 years out (Z=10). What does Mosca’s theorem say?',
+    q: 'Data must stay secret for 6 years (X=6), migration takes 5 (Y=5), and Q-Day is assumed to be 10 years out (Z=10). What does Mosca’s planning inequality say?',
     options: [
-      'At risk — X + Y (26) is greater than Z (10)',
+      'At risk — X + Y (11) is greater than Z (10)',
       'Safe — large quantum computers don’t exist yet',
       'Safe — they can just use AES-256',
       'At risk only if Q-Day turns out to be exactly 2030',
     ],
     correct: 0,
-    explain: 'X + Y = 26 > Z = 10, so data encrypted during migration is still sensitive long after Q-Day. The theorem doesn’t depend on quantum computers existing today or on an exact date.',
+    explain: 'X + Y = 11 > Z = 10. A classically protected record created as migration begins ages out in year 6, four years before the assumed Q-Day. One created just before migration finishes could remain sensitive until about year 11, one year after Q-Day. Exposure also requires someone to capture, keep and later decrypt the traffic.',
   },
   {
     q: 'Which action protects future traffic but does NOTHING for data an adversary already captured?',

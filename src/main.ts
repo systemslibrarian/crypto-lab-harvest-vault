@@ -1369,7 +1369,7 @@ function renderApp(): void {
         </div>
         ${checkpoint(
           'data must stay secret 30 years, migration takes 5, Q-Day is ~10 years out — at risk?',
-          'Yes. 5 + 30 = 35, which is greater than 10. X + Y exceeds Z, so data encrypted during migration is still sensitive long after Q-Day.',
+          'Yes. 5 + 30 = 35, which is greater than 10. A record created just before the migration finishes can stay sensitive about 25 years past Q-Day if it still uses quantum-vulnerable key establishment. That is a schedule shortfall. Actual exposure also requires someone to record, keep and later decrypt the traffic.',
         )}
 
         <article class="sector-context">${renderSectorContext()}</article>

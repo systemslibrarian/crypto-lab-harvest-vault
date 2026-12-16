@@ -23,6 +23,29 @@ for (const width of [1280, 390, 320]) {
   });
 }
 
+test('the planning quiz distinguishes early and late records in an at-risk schedule', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=6&y=5&z=10');
+  const verdict = page.locator('article.verdict');
+  await expect(verdict).toContainText('4 years before the assumed Q-Day');
+  await expect(verdict).toContainText('migration finishes stay sensitive 1 year(s) past Q-Day');
+
+  const question = page.locator('.quiz-q').filter({ hasText: 'What does Mosca’s planning inequality say?' });
+  await question.getByRole('button', { name: /X \+ Y \(11\)/ }).press('Enter');
+  const feedback = question.locator('.quiz-explain.good');
+  await expect(feedback).toContainText('ages out in year 6');
+  await expect(feedback).toContainText('until about year 11');
+  await expect(feedback).toContainText('capture, keep and later decrypt the traffic');
+  const checkpoint = page.locator('details').filter({ hasText: 'data must stay secret 30 years' });
+  await checkpoint.locator('summary').press('Enter');
+  await expect(checkpoint).toContainText('25 years past Q-Day');
+  await expect(checkpoint).toContainText('record, keep and later decrypt the traffic');
+
+  const { violations } = await new AxeBuilder({ page }).include('.quiz-q').include('#mosca details')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});
+
 test('migration quiz subtracts the Q-Day estimate from both timelines', async ({ page }) => {
   await page.goto('.');
   const question = page.locator('.quiz-q').filter({ hasText: 'Org A finishes migration' });
