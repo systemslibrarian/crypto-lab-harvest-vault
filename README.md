@@ -11,7 +11,12 @@ to defeat its key establishment while the contents are still sensitive.
 Most of the page is a strategic threat model rather than an algorithm — but
 the central claim, that a PQC upgrade cannot reach backwards, is demonstrated
 rather than asserted. The **Prove it** panel runs a toy key exchange in the
-browser and stores a copy of the generated ciphertext inside that tab. The
+browser and stores a copy of the generated ciphertext and public handshake
+fields inside that tab. The copy includes the AES-GCM nonce and authentication
+tag. Hybrid records also include the KEM public key and ciphertext. The
+fingerprint covers those fields and the handshake mode, while the record number
+and capture time are local labels. Real network captures can also expose
+[packet lengths and timing](https://www.rfc-editor.org/rfc/rfc8446.html#appendix-E.3). The
 exercise uses a 24-bit
 Diffie-Hellman group, HKDF-SHA-256, AES-256-GCM, and a Ring-LWE KEM
 (n = 256, q = 3329) for the hybrid upgrade. Deploy the upgrade *after* a

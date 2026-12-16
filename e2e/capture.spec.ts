@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 /**
  * Functional gate for the capture-then-upgrade exhibit. These assert the outcome
@@ -26,7 +27,27 @@ test.beforeEach(async ({ page }) => {
   await page.locator('#capture').scrollIntoViewIfNeeded();
 });
 
-test('the store holds ciphertext only — the plaintext is not in the captured copy', async ({
+test('the capture guidance documents both handshakes and stays visible after sending', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  const scope = page.locator('#capture-scope');
+  await expect(scope).toContainText('public Diffie–Hellman values, the AES-GCM nonce');
+  await expect(scope).toContainText('public KEM key and KEM ciphertext');
+  await expect(scope).toContainText('fingerprint covers these fields and the handshake mode');
+  await expect(scope.getByRole('link', { name: 'packet lengths and timing' }))
+    .toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc8446.html#appendix-E.3');
+  await send(page, 'The reading room opens at ten.');
+  await page.getByRole('button', { name: 'Deploy the PQC upgrade' }).click();
+  const message = 'The reading room closes at five.';
+  await send(page, message);
+  await expect(page.locator(ROW(2))).toContainText('Hybrid — DH + Ring-LWE');
+  await expect(page.locator(ROW(2))).not.toContainText(message);
+  await expect(scope).toBeVisible();
+  const audit = await new AxeBuilder({ page }).include('#capture-scope')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(audit.violations).toEqual([]);
+});
+
+test('the store excludes plaintext from the captured copy', async ({
   page,
 }) => {
   const secret = 'ILS-API session for patron 4471';

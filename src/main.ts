@@ -669,7 +669,7 @@ function captureVerdictInner(): string {
 
 function captureBodyInner(): string {
   if (captureSessions.length === 0) {
-    return `<p class="capture-empty">The adversary’s store is empty. Send a session and the two public keys, the nonce and the ciphertext are copied here — exactly what a passive wiretap sees, and nothing more. Your plaintext is never in the copy.</p>`;
+    return '<p class="capture-empty">The classroom capture store is empty. Send a session to add a record.</p>';
   }
   const rows = captureSessions
     .map((session, i) => captureRow(session, captureAttack?.[i], i))
@@ -810,6 +810,7 @@ function createCaptureSection(): string {
           </div>
         </div>
         <p class="capture-status" id="capture-status" role="status" aria-live="polite">${escapeHtml(captureStatus)}</p>
+        <p id="capture-scope" class="small-note"><strong>What this store records.</strong> Each classroom copy holds the public Diffie–Hellman values, the AES-GCM nonce and the message ciphertext with its authentication tag. Hybrid copies also hold the public KEM key and KEM ciphertext. The SHA-256 fingerprint covers these fields and the handshake mode. The copy excludes plaintext. In a real network recording, an observer can also see <a href="https://www.rfc-editor.org/rfc/rfc8446.html#appendix-E.3">packet lengths and timing</a>.</p>
         <div id="capture-body">${captureBodyInner()}</div>
         ${checkpoint(
           'why does the order of the two buttons change the outcome?',

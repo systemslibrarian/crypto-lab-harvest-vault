@@ -145,7 +145,7 @@ async function deriveSessionKey(mode: Mode, ikm: Uint8Array): Promise<CryptoKey>
   );
 }
 
-/** Everything, and only everything, a passive wiretap sees on the wire. */
+/** The classroom copy of public handshake fields and encrypted message bytes, plus local record metadata. */
 export interface CapturedRecord {
   index: number;
   mode: Mode;
