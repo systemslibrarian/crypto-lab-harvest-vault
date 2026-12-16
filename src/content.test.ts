@@ -26,8 +26,10 @@ describe('protection of already-recorded quantum-threat traffic', () => {
     expect(myth.reality).toMatch(/quantum-resistant.*collection/i);
     expect(myth.reality).toMatch(/ordinary.*forward secrecy.*does not/i);
     expect(GLOSSARY.find(g => g.term === 'PFS')!.def).toMatch(/recorded.*ephemeral/i);
-    expect(PROTOCOL_EXAMPLES.find(p => p.name.includes('ECDHE'))!.body)
-      .toContain('PFS alone does not survive HNDL');
+    const ecdhe = PROTOCOL_EXAMPLES.find(p => p.name.includes('ECDHE'))!;
+    expect(ecdhe.name).toContain('no pre-shared key');
+    expect(ecdhe.body).toContain('later compromise of the server’s signing key');
+    expect(ecdhe.body).toMatch(/high-entropy pre-shared key.*recovering the ECDHE secret alone is insufficient/);
   });
 });
 

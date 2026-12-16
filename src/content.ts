@@ -331,10 +331,10 @@ export const PROTOCOL_EXAMPLES: ProtocolExample[] = [
     body: 'In legacy TLS RSA key transport, the client encrypts a premaster secret to the server’s RSA public key. A recording with the handshake and encrypted traffic could be decrypted if the RSA private key is later recovered and the session keys can be derived.',
   },
   {
-    name: 'TLS 1.3 with ECDHE (classical forward secrecy)',
+    name: 'TLS 1.3 with ECDHE and no pre-shared key',
     verdict: 'partial',
     verdictLabel: 'Still harvestable',
-    body: 'ECDHE gives forward secrecy against future server key compromise, but the ephemeral key agreement is itself in the captured transcript. A quantum computer solving the elliptic-curve discrete log reconstructs the session key. PFS alone does not survive HNDL.',
+    body: 'Fresh ECDHE protects past traffic against later compromise of the server’s signing key. With no pre-shared key, a future quantum computer that recovers the ECDHE shared secret from the recorded public shares could derive the traffic keys from the recording. If the handshake also uses an independent, high-entropy pre-shared key that stays secret, recovering the ECDHE secret alone is insufficient. See RFC 8446 §7.1.',
   },
   {
     name: 'TLS 1.3 with hybrid X25519 + ML-KEM',

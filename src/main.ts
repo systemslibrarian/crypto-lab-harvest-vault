@@ -1288,8 +1288,8 @@ function renderApp(): void {
         <p class="lead">The difference between "exposed" and "protected" is concrete. Here is how the same harvested-traffic threat plays out across protocols you actually run.</p>
         <div class="protocol-grid">${createProtocolExamples()}</div>
         ${checkpoint(
-          'does TLS 1.3 forward secrecy (ECDHE) survive harvesting?',
-          'Classical ECDHE protects against a later compromise of the server’s long-term key. A sufficiently capable quantum attacker could still solve the ephemeral exchange from a recording. Suitable post-quantum key establishment has to be in the original session.',
+          'what does classical forward secrecy protect in the ECDHE-only example?',
+          'Later compromise of the server’s signing key leaves the old traffic keys protected. If a future quantum computer recovers the ephemeral shared secret, this no-PSK handshake has no other secret input to protect those keys. An independent, secret, high-entropy pre-shared key would change the key schedule. Protection must already be part of the original session.',
         )}
       </section>
 

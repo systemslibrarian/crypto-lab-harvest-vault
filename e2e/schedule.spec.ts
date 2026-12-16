@@ -125,6 +125,10 @@ test('the opening, narration and protocol cards state the limits of the scenario
   );
   await expect(page.locator('.counter-box')).toContainText('Assumed input rate');
   await expect(page.locator('#protocols')).toContainText('encrypts a premaster secret');
+  await expect(page.locator('#protocols')).toContainText('TLS 1.3 with ECDHE and no pre-shared key');
+  await expect(page.locator('#protocols')).toContainText('recovering the ECDHE secret alone is insufficient');
+  await page.locator('#protocols').getByText(/what does classical forward secrecy protect/).click();
+  await expect(page.locator('#protocols')).toContainText('this no-PSK handshake has no other secret input');
   await expect(page.locator('#protocols')).toContainText('actually negotiate the profile');
   const scan = await new AxeBuilder({ page }).include('#threat').include('#protocols')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
