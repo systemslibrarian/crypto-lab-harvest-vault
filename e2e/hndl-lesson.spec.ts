@@ -17,6 +17,21 @@ test('the Ring-LWE support size is explained before any capture', async ({ page 
   expect(violations).toEqual([]);
 });
 
+test('the HNDL target and signing-key compromise have separate threat rows', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto('.');
+  const table = page.locator('.threat-model');
+  const target = table.locator('.tm-row').filter({ has: page.getByText('Confidentiality target', { exact: true }) });
+  await expect(target.locator('dd')).toContainText('key establishment');
+  await expect(target.locator('dd')).not.toContainText(/signature/i);
+  const signature = table.locator('.tm-row').filter({ has: page.getByText('Separate authentication risk', { exact: true }) });
+  await expect(signature.locator('dd')).toContainText('future impersonation or forged signatures');
+  await expect(signature.locator('dd')).toContainText('when separate key material protected it');
+  const { violations } = await new AxeBuilder({ page }).include('.threat-model')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});
+
 for (const width of [1280, 390, 320]) {
   test(`recorded-traffic quiz rejects classical PFS and explains both outcomes at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

@@ -114,16 +114,20 @@ export const THREAT_MODEL: ThreatRow[] = [
     body: 'Can record the relevant encrypted traffic and retain it until later. This depends on what the adversary can observe and store.',
   },
   {
-    label: 'Target',
-    body: 'The key establishment that protected a recorded session, such as RSA key transport or finite-field or elliptic-curve Diffie–Hellman. A digital signature authenticates the exchange.',
+    label: 'Confidentiality target',
+    body: 'The quantum-vulnerable key establishment that protected a recorded session, such as RSA key transport or finite-field or elliptic-curve Diffie–Hellman.',
   },
   {
     label: 'Future capability (Q-Day)',
     body: 'A cryptographically relevant quantum computer running Shor’s algorithm against the captured handshake transcript.',
   },
   {
-    label: 'Result',
-    body: 'A recovered session key can expose stored ciphertext. A compromised signing key creates a separate risk of future impersonation or forged signatures.',
+    label: 'Retrospective exposure',
+    body: 'A recovered session key can expose the stored ciphertext from that session.',
+  },
+  {
+    label: 'Separate authentication risk',
+    body: 'A compromised signing key can enable future impersonation or forged signatures. Recovering a signing key alone leaves the recorded session key secret when separate key material protected it.',
   },
   {
     label: 'Non-goal (what this does NOT claim)',

@@ -55,7 +55,11 @@ describe('timeline and threat model claims', () => {
     const question = QUIZ.find(item => item.q.includes('MAIN target'))!;
     expect(question.options[question.correct]).toMatch(/key establishment/i);
     expect(question.options[question.correct]).not.toMatch(/signature/i);
-    expect(THREAT_MODEL.find(item => item.label === 'Target')?.body).toContain('authenticates the exchange');
+    const target = THREAT_MODEL.find(item => item.label === 'Confidentiality target')?.body;
+    expect(target).toMatch(/key establishment/i);
+    expect(target).not.toMatch(/signature/i);
+    expect(THREAT_MODEL.find(item => item.label === 'Separate authentication risk')?.body)
+      .toContain('when separate key material protected it');
   });
 });
 
