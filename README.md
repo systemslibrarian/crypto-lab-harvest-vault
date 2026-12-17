@@ -40,6 +40,8 @@ computer. Because the risk condition is the symmetric sum `X + Y > Z`, the
 verdict never depends on which lever is which — but the labels do, so they
 match the literature.
 
+For new traffic, verify the negotiated key-establishment profile and check peer authentication and the fallback policy separately. Upgrading signatures alone leaves the session’s key establishment unchanged. [RFC 9794 §4.2](https://www.rfc-editor.org/rfc/rfc9794.html#section-4.2) distinguishes confidentiality from authentication and explains how hybrid security depends on the components, combiner, and attacker.
+
 **Two planning dates.** Subtracting Y from the estimated Q-Day tells you when to start a migration that finishes on Q-Day. Protecting newly encrypted records for their full shelf life X moves the start X years earlier. For a hypothetical Q-Day in 2040, a three-year migration and records that must stay confidential for ten years, those dates are 2037 and 2027 respectively. Finishing in 2030 gives the last records encrypted under the old system ten years before 2040. The schedule models quantum-vulnerable key establishment until migration finishes. Changing future encryption also cannot change a ciphertext already copied by somebody else.
 
 A shortfall in every tested scenario describes the migration schedule across that range. Exposure also depends on an adversary recording and retaining traffic, recovering its session keys, and the data remaining sensitive. The sector lifetimes are classroom assumptions. [CISA, NSA and NIST, Quantum-Readiness, p. 1](https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf#page=1).

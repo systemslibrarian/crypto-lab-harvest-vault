@@ -181,7 +181,7 @@ export const MISCONCEPTIONS: Misconception[] = [
   {
     myth: '“Migrating to PQC fixes our old traffic too.”',
     reality:
-      'Wrong. PQC deployed now protects new sessions, not previously recorded traffic. Old captures need quantum-resistant protection already present at collection, such as appropriate PQ/hybrid key establishment or a sufficiently high-entropy secret mixed into key derivation. Ordinary classical forward secrecy does not stop solving a recorded ephemeral exchange; it protects against later long-term-key compromise.',
+      'Deploying suitable post-quantum or hybrid key establishment can protect the new sessions that use it. It cannot change traffic someone already recorded. Old captures need quantum-resistant protection already present at collection, such as appropriate PQ/hybrid key establishment or a sufficiently high-entropy secret mixed into key derivation. Ordinary classical forward secrecy does not stop solving a recorded ephemeral exchange; it protects against later long-term-key compromise.',
   },
   {
     myth: '“This only matters if Q-Day is exactly 2030.”',
@@ -279,7 +279,7 @@ export const QUIZ: QuizQuestion[] = [
       'All of these help already-captured data equally',
     ],
     correct: 0,
-    explain: 'PQC deployed today protects new sessions only. The other specific protections had to be present before collection to protect those captures. Ordinary classical forward secrecy protects against later long-term-key compromise, not quantum recovery of a recorded ephemeral exchange.',
+    explain: 'Suitable post-quantum or hybrid key establishment can protect new sessions that actually use it. To protect an earlier recording, the protection had to be in that session when it was recorded. Ordinary classical forward secrecy protects against later long-term-key compromise, not quantum recovery of a recorded ephemeral exchange.',
   },
   {
     q: 'An adversary may already hold years of your ciphertext. Which could limit the damage of that ALREADY-harvested data?',

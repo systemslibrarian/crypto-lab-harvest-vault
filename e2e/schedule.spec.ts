@@ -417,3 +417,20 @@ test('break-even uses a distinct caution treatment in the planner and scenario s
   await expect(verdict).toContainText('Risk in this scenario');
   await expect(late).toHaveClass(/\bat-risk\b/);
 });
+
+test('planning guidance requires the session to use the intended key establishment', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?sector=personal&z=12');
+  const mitigation = page.locator('.mitigation-card').filter({ hasText: 'MIGRATE TO PQC NOW' });
+  await mitigation.locator('summary').press('Enter');
+  await expect(mitigation).toContainText('Only sessions that negotiate the intended key-establishment profile gain its confidentiality protection.');
+  await expect(mitigation).toContainText('ML-DSA serves authentication and does not change the session’s key establishment.');
+  await page.getByRole('button', { name: 'Copy brief' }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(
+    'The new session must actually negotiate the intended PQ or hybrid key-establishment profile. Check authentication and fallback separately.',
+  );
+  const scan = await new AxeBuilder({ page }).include('.mitigation-card').include('#brief')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
