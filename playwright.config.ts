@@ -20,7 +20,9 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  // No retries anywhere: a test that needs a second attempt to pass is
+  // reporting a real race, and a retry hides it. Fix the cause instead.
+  retries: 0,
   reporter: process.env.CI ? 'list' : [['list'], ['html', { open: 'never' }]],
   projects: [{ name: 'chromium', use: { browserName: 'chromium', colorScheme: 'dark' } }],
   webServer: {
