@@ -1066,6 +1066,7 @@ function briefText(): string {
     `  VERDICT: ${scenarioVerdict(m)}`,
     ``,
     `SCHEDULE`,
+    `  The schedule models quantum-vulnerable key establishment until migration finishes.`,
     `  Q-Day estimate year ........... ${m.dataExposureYear}`,
     `  Latest start to finish migration by Q-Day: ${m.migrationDeadline}`,
     `  Latest start for the last classical data to age out by Q-Day: ${m.confidentialityStartYear}`,
@@ -1133,11 +1134,12 @@ function baselineRecord(m: MoscaResult): string {
 
 function verdictInner(mosca: MoscaResult): string {
   const sign = mosca.XplusY > mosca.Z ? '>' : mosca.XplusY === mosca.Z ? '=' : '<';
+  const lastRecord = 'The last records sent with quantum-vulnerable key establishment';
   const atRiskBody = mosca.atRisk
-    ? `The last records protected just before your ${mosca.Y}-year migration finishes stay sensitive ${mosca.riskMargin} year(s) past Q-Day. Recorded sessions could be exposed while their contents are still sensitive if they used quantum-vulnerable key establishment.`
+    ? `${lastRecord} just before your ${mosca.Y}-year migration finishes stay sensitive ${mosca.riskMargin} year(s) past Q-Day. Exposure depends on whether the sessions were recorded and their traffic keys can be recovered.`
     : mosca.riskMargin === 0
-      ? 'The last data protected by classical encryption reaches the end of its sensitive life at the estimated Q-Day.'
-      : `The last data protected by classical encryption reaches the end of its sensitive life ${-mosca.riskMargin} year(s) before the estimated Q-Day.`;
+      ? `${lastRecord} reach the end of their sensitive life at the estimated Q-Day.`
+      : `${lastRecord} reach the end of their sensitive life ${-mosca.riskMargin} year(s) before the estimated Q-Day.`;
   return `
     <p class="math">X + Y = ${mosca.X} + ${mosca.Y} = ${mosca.XplusY} years</p>
     <p class="math">Z = ${mosca.Z} years</p>
@@ -1340,7 +1342,7 @@ function renderApp(): void {
 
       <section class="panel calculator-panel" id="mosca">
         <h2>MOSCA’S PLANNING INEQUALITY: X + Y &gt; Z</h2>
-        <p class="small-note">Sector presets and color bands are classroom examples. Calendar years use a fixed ${PLANNING_BASE_YEAR} planning baseline. Z is measured from that baseline.</p>
+        <p class="small-note">Sector presets and color bands are classroom examples. Calendar years use a fixed ${PLANNING_BASE_YEAR} planning baseline. Z is measured from that baseline. The schedule models quantum-vulnerable key establishment until migration finishes.</p>
         <div class="sector-tabs" role="group" aria-label="Sector selector">${createSectorTabs()}</div>
 
         <div class="sliders">

@@ -48,6 +48,8 @@ test('the panel and copyable brief distinguish both deadlines across the boundar
   for (const [id, value] of [['y-slider','4'], ['z-slider','10']]) await page.locator('#'+id).fill(value);
   for (const x of [2, 6, 10]) {
     await page.locator('#x-slider').fill(String(x));
+    await expect(page.locator('article.verdict')).toContainText('The last records sent with quantum-vulnerable key establishment');
+    await expect(page.locator('#brief-pre')).toContainText('The schedule models quantum-vulnerable key establishment until migration finishes.');
     for (const panel of [page.locator('article.verdict'), page.locator('#brief-pre')]) {
       await expect(panel).toContainText('Latest start to finish migration by Q-Day: 2032');
       await expect(panel).toContainText('Latest start for the last classical data to age out by Q-Day: '+(2032-x));
@@ -87,7 +89,8 @@ test('the verdict dates baseline traffic separately from the end of migration', 
   const verdict = page.locator('article.verdict');
   const brief = page.locator('#brief-pre');
   await expect(verdict).toContainText('migration finishes stay sensitive 5 year(s) past Q-Day');
-  await expect(verdict).toContainText('if they used quantum-vulnerable key establishment');
+  await expect(verdict).toContainText('sent with quantum-vulnerable key establishment');
+  await expect(verdict).toContainText('traffic keys can be recovered');
   for (const panel of [verdict, brief]) {
     await expect(panel).toContainText('in 2032, 1 year after the assumed Q-Day');
   }
