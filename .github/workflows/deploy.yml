@@ -20,9 +20,9 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]]
-          [[ "$(git rev-parse HEAD^)" = '085aaa3bad6c134666466da319471696923eecf3' ]]
+          [[ "$(git rev-parse HEAD^)" = '2a20368855951cf4e8979b8e8d9015a39a3046a6' ]]
           source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-          test "$source" = '2de75d2dd5a8494a8830438903b6774e1e1a0c82d0f7239d49a5049932804ab9'
+          test "$source" = 'abab9640a25ed449181d3121ef44b6a50b7bb1363b9ab3fc1f9f677e6963351e'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 24.24.0
@@ -40,10 +40,10 @@ jobs:
           set -euo pipefail
           expected=$(mktemp)
           cat > "$expected" <<'SHA256'
-          ab77efc0d9efae13142529aa1091245e8556b29f242dac03ad74eacd09eb620c  dist/assets/index-B3_IvaBn.js
+          c547ba629ca469466711aa2d8f1cf8880484d434b4fa4ed1560b1cd70f9500df  dist/assets/index-BdF-tRvl.js
           26b2c8ed7cb0b8139b899a280b620bfe3f4190426b0a4326eec84a0f9a3fa589  dist/assets/index-CgbNYVNC.css
           013f44ba1d6d457f0b0b945f25306e8b99e459cf5ce989eb2115c4b52f8df8e0  dist/favicon.svg
-          723463d23e22cd5fd89b1ea0dfae8c44160dfa5f3a8059e7798d3112ea615064  dist/index.html
+          cdc25ed1542e8a0486c61e07ab7983d45c5494a1034c2dbfb21e4dbe5c511212  dist/index.html
           SHA256
           find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
           jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '{sha:$sha,run:$run}' > dist/deployment.json

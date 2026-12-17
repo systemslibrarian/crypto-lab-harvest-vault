@@ -12,7 +12,7 @@ test('the Ring-LWE support size is explained before any capture', async ({ page 
   await expect(support).toContainText('probabilities differ');
   await expect(support).toContainText('The exhibit measures no lattice attack cost');
   await expect(lesson.getByRole('button', { name: 'Run Q-Day' })).toBeDisabled();
-  const { violations } = await new AxeBuilder({ page }).include('.capture-scale')
+  const { violations } = await new AxeBuilder({ page }).include('#ring-lwe-support')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(violations).toEqual([]);
 });
