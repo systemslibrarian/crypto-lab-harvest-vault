@@ -1,7 +1,7 @@
 import './style.css';
 import { computeMosca, SECTOR_PRESETS, type MoscaResult } from './mosca';
 import { PLANNING_BASE_YEAR, PLANNING_BASELINE_LABEL, TIMELINE_EVENTS, type TimelineEvent } from './timeline';
-import { RLWE_KEYSPACE_LOG10, RLWE_N, RLWE_Q } from './lattice';
+import { RLWE_ETA, RLWE_KEYSPACE_LOG10, RLWE_N, RLWE_Q } from './lattice';
 import {
   DH_ORDER,
   DH_P,
@@ -658,7 +658,7 @@ function captureVerdictInner(): string {
     `${untouched.length} of ${paired.length} stored record(s) hash to exactly what they hashed at capture time: nothing you did afterwards touched the copy.`,
   );
   lines.push(
-    `Attacker effort: ${steps.toLocaleString('en-US')} candidate exponents in ${Math.round(elapsed)} ms across ${paired.length} record(s), out of ${DH_ORDER.toLocaleString('en-US')} possible. The toy Ring-LWE distribution has approximately 10<sup>${Math.round(RLWE_KEYSPACE_LOG10)}</sup> possible secret polynomials. That count is a support size, with no measured attack cost or concrete security estimate.`,
+    `Classical search in this run: ${steps.toLocaleString('en-US')} candidate exponents checked in ${Math.round(elapsed)} ms across ${paired.length} record(s). The search space has ${DH_ORDER.toLocaleString('en-US')} candidate exponents per record.`,
   );
 
   return `<article class="capture-verdict ${atRisk ? 'at-risk' : 'ok'}">
@@ -787,6 +787,7 @@ function createCaptureSection(): string {
         <h2>PROVE IT: CAPTURE A HANDSHAKE, THEN UPGRADE</h2>
         <p class="lead">This exercise creates a toy key exchange and stores a copy of the generated ciphertext inside this tab. Compare the modeled effect of upgrading before or after a classroom capture.</p>
         <p class="capture-scale small-note"><strong>Toy scale, stated plainly.</strong> The classical handshake is Diffie–Hellman in a ${DH_BITS}-bit group (p = ${DH_P.toLocaleString('en-US')}), chosen small enough that the attacker below can exhaust every exponent while you watch. This exercise models finite-field DH. ECDH uses a discrete logarithm over an elliptic-curve group, and RSA key transport has a different mathematical basis. The toy upgrade adds an unreviewed Ring-LWE-style construction at n = ${RLWE_N}, q = ${RLWE_Q}. FIPS 203 specifies a distinct <a href="https://csrc.nist.gov/pubs/fips/203/final">Module-LWE-based ML-KEM</a>. The exercise shows what happens to this recording and key derivation under its classroom assumptions.</p>
+        <p class="capture-scale small-note"><strong>Toy Ring-LWE support size.</strong> Each of the ${RLWE_N} secret coefficients has ${2 * RLWE_ETA + 1} possible values, from −${RLWE_ETA} to ${RLWE_ETA}. That gives ${2 * RLWE_ETA + 1}<sup>${RLWE_N}</sup> possible polynomials, about 10<sup>${Math.round(RLWE_KEYSPACE_LOG10)}</sup>. The coefficient probabilities differ. The exhibit measures no lattice attack cost and gives no security estimate for the toy parameters.</p>
         <div class="capture-controls no-print">
           <label for="capture-message">Message to send</label>
           <input id="capture-message" type="text" maxlength="120" value="${escapeHtml(captureMessage)}" />

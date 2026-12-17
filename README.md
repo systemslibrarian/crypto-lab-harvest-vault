@@ -24,6 +24,12 @@ capture and the recorded session still comes back byte-identical; deploy it
 *before* and the same attacker solves the same discrete log and still fails,
 because the lattice half of the key was never on the wire.
 
+The toy Ring-LWE secret sampler allows five values at each of 256 coefficient
+positions, giving a support of `5^256` possible polynomials. The coefficients
+have unequal probabilities. The exhibit reports measured work for the
+classical search and provides no lattice attack cost or security estimate for
+the toy parameters.
+
 The planner estimates a confidentiality schedule under its assumptions. Sector presets and color bands are classroom examples. A zero-year buffer means the confidentiality lifetime ends at the assumed Q-Day. Whether any session
 was recorded depends on the adversary’s access and retention.
 
