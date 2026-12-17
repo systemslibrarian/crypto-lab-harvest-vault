@@ -16,7 +16,9 @@ for (const width of [1280, 390, 320]) {
     const pfs = page.locator('.mitigation-card').filter({ hasText: 'DEPLOY PERFECT FORWARD SECRECY' });
     await pfs.locator('summary').click();
     await expect(pfs).toContainText('does not stop a quantum attacker');
-    await expect(page.locator('#brief-pre')).toContainText('key protection must already be present at collection');
+    await expect(pfs).toContainText('An independent, high-entropy secret already mixed into the key schedule can still matter');
+    await expect(page.locator('#brief-pre')).toContainText('A high-entropy secret already mixed into the key schedule');
+    await expect(page.locator('#brief-pre')).toContainText('Deleting local data cannot erase a copy already held elsewhere');
     await expect(page.locator('#brief-pre')).toContainText('long-term-key compromise, not solving recorded ephemeral');
     await expect(page.locator('#brief-pre')).not.toContainText('after forward secrecy / hybrid key exchange is deployed is safe');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

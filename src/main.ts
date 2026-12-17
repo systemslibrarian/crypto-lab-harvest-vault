@@ -421,7 +421,7 @@ const mitigationCards = [
       'TLS 1.3 with ECDHE for classical PFS',
       'Classical PFS protects past sessions against later long-term-key compromise',
       'It does not stop a quantum attacker solving a recorded ephemeral exchange',
-      'Appropriate PQ/hybrid key establishment must already protect keys at collection',
+      'Exposure depends on the original key schedule. An independent, high-entropy secret already mixed into the key schedule can still matter if it remains unknown.',
       'A later upgrade cannot change the adversary’s stored ciphertext',
     ],
   },
@@ -999,7 +999,7 @@ function topMitigations(): string[] {
     'Inventory all public-key crypto (TLS, VPN, SSH, S/MIME, code signing, APIs) and stand up a PQC migration plan (ML-KEM / ML-DSA).',
     'Check that new connections negotiate the intended hybrid key-establishment profile, and record the peer authentication and fallback policy separately.',
     sensitivityYears > 15
-      ? 'Minimize retention of long-sensitivity data — once harvested it can never be re-protected.'
+      ? 'Minimize retention of long-lived sensitive data. Deleting local data cannot erase a copy already held elsewhere.'
       : 'Enable TLS 1.3 with classical forward secrecy against later key compromise; add appropriate PQ/hybrid key establishment for HNDL.',
   ];
 }
@@ -1080,9 +1080,11 @@ function briefText(): string {
     `  These entries are separate from the exposure estimate and do not establish migration readiness.`,
     ``,
     `CANNOT BE FIXED RETROACTIVELY`,
-    `  Migrating later cannot rewrite an adversary’s stored ciphertext. Quantum-resistant`,
-    `  key protection must already be present at collection. Classical forward secrecy`,
-    `  protects against later long-term-key compromise, not solving recorded ephemeral`,
+    `  Migrating later cannot rewrite an adversary’s stored ciphertext. Appropriate PQ`,
+    `  or hybrid key establishment protects new sessions. What an existing copy exposes`,
+    `  depends on its original key schedule. A high-entropy secret already mixed into the key schedule`,
+    `  can still protect traffic keys if the secret remains independent and unknown.`,
+    `  Classical forward secrecy protects against later long-term-key compromise, not solving recorded ephemeral`,
     `  public exchanges with Shor. Re-run quarterly.`,
   ].join('\n');
 }
