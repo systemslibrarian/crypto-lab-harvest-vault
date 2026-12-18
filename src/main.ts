@@ -1090,14 +1090,14 @@ function briefText(): string {
   ].join('\n');
 }
 
-const copyFeedback = new WeakMap<HTMLElement, { timer?: number }>();
+const copyFeedback = new Map<string, { timer?: number }>();
 
-async function copyToClipboard(currentText: () => string, status: HTMLElement): Promise<void> {
+async function copyToClipboard(currentText: () => string, statusSelector: string): Promise<void> {
   const text = currentText();
-  window.clearTimeout(copyFeedback.get(status)?.timer);
+  window.clearTimeout(copyFeedback.get(statusSelector)?.timer);
   const feedback: { timer?: number } = {};
-  copyFeedback.set(status, feedback);
-  status.textContent = '';
+  copyFeedback.set(statusSelector, feedback);
+  setText(statusSelector, '');
 
   let message = 'Copied!';
   try {
@@ -1106,11 +1106,12 @@ async function copyToClipboard(currentText: () => string, status: HTMLElement): 
   } catch {
     message = 'Copy failed — select & copy manually';
   }
-  if (copyFeedback.get(status) !== feedback) return;
-  status.textContent = message;
+  if (copyFeedback.get(statusSelector) !== feedback) return;
+  // Preset changes rebuild the panel while the clipboard write may still be pending.
+  setText(statusSelector, message);
   feedback.timer = window.setTimeout(() => {
-    status.textContent = '';
-    copyFeedback.delete(status);
+    setText(statusSelector, '');
+    copyFeedback.delete(statusSelector);
   }, 1800);
 }
 
@@ -1589,7 +1590,7 @@ function renderApp(): void {
   });
 
   const copyVerdictBtn = document.querySelector<HTMLButtonElement>('#copy-verdict');
-  copyVerdictBtn?.addEventListener('click', () => copyToClipboard(() => verdictText(moscaForState()), document.querySelector<HTMLElement>('#copy-verdict-status')!));
+  copyVerdictBtn?.addEventListener('click', () => copyToClipboard(() => verdictText(moscaForState()), '#copy-verdict-status'));
 
   document.querySelectorAll<HTMLSelectElement>('[data-brief-evidence]').forEach(select => {
     select.addEventListener('change', () => {
@@ -1601,7 +1602,7 @@ function renderApp(): void {
   });
 
   const copyBriefBtn = document.querySelector<HTMLButtonElement>('#copy-brief');
-  copyBriefBtn?.addEventListener('click', () => copyToClipboard(briefText, document.querySelector<HTMLElement>('#copy-brief-status')!));
+  copyBriefBtn?.addEventListener('click', () => copyToClipboard(briefText, '#copy-brief-status'));
 
   document.querySelector<HTMLButtonElement>('#print-brief')?.addEventListener('click', () => window.print());
 
