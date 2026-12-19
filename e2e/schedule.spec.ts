@@ -109,9 +109,15 @@ test('the verdict dates baseline traffic separately from the end of migration', 
 });
 
 test('the lesson scopes collection, the classroom model and the planning brief', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./?x=3&y=2&z=4');
   await expect(page.locator('.urgent-reality')).toContainText('record and retain');
+  await expect(page.locator('.urgent-reality')).toContainText('the last records sent under the old system stay sensitive for 1 year past that date');
   await expect(page.locator('.urgent-reality')).toContainText('no evidence');
+  await expect(page.locator('article.verdict')).toContainText('Risk in this scenario');
+  await page.locator('#z-slider').press('ArrowRight');
+  await expect(page.locator('article.verdict')).toContainText('Zero-year buffer in this scenario');
+  await page.locator('#z-slider').press('ArrowRight');
+  await expect(page.locator('article.verdict')).toContainText('Buffer in this scenario');
   await expect(page.locator('.capture-scale')).toContainText('Module-LWE-based ML-KEM');
   await expect(page.locator('#brief-pre')).toContainText('severity bands are teaching heuristics');
 });
