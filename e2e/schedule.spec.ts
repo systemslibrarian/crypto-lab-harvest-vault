@@ -287,6 +287,42 @@ test('profile changes clear brief evidence and changing only Q-Day preserves it'
   expect(axe.violations).toEqual([]);
 });
 
+test('planner presets, matrix and reset keep the open example and announce the new schedule', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?sector=personal&z=11');
+  const planner = page.locator('#mosca');
+  const status = planner.getByRole('status').filter({ hasText: /scenario/ });
+  const liveRegion = await status.elementHandle();
+  const example = planner.locator('details.checkpoint');
+  const profile = page.getByLabel('Negotiated key-establishment profile');
+  await expect(status).toContainText('Zero-year buffer');
+  await example.locator('summary').press('Enter');
+  await profile.selectOption('Supported by evidence');
+
+  const government = planner.locator('[data-sector="government"]');
+  await government.press('Enter');
+  await expect(government).toBeFocused();
+  await expect(status).toContainText('X plus Y is 40 years, Z is 11 years');
+  await expect(status).toContainText('Evidence entries cleared');
+  await expect(profile).toHaveValue('Not recorded');
+  await expect(planner.locator('#y-slider')).toHaveAttribute('aria-valuetext', '10 years');
+  await expect(page.locator('#brief-pre')).toContainText('Latest start to finish migration by Q-Day: 2027');
+
+  await page.locator('.matrix-dot[data-matrix-sector="personal"]').press('Enter');
+  await expect(planner.locator('[data-sector="personal"]')).toBeFocused();
+  await expect(planner.locator('#z-slider')).toHaveValue('8');
+  await expect(status).toContainText('X plus Y is 11 years, Z is 8 years');
+  await planner.locator('#reset-calc').press('Enter');
+  await expect(planner.locator('#x-slider')).toBeFocused();
+  await expect(status).toContainText('X plus Y is 57 years, Z is 8 years');
+  await expect(example).toHaveAttribute('open', '');
+  expect(await liveRegion?.evaluate(node => node.isConnected)).toBe(true);
+
+  const scan = await new AxeBuilder({ page }).include('#mosca').include('#mitigations')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
+
 test('the provider card distinguishes origin authentication from the 2027 roadmap', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');

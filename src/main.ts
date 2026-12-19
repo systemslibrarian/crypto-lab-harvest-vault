@@ -1169,6 +1169,14 @@ function refreshDynamic(evidenceReset = false): void {
   const qDayYearAbsolute = PLANNING_BASE_YEAR + qDayYears;
   const mosca = computeMosca({ migrationYears, sensitivityYears, qDayYears }, PLANNING_BASE_YEAR);
 
+  for (const [axis, years] of [['x', sensitivityYears], ['y', migrationYears], ['z', qDayYears]] as const) {
+    const slider = document.querySelector<HTMLInputElement>(`#${axis}-slider`);
+    if (!slider) continue;
+    const value = String(years);
+    if (slider.value !== value) slider.value = value;
+    slider.setAttribute('aria-valuenow', value);
+    slider.setAttribute('aria-valuetext', `${years} years`);
+  }
   setText('#x-value', String(sensitivityYears));
   setText('#y-value', String(migrationYears));
   setText('#z-value', String(qDayYears));
@@ -1208,8 +1216,18 @@ function refreshDynamic(evidenceReset = false): void {
 
   const brief = document.querySelector<HTMLElement>('#brief-pre');
   if (brief) brief.textContent = briefText();
+}
 
-  scheduleSyncUrl();
+function applyPlannerProfile(key: SectorKey, qDay: number, clearEvidence = key !== selectedSector): void {
+  const evidenceReset = clearEvidence && resetBriefEvidence();
+  selectedSector = key;
+  if (key !== 'custom') {
+    migrationYears = SECTOR_PRESETS[key].migrationYears;
+    sensitivityYears = SECTOR_PRESETS[key].sensitivityYears;
+  }
+  qDayYears = qDay;
+  refreshDynamic(evidenceReset);
+  syncUrl();
 }
 
 function renderApp(): void {
@@ -1515,27 +1533,14 @@ function renderApp(): void {
 
   document.querySelectorAll<HTMLButtonElement>('.sector-tab').forEach((button) => {
     button.addEventListener('click', () => {
-      const key = button.dataset.sector as SectorKey;
-      if (selectedSector !== key) briefEvidence.clear();
-      selectedSector = key;
-      if (key !== 'custom') {
-        migrationYears = SECTOR_PRESETS[key].migrationYears;
-        sensitivityYears = SECTOR_PRESETS[key].sensitivityYears;
-      }
-      renderApp();
-      // Re-focus the same tab after the rebuild.
-      document.querySelector<HTMLElement>(`.sector-tab[data-sector="${key}"]`)?.focus();
+      applyPlannerProfile(button.dataset.sector as SectorKey, qDayYears);
+      button.focus();
     });
   });
 
   const xSlider = document.querySelector<HTMLInputElement>('#x-slider');
   const ySlider = document.querySelector<HTMLInputElement>('#y-slider');
   const zSlider = document.querySelector<HTMLInputElement>('#z-slider');
-
-  const updateSlider = (slider: HTMLInputElement, value: number): void => {
-    slider.setAttribute('aria-valuenow', String(value));
-    slider.setAttribute('aria-valuetext', `${value} years`);
-  };
 
   // Slider input updates the DOM in place (refreshDynamic) rather than re-rendering
   // the whole app — re-rendering would replace the <input> mid-drag and break the gesture.
@@ -1545,8 +1550,8 @@ function renderApp(): void {
     const evidenceReset = resetBriefEvidence();
     sensitivityYears = next;
     selectedSector = 'custom';
-    updateSlider(xSlider, sensitivityYears);
     refreshDynamic(evidenceReset);
+    scheduleSyncUrl();
   });
 
   ySlider?.addEventListener('input', () => {
@@ -1555,14 +1560,14 @@ function renderApp(): void {
     const evidenceReset = resetBriefEvidence();
     migrationYears = next;
     selectedSector = 'custom';
-    updateSlider(ySlider, migrationYears);
     refreshDynamic(evidenceReset);
+    scheduleSyncUrl();
   });
 
   zSlider?.addEventListener('input', () => {
     qDayYears = Number(zSlider.value);
-    updateSlider(zSlider, qDayYears);
     refreshDynamic();
+    scheduleSyncUrl();
   });
 
   document.querySelectorAll<HTMLButtonElement>('.matrix-dot').forEach((dot) => {
@@ -1583,12 +1588,7 @@ function renderApp(): void {
     dot.addEventListener('focus', show);
     dot.addEventListener('click', () => {
       const key = dot.dataset.matrixSector as keyof typeof SECTOR_PRESETS;
-      if (selectedSector !== key) briefEvidence.clear();
-      selectedSector = key;
-      migrationYears = SECTOR_PRESETS[key].migrationYears;
-      sensitivityYears = SECTOR_PRESETS[key].sensitivityYears;
-      qDayYears = matrixZ;
-      renderApp();
+      applyPlannerProfile(key, matrixZ);
       document
         .querySelector<HTMLElement>('#mosca')
         ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
@@ -1633,12 +1633,7 @@ function renderApp(): void {
   });
 
   document.querySelector<HTMLButtonElement>('#reset-calc')?.addEventListener('click', () => {
-    briefEvidence.clear();
-    selectedSector = 'healthcare';
-    migrationYears = SECTOR_PRESETS.healthcare.migrationYears;
-    sensitivityYears = SECTOR_PRESETS.healthcare.sensitivityYears;
-    qDayYears = 8;
-    renderApp();
+    applyPlannerProfile('healthcare', 8, true);
     document.querySelector<HTMLElement>('#x-slider')?.focus();
   });
 
