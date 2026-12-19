@@ -436,3 +436,28 @@ test('planning guidance requires the session to use the intended key establishme
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('the quiz associates the current answer with its explanation', async ({ page }) => {
+  await page.goto('./#quiz');
+  const question = page.getByRole('group', { name: /What does Mosca’s planning inequality say/ });
+  const wrong = question.getByRole('button', { name: /large quantum computers don’t exist/ });
+  const right = question.getByRole('button', { name: /X \+ Y \(11\) is greater than Z/ });
+  await expect(wrong).not.toHaveAttribute('aria-describedby');
+  await wrong.press('Enter');
+  await expect(wrong).toBeFocused();
+  await expect(wrong).toHaveAccessibleDescription(/^Not quite\. X \+ Y = 11 > Z = 10\./);
+  await expect(right).not.toHaveAttribute('aria-describedby');
+  await right.press('Enter');
+  await expect(right).toBeFocused();
+  await expect(right).toHaveAccessibleDescription(/^Correct\. X \+ Y = 11 > Z = 10\./);
+  await expect(page.locator('#quiz-score')).toContainText('Score: 1 / 5');
+  const result = await new AxeBuilder({ page }).include('#quiz')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+
+  const reset = page.getByRole('button', { name: 'Reset quiz' });
+  await reset.press('Enter');
+  await expect(reset).toBeFocused();
+  await expect(right).not.toHaveAttribute('aria-describedby');
+  await expect(page.locator('#quiz-score')).toContainText('Answer to check');
+});

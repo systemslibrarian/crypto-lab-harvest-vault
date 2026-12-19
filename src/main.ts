@@ -185,6 +185,8 @@ function createActionPlan(): string {
 function createQuizList(): string {
   const questions = QUIZ.map((item, qi) => {
     const answered = quizAnswers[qi];
+    const promptId = `quiz-prompt-${qi}`;
+    const feedbackId = `quiz-feedback-${qi}`;
     const opts = item.options
       .map((opt, oi) => {
         let cls = 'quiz-opt';
@@ -198,16 +200,21 @@ function createQuizList(): string {
             mark = ' ✗';
           }
         }
-        return `<button type="button" class="${cls}" data-q="${qi}" data-opt="${oi}" aria-pressed="${answered === oi}">${opt}${mark}</button>`;
+        return `<button type="button" class="${cls}" data-q="${qi}" data-opt="${oi}" aria-pressed="${answered === oi}"${answered === oi ? ` aria-describedby="${feedbackId}"` : ''}>${opt}${mark}</button>`;
       })
       .join('');
     const feedback =
       answered !== null
-        ? `<p class="quiz-explain ${answered === item.correct ? 'good' : 'bad'}">${
+        ? `<p id="${feedbackId}" class="quiz-explain ${answered === item.correct ? 'good' : 'bad'}">${
             answered === item.correct ? 'Correct.' : 'Not quite.'
           } ${item.explain}</p>`
         : '';
-    return `<li class="quiz-q"><p class="quiz-prompt">${qi + 1}. ${item.q}</p><div class="quiz-opts">${opts}</div>${feedback}</li>`;
+    return `
+      <li class="quiz-q">
+        <p class="quiz-prompt" id="${promptId}">${qi + 1}. ${item.q}</p>
+        <div class="quiz-opts" role="group" aria-labelledby="${promptId}">${opts}</div>
+        ${feedback}
+      </li>`;
   }).join('');
 
   return `<ol class="quiz-list">${questions}</ol>`;
