@@ -1054,7 +1054,7 @@ function briefText(): string {
   return [
     `HNDL RISK BRIEF - ${sectorLabel()}`,
     `Source: Harvest Now, Decrypt Later visualizer (educational scenario).`,
-    `  Sector defaults and severity bands are teaching heuristics. This brief does not establish that traffic was captured.`,
+    `  Sector defaults and severity bands are teaching heuristics. The schedule gives a timing margin. Exposure also depends on which traffic was recorded and retained, and whether its keys can later be recovered.`,
     ``,
     `INPUTS`,
     `  Planning baseline .............. ${PLANNING_BASE_YEAR}`,
@@ -1079,7 +1079,7 @@ function briefText(): string {
     ``,
     `EVIDENCE CHECK (SELF-REPORTED)`,
     ...briefEvidenceItems.map(([key, label]) => `  ${label}: ${briefEvidence.get(key) ?? evidenceStatuses[0]}`),
-    `  These entries are separate from the exposure estimate and do not establish migration readiness.`,
+    `  These entries leave the schedule verdict unchanged. Confirm migration readiness separately.`,
     ``,
     `CANNOT BE FIXED RETROACTIVELY`,
     `  Migrating later cannot rewrite an adversary’s stored ciphertext. The new session must actually negotiate the intended PQ or hybrid key-establishment profile. Check authentication and fallback separately.`,
@@ -1386,7 +1386,7 @@ function renderApp(): void {
         <p class="lead">A copyable planning summary based on your inputs. Sector defaults and severity bands are teaching heuristics.</p>
         <fieldset class="brief-evidence no-print" aria-describedby="brief-evidence-note">
           <legend>Optional evidence check</legend>
-          <p id="brief-evidence-note" class="small-note">Record fictional evidence statuses separately from the exposure estimate. Changing the sector, X or Y, or resetting the calculator clears them. Varying only Q-Day keeps them.</p>
+          <p id="brief-evidence-note" class="small-note">Record fictional evidence about the migration. These entries leave the schedule verdict unchanged. Changing the sector, X or Y, or resetting the calculator clears them. Varying only Q-Day keeps them.</p>
           ${briefEvidenceFields()}
         </fieldset>
         <div class="brief-actions no-print">

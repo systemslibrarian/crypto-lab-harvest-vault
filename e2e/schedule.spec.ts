@@ -145,6 +145,8 @@ test('evidence stays separate from the schedule and the NSA citation identifies 
   const verdict = page.locator('article.verdict');
   const original = await verdict.innerText();
   const evidence = page.getByLabel('Negotiated key-establishment profile');
+  await expect(page.locator('#brief-evidence-note')).toContainText('leave the schedule verdict unchanged');
+  await expect(brief).toContainText('The schedule gives a timing margin. Exposure also depends on which traffic was recorded and retained');
   await expect(evidence).toHaveValue('Not recorded');
   await evidence.selectOption('Supported by evidence');
   await expect(brief).toContainText('Negotiated key-establishment profile: Supported by evidence');
