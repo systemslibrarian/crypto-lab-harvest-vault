@@ -100,16 +100,22 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
       return { visible: document.body.innerText, all: document.body.textContent ?? '' };
     });
     const sha = (s: string) => createHash('sha256').update(normalise(s)).digest('hex');
-    // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.
+    // Check the teaching copy as well as the full rendered text, including hidden panels.
     expect(all).toContain("“We can wait for Q-Day before we migrate.”");
     expect(all).toContain("Quantum computers already exist. Q-Day would require one capable of breaking deployed public-key systems. Waiting leaves more time for an adversary to record and retain traffic protected by quantum-vulnerable key establishment. The risk matters for records that must still be confidential when the adversary could recover the session key.");
     expect(all).toContain("Quantum computers exist today. Q-Day is when one could run a long calculation reliably enough to break the public-key protection in this scenario. The date you choose is a planning assumption.");
-    const priorCopy = (text: string) => text
-      .split("“We can wait for Q-Day before we migrate.”").join("“We can wait until quantum computers actually arrive.”")
-      .split("Quantum computers already exist. Q-Day would require one capable of breaking deployed public-key systems. Waiting leaves more time for an adversary to record and retain traffic protected by quantum-vulnerable key establishment. The risk matters for records that must still be confidential when the adversary could recover the session key.").join("Waiting leaves more time for an adversary to record and retain traffic protected by quantum-vulnerable key establishment. The risk matters for records that must still be confidential when the adversary could recover the session key.")
-      .split("Quantum computers exist today. Q-Day is when one could run a long calculation reliably enough to break the public-key protection in this scenario. The date you choose is a planning assumption.").join("A hypothetical date when a quantum computer could break the vulnerable public-key protection in the scenario. The calculator lets you choose that date.");
-    expect(sha(priorCopy(visible))).toBe(baseline.sha256);
-    expect(sha(priorCopy(all))).toBe(baseline.textContentSha256);
+    const snapshot = {
+      sha256: sha(visible),
+      length: normalise(visible).length,
+      textContentSha256: sha(all),
+      textContentLength: normalise(all).length,
+    };
+    expect(snapshot).toEqual({
+      sha256: baseline.sha256,
+      length: baseline.length,
+      textContentSha256: baseline.textContentSha256,
+      textContentLength: baseline.textContentLength,
+    });
   });
 
   test('(f) README carries the same citations, label and caveats', () => {
