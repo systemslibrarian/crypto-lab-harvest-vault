@@ -237,17 +237,25 @@ function createMatrixZToggle(): string {
     .join('');
 }
 
+const matrixPrompt = 'Focus a sector to see its profile at the selected Q-Day. Activate it to load that sector and Q-Day into the calculator above.';
+
+function matrixDotEvidence(preset: typeof SECTOR_PRESETS[string]) {
+  const result = computeMosca(
+    { migrationYears: preset.migrationYears, sensitivityYears: preset.sensitivityYears, qDayYears: matrixZ },
+    PLANNING_BASE_YEAR,
+  );
+  const summary = `X=${result.X}, Y=${result.Y} · ${scenarioVerdict(result)}`;
+  const label = `${preset.label} ${summary} at Z=${matrixZ}. Activate to load this sector and Q-Day into the calculator.`;
+  return { result, summary, label };
+}
+
 function createMatrixDots(): string {
   return Object.entries(SECTOR_PRESETS)
     .map(([key, preset]) => {
       const x = Math.min(Math.max((preset.migrationYears / 10) * 100, 10), 95);
       const y = Math.min(Math.max((preset.sensitivityYears / 50) * 100, 10), 95);
-      const risk = computeMosca(
-        { migrationYears: preset.migrationYears, sensitivityYears: preset.sensitivityYears, qDayYears: matrixZ },
-        PLANNING_BASE_YEAR,
-      );
-      const summary = `X=${risk.X}, Y=${risk.Y} · ${scenarioVerdict(risk)}`;
-      return `<button class="matrix-dot ${risk.riskLevel}" style="--matrix-left:${x}%;--matrix-bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${preset.label} ${summary} at Z=${matrixZ}. Activate to load this sector and Q-Day into the calculator.">${preset.label} <span class="matrix-dot-values">${summary}</span></button>`;
+      const { result, summary, label } = matrixDotEvidence(preset);
+      return `<button class="matrix-dot ${result.riskLevel}" style="--matrix-left:${x}%;--matrix-bottom:${y}%" type="button" data-matrix-sector="${key}" aria-label="${label}">${preset.label} <span class="matrix-dot-values">${summary}</span></button>`;
     })
     .join('');
 }
@@ -1441,7 +1449,7 @@ function renderApp(): void {
             <span>Change Z to compare the sector verdicts.</span>
           </div>
           <article class="matrix-info" id="matrix-info" aria-live="polite">
-            Focus a sector to see its profile at the selected Q-Day. Activate it to load that sector and Q-Day into the calculator above.
+            ${matrixPrompt}
           </article>
         </div>
 
@@ -1574,10 +1582,7 @@ function renderApp(): void {
     const show = (): void => {
       const key = dot.dataset.matrixSector as keyof typeof SECTOR_PRESETS;
       const preset = SECTOR_PRESETS[key];
-      const result = computeMosca(
-        { migrationYears: preset.migrationYears, sensitivityYears: preset.sensitivityYears, qDayYears: matrixZ },
-        PLANNING_BASE_YEAR,
-      );
+      const { result } = matrixDotEvidence(preset);
       const info = document.querySelector<HTMLElement>('#matrix-info');
       if (info) {
         info.innerHTML = `<strong>${preset.label}</strong> — X=${result.X}, Y=${result.Y}, Z=${matrixZ} ⇒ X+Y=${result.XplusY}. <strong>${scenarioVerdict(result)}.</strong> ${scheduleMargin(result)}<br><span class="small-note">${SECTOR_RATIONALE[key] ?? ''} Activate to load this sector and Q-Day into the calculator.</span>`;
@@ -1637,11 +1642,25 @@ function renderApp(): void {
     document.querySelector<HTMLElement>('#x-slider')?.focus();
   });
 
-  document.querySelectorAll<HTMLButtonElement>('.matrix-z-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      matrixZ = Number(btn.dataset.matrixZ);
-      renderApp();
-      document.querySelector<HTMLElement>(`.matrix-z-btn[data-matrix-z="${matrixZ}"]`)?.focus();
+  const matrixAssumptions = document.querySelectorAll<HTMLButtonElement>('.matrix-z-btn');
+  matrixAssumptions.forEach((button) => {
+    button.addEventListener('click', () => {
+      button.focus();
+      const next = Number(button.dataset.matrixZ);
+      if (next === matrixZ) return;
+      matrixZ = next;
+      matrixAssumptions.forEach(option => {
+        const active = option === button;
+        option.classList.toggle('active', active);
+        option.setAttribute('aria-pressed', String(active));
+      });
+      document.querySelectorAll<HTMLButtonElement>('.matrix-dot').forEach(dot => {
+        const { result, summary, label } = matrixDotEvidence(SECTOR_PRESETS[dot.dataset.matrixSector!]);
+        dot.className = `matrix-dot ${result.riskLevel}`;
+        dot.setAttribute('aria-label', label);
+        dot.querySelector('.matrix-dot-values')!.textContent = summary;
+      });
+      setText('#matrix-info', matrixPrompt);
     });
   });
 
