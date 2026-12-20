@@ -1,5 +1,7 @@
 # crypto-lab-harvest-vault
 
+Fault tolerance keeps errors in check during a quantum calculation. Q-Day in this planner is when a quantum computer can compromise a deployed key exchange at real key sizes in a practical time. An announcement of a fault-tolerant computer alone cannot set that date.
+
 The planner reports two dates. Subtract the migration duration from the assumed Q-Day to find the latest start that finishes deployment in time. Subtract the confidentiality lifetime as well if the last classically protected record must age out by Q-Day.
 
 ## What It Is

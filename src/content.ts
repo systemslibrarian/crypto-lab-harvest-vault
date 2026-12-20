@@ -180,7 +180,7 @@ export const MISCONCEPTIONS: Misconception[] = [
   {
     myth: '“We can wait for Q-Day before we migrate.”',
     reality:
-      'Quantum computers already exist. Q-Day would require one capable of breaking deployed public-key systems. Waiting leaves more time for an adversary to record and retain traffic protected by quantum-vulnerable key establishment. The risk matters for records that must still be confidential when the adversary could recover the session key.',
+      'Quantum computers already exist. Even a fault-tolerant machine can be too small or slow to compromise a real key exchange. Q-Day marks the point when that becomes practical. Waiting leaves more time for an adversary to record and retain traffic protected by quantum-vulnerable key establishment. The risk matters for records that must still be confidential when the adversary could recover the session key.',
   },
   {
     myth: '“Migrating to PQC fixes our old traffic too.”',
@@ -206,7 +206,7 @@ export interface GlossaryTerm {
 
 export const GLOSSARY: GlossaryTerm[] = [
   { term: 'HNDL', def: 'Harvest Now, Decrypt Later: recording and retaining traffic now in the hope of recovering its session keys later by breaking quantum-vulnerable key establishment.' },
-  { term: 'Q-Day', def: 'Quantum computers exist today. Q-Day is when one could run a long calculation reliably enough to break the public-key protection in this scenario. The date you choose is a planning assumption.' },
+  { term: 'Q-Day', def: 'Fault tolerance controls errors. Q-Day is when a quantum computer also has the capacity and speed to compromise the public-key protection in this scenario. The date you choose is a planning assumption.' },
   { term: 'Mosca’s theorem', def: 'A planning shortfall occurs when the confidentiality lifetime X plus the migration time Y exceeds the assumed time to Q-Day Z. Equality leaves zero buffer. The comparison models the last records protected by quantum-vulnerable key establishment before migration finishes.' },
   { term: 'PQC', def: 'Post-Quantum Cryptography — algorithms designed to resist quantum attacks (e.g. ML-KEM, ML-DSA).' },
   { term: 'PFS', def: 'Perfect Forward Secrecy — ephemeral per-session keys, so compromising a long-term key doesn’t expose past sessions. Classical PFS does not prevent a quantum attacker from solving the recorded ephemeral public exchange.' },

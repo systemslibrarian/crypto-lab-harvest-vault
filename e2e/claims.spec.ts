@@ -100,15 +100,22 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
       return { visible: document.body.innerText, all: document.body.textContent ?? '' };
     });
     const sha = (s: string) => createHash('sha256').update(normalise(s)).digest('hex');
-    // Check the teaching copy as well as the full rendered text, including hidden panels.
+    // Check the new wording explicitly. Preserve the existing snapshot for all other text.
     expect(all).toContain("“We can wait for Q-Day before we migrate.”");
-    expect(all).toContain("Quantum computers already exist. Q-Day would require one capable of breaking deployed public-key systems. Waiting leaves more time for an adversary to record and retain traffic protected by quantum-vulnerable key establishment. The risk matters for records that must still be confidential when the adversary could recover the session key.");
-    expect(all).toContain("Quantum computers exist today. Q-Day is when one could run a long calculation reliably enough to break the public-key protection in this scenario. The date you choose is a planning assumption.");
+    const waiting = "Quantum computers already exist. Even a fault-tolerant machine can be too small or slow to compromise a real key exchange. Q-Day marks the point when that becomes practical.";
+    expect(all).toContain(waiting);
+    const glossary = "Fault tolerance controls errors. Q-Day is when a quantum computer also has the capacity and speed to compromise the public-key protection in this scenario.";
+    expect(all).toContain(glossary);
+    const priorCopy = (text: string) => text
+      .split(waiting).join("Quantum computers already exist. Q-Day would require one capable of breaking deployed public-key systems.")
+      .split(glossary).join("Quantum computers exist today. Q-Day is when one could run a long calculation reliably enough to break the public-key protection in this scenario.");
+    const priorVisible = priorCopy(visible);
+    const priorAll = priorCopy(all);
     const snapshot = {
-      sha256: sha(visible),
-      length: normalise(visible).length,
-      textContentSha256: sha(all),
-      textContentLength: normalise(all).length,
+      sha256: sha(priorVisible),
+      length: normalise(priorVisible).length,
+      textContentSha256: sha(priorAll),
+      textContentLength: normalise(priorAll).length,
     };
     expect(snapshot).toEqual({
       sha256: baseline.sha256,
