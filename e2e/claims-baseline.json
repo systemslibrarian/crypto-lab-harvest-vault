@@ -1,10 +1,10 @@
 {
-  "capturedFrom": "Production candidate for CL-HARVEST-VAULT-20261128-013. Both previous fingerprints reproduced at main ccccf5c. Visible and DOM text outside the threat table matched exactly.",
-  "capturedAt": "2026-12-17",
-  "sha256": "e02b36c901c36dbe1dd555512b7a4366bde72fdbbb483e991fa7ec4d585a66fb",
-  "length": 25513,
-  "textContentSha256": "7eba868cb64f89b585672e9f5a7eaf767b82fd7d6bc77f0ba1d0fae58c30afed",
-  "textContentLength": 35953,
+  "capturedFrom": "Production browser run 50565984709 at 2b54735bbf5b. Visible length change accounted for by the Q-Day explanation (+135), migration shortfall example (+95), evidence note (+25) and generated brief (+86). DOM text also reflects quiz spacing. Preserved the guidance exclusion and fixed counter sample.",
+  "capturedAt": "2026-12-19",
+  "sha256": "13c9a7eac1b1e5e07463fd1d29af7b1d6188dfd48f0ecbbb09f0247324ffdc23",
+  "length": 25854,
+  "textContentSha256": "faf03098720f7a3dcf1170e81643771998a64b8046e63cc0bf7db8933fcc4ba6",
+  "textContentLength": 36303,
   "previous": {
     "capturedFrom": "main @ 686bb6a6 (rendered copy unchanged since e1e6163). Both prior hashes reproduced exactly on a build of a809038. Building every commit since then, the rendered text changes only at 70b6dea (Cloudflare 2027 target in the timeline and glossary), cd6e163 (early/late-record verdict and migration quiz), 872c641 (ECDHE-without-PSK scenario and check-yourself), 2f2854e (classroom capture-store scope), f796073 (independent-secret wording in the risk brief and PFS card), cf95465 (vulnerable-key-establishment assumption in the planner and verdict), 4a76998 (new-session PQ upgrade wording in myth, brief and migration card) and 2a20368 (toy Ring-LWE support-size note); every other commit leaves both hashes unchanged.",
     "capturedAt": "2026-12-17",
@@ -36,5 +36,13 @@
         }
       }
     }
+  },
+  "beforeQDayReview": {
+    "capturedAt": "2026-12-17",
+    "capturedFrom": "Production candidate for CL-HARVEST-VAULT-20261128-013. Both previous fingerprints reproduced at main ccccf5c. Visible and DOM text outside the threat table matched exactly.",
+    "length": 25513,
+    "sha256": "e02b36c901c36dbe1dd555512b7a4366bde72fdbbb483e991fa7ec4d585a66fb",
+    "textContentLength": 35953,
+    "textContentSha256": "7eba868cb64f89b585672e9f5a7eaf767b82fd7d6bc77f0ba1d0fae58c30afed"
   }
 }
