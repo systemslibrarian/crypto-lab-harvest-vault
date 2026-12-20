@@ -207,7 +207,7 @@ export interface GlossaryTerm {
 export const GLOSSARY: GlossaryTerm[] = [
   { term: 'HNDL', def: 'Harvest Now, Decrypt Later: recording and retaining traffic now in the hope of recovering its session keys later by breaking quantum-vulnerable key establishment.' },
   { term: 'Q-Day', def: 'Quantum computers exist today. Q-Day is when one could run a long calculation reliably enough to break the public-key protection in this scenario. The date you choose is a planning assumption.' },
-  { term: 'Mosca’s theorem', def: 'You have a problem when X (data sensitivity lifetime) + Y (migration time) exceeds Z (years until Q-Day).' },
+  { term: 'Mosca’s theorem', def: 'A planning shortfall occurs when the confidentiality lifetime X plus the migration time Y exceeds the assumed time to Q-Day Z. Equality leaves zero buffer. The comparison models the last records protected by quantum-vulnerable key establishment before migration finishes.' },
   { term: 'PQC', def: 'Post-Quantum Cryptography — algorithms designed to resist quantum attacks (e.g. ML-KEM, ML-DSA).' },
   { term: 'PFS', def: 'Perfect Forward Secrecy — ephemeral per-session keys, so compromising a long-term key doesn’t expose past sessions. Classical PFS does not prevent a quantum attacker from solving the recorded ephemeral public exchange.' },
   { term: 'ML-KEM (FIPS 203)', def: 'NIST-standardized Module-LWE key-encapsulation mechanism derived from CRYSTALS-Kyber.' },

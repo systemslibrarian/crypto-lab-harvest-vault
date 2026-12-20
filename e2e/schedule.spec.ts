@@ -503,3 +503,30 @@ test('the quiz associates the current answer with its explanation', async ({ pag
   await expect(right).not.toHaveAttribute('aria-describedby');
   await expect(page.locator('#quiz-score')).toContainText('Answer to check');
 });
+
+test('personal planning uses the last record and separates timing from exposure', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?sector=personal&z=11#mosca');
+  const verdict = page.locator('article.verdict');
+  const personal = page.locator('.sector-context').filter({ hasText: 'PERSONAL CONTEXT' });
+  const z = page.getByRole('slider', { name: /^Z - Q-Day estimate/ });
+
+  await expect(verdict).toContainText('Zero-year buffer in this scenario');
+  await z.press('ArrowLeft');
+  await expect(z).toBeFocused();
+  await expect(verdict).toContainText('Risk in this scenario');
+  await expect(verdict).toContainText('stay sensitive 1 year(s) past Q-Day');
+  await expect(verdict).toContainText('in 2036, at the assumed Q-Day');
+  await expect(personal).toContainText('Add the confidentiality lifetime X to the migration time Y');
+  await expect(personal).toContainText('Actual exposure also requires traffic recorded and retained with session keys that can later be recovered.');
+
+  await z.press('ArrowRight');
+  await z.press('ArrowRight');
+  await expect(verdict).toContainText('Buffer in this scenario');
+  await expect(verdict).toContainText('1 year(s) before the estimated Q-Day');
+  const glossary = page.locator('#glossary');
+  await expect(glossary).toContainText('Equality leaves zero buffer.');
+  const scan = await new AxeBuilder({ page }).include('.sector-context').include('#glossary')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

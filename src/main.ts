@@ -400,7 +400,7 @@ const sectorContext: Record<Exclude<SectorKey, 'custom'>, { heading: string; bod
     heading: 'PERSONAL CONTEXT',
     body: [
       'Individuals hold long-lived financial and health records across email, cloud, and account portals.',
-      'Personal risk varies, but meaningful exposure remains where data sensitivity outlasts migration and Q-Day timelines.',
+      'Add the confidentiality lifetime X to the migration time Y to see how long the last records sent with quantum-vulnerable key establishment could remain sensitive. Compare that sum with Z. Actual exposure also requires traffic recorded and retained with session keys that can later be recovered.',
     ],
     bullets: [
       'Use modern TLS and classical forward secrecy for key-compromise protection; seek PQ/hybrid key establishment for HNDL',
