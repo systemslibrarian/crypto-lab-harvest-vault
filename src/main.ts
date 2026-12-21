@@ -1607,7 +1607,12 @@ function renderApp(): void {
   document.querySelectorAll<HTMLSelectElement>('[data-brief-evidence]').forEach(select => {
     select.addEventListener('change', () => {
       if (!evidenceStatuses.includes(select.value)) return;
-      briefEvidence.set(select.dataset.briefEvidence!, select.value);
+      const key = select.dataset.briefEvidence!;
+      if (select.value === evidenceStatuses[0]) {
+        briefEvidence.delete(key);
+      } else {
+        briefEvidence.set(key, select.value);
+      }
       setText('#copy-brief-status', '');
       setText('#brief-pre', briefText());
     });

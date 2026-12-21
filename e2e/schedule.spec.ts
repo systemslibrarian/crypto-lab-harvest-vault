@@ -293,6 +293,29 @@ test('profile changes clear brief evidence and changing only Q-Day preserves it'
   expect(axe.violations).toEqual([]);
 });
 
+test('the brief announces clearing only when evidence was recorded', async ({ page }) => {
+  await page.goto('./?sector=personal&z=11');
+  const inventory = page.getByLabel('Inventory recency');
+  const profile = page.getByLabel('Negotiated key-establishment profile');
+  const status = page.locator('#mosca-status');
+  const x = page.locator('#x-slider');
+
+  await inventory.selectOption('Reported');
+  await inventory.selectOption('Not recorded');
+  await x.press('ArrowRight');
+  await expect(status).toContainText('X plus Y is 12 years, Z is 11 years');
+  await expect(status).not.toContainText('Evidence entries cleared');
+  await expect(x).toBeFocused();
+
+  await inventory.selectOption('Reported');
+  await profile.selectOption('Supported by evidence');
+  await inventory.selectOption('Not recorded');
+  await x.press('ArrowRight');
+  await expect(status).toContainText('X plus Y is 13 years, Z is 11 years');
+  await expect(status).toContainText('Evidence entries cleared');
+  await expect(profile).toHaveValue('Not recorded');
+});
+
 test('planner presets, matrix and reset keep the open example and announce the new schedule', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./?sector=personal&z=11');
