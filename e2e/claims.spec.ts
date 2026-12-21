@@ -92,6 +92,23 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     const baseline = JSON.parse(readFileSync(join(here, 'claims-baseline.json'), 'utf8'));
     await page.goto('./');
     await page.waitForLoadState('networkidle');
+    const references = JSON.parse(readFileSync(join(here, '..', 'src', 'reading.json'), 'utf8')) as {
+      label: string; citation: string; doi: string; note: string;
+    }[];
+    const reading = page.locator('#further-reading');
+    await expect(reading).toBeVisible();
+    expect(await reading.evaluate(el => el.closest('main, details, [hidden]'))).toBeNull();
+    await expect(reading.locator('li')).toHaveCount(references.length);
+    for (const [i, reference] of references.entries()) {
+      const item = reading.locator('li').nth(i);
+      await expect(item.locator('a')).toHaveAttribute('href', `https://doi.org/${reference.doi}`);
+      await expect(item.locator('a')).toHaveText(`doi:${reference.doi}`);
+      expect((await item.innerText()).replace(/\s+/g, ' ').trim()).toBe(
+        `${reference.label}. ${reference.citation} doi:${reference.doi}. ${reference.note}`.replace(/\s+/g, ' ').trim(),
+      );
+    }
+    // Verify the complete added bibliography before comparing the original copy.
+    await reading.evaluate(el => el.remove());
     const { visible, all } = await page.evaluate(() => {
       document.getElementById('guidance-dec-2026')?.remove();
       // Use a fixed counter sample for this copy snapshot. Timer behavior has its own test.
