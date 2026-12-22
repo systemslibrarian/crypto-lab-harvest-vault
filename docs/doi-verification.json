@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:37:18.294292+00:00",
+  "checkedUtc": "2026-12-22T03:46:04.534377+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -72,6 +72,63 @@
       "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
       "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "catalogId": "CL11485",
+      "checkedUtc": "2026-12-22T03:46:04.534341+00:00",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "catalogRowAtCheck": 35051,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:46:04.534373+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.IR.8547",
+        "catalogId": "CL13074",
+        "catalogRowAtCheck": 36889,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The final NIST report for migration planning; it does not validate the lab’s toy constructions or assumed dates."
+      },
+      {
+        "doi": "10.17487/RFC5869",
+        "catalogId": "CL18604",
+        "catalogRowAtCheck": 43637,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The extract-and-expand KDF specification for the session-key derivation."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The authenticated-encryption specification for the record layer."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.197-upd1",
+        "catalogId": "CL11485",
+        "catalogRowAtCheck": 35051,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "Defines AES, the block cipher in the lab’s AES-256-GCM record encryption. GCM and HKDF have separate specifications; this component reading does not supply a quantum-resource estimate or a Q-Day prediction."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog work DOI readings for encryption implementations and stated comparison/extension paths. Original constructions, security proofs and normative standards selected for explicit roles. No cryptanalytic or hardness research; existing policy and scientific acceptance records remain unchanged."
 }

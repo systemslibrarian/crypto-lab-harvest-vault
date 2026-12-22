@@ -22,5 +22,13 @@
     "catalogId": "CL11469",
     "checkedUtc": "2026-12-21",
     "note": "The authenticated-encryption specification for the record layer."
+  },
+  {
+    "label": "AES block-cipher component",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines AES, the block cipher in the lab’s AES-256-GCM record encryption. GCM and HKDF have separate specifications; this component reading does not supply a quantum-resource estimate or a Q-Day prediction."
   }
 ]
