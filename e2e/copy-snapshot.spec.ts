@@ -1,6 +1,46 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('the verdict and brief share one clipboard write at a time', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./?x=6&y=4&z=10');
+  await page.evaluate(() => {
+    let writes = 0;
+    Object.defineProperty(navigator.clipboard, 'writeText', {
+      configurable: true,
+      value: (text: string) => {
+        document.body.dataset.copyWrites = String(++writes);
+        document.body.dataset.queuedCopy = text;
+        return new Promise<void>(resolve =>
+          window.addEventListener('finish-audit-copy', () => resolve(), { once: true }),
+        );
+      },
+    });
+  });
+  const verdict = page.getByRole('button', { name: 'Copy verdict' });
+  const brief = page.getByRole('button', { name: 'Copy brief' });
+  const attempts = page.locator('body');
+  await verdict.press('Enter');
+  await expect(attempts).toHaveAttribute('data-copy-writes', '1');
+  await expect(attempts).toHaveAttribute('data-queued-copy', /Zero-year buffer/);
+  await page.locator('#z-slider').fill('11');
+  await brief.press('Enter');
+  await expect(page.locator('#copy-brief-status')).toHaveText('A copy is still in progress. Wait, then copy again.');
+  await expect(attempts).toHaveAttribute('data-copy-writes', '1');
+  await expect(brief).toBeFocused();
+
+  await page.evaluate(() => window.dispatchEvent(new Event('finish-audit-copy')));
+  await expect(page.locator('#copy-verdict-status')).toHaveText('Earlier result copied — copy again for current values');
+  await brief.press('Enter');
+  await expect(attempts).toHaveAttribute('data-copy-writes', '2');
+  await expect(attempts).toHaveAttribute('data-queued-copy', /Latest start to finish migration by Q-Day: 2033/);
+  await page.evaluate(() => window.dispatchEvent(new Event('finish-audit-copy')));
+  await expect(page.locator('#copy-brief-status')).toHaveText('Copied!');
+  const { violations } = await new AxeBuilder({ page }).include('#brief .brief-actions')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});
+
 test('the copy result identifies a snapshot superseded during the write', async ({ page }) => {
   await page.goto('./?x=6&y=4&z=10');
   await page.evaluate(() => {

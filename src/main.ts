@@ -1105,14 +1105,30 @@ function briefText(): string {
   ].join('\n');
 }
 
-const copyFeedback = new Map<string, { timer?: number }>();
+const copyFeedbackTimers = new Map<string, number>();
+let clipboardWritePending = false;
+
+function showCopyFeedback(statusSelector: string, message: string): void {
+  window.clearTimeout(copyFeedbackTimers.get(statusSelector));
+  setText(statusSelector, message);
+  if (!message) {
+    copyFeedbackTimers.delete(statusSelector);
+    return;
+  }
+  copyFeedbackTimers.set(statusSelector, window.setTimeout(() => {
+    setText(statusSelector, '');
+    copyFeedbackTimers.delete(statusSelector);
+  }, 1800));
+}
 
 async function copyToClipboard(currentText: () => string, statusSelector: string): Promise<void> {
+  if (clipboardWritePending) {
+    showCopyFeedback(statusSelector, 'A copy is still in progress. Wait, then copy again.');
+    return;
+  }
   const text = currentText();
-  window.clearTimeout(copyFeedback.get(statusSelector)?.timer);
-  const feedback: { timer?: number } = {};
-  copyFeedback.set(statusSelector, feedback);
-  setText(statusSelector, '');
+  clipboardWritePending = true;
+  showCopyFeedback(statusSelector, '');
 
   let message = 'Copied!';
   try {
@@ -1120,14 +1136,11 @@ async function copyToClipboard(currentText: () => string, statusSelector: string
     if (currentText() !== text) message = 'Earlier result copied — copy again for current values';
   } catch {
     message = 'Copy failed — select & copy manually';
+  } finally {
+    clipboardWritePending = false;
   }
-  if (copyFeedback.get(statusSelector) !== feedback) return;
   // Preset changes rebuild the panel while the clipboard write may still be pending.
-  setText(statusSelector, message);
-  feedback.timer = window.setTimeout(() => {
-    setText(statusSelector, '');
-    copyFeedback.delete(statusSelector);
-  }, 1800);
+  showCopyFeedback(statusSelector, message);
 }
 
 function scheduleMargin(m: MoscaResult): string {
