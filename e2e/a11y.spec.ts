@@ -351,8 +351,9 @@ test('the non-text baseline has no stale entries', async ({ page }) => {
  *
  * Two kinds qualify: the capture table wrap (44rem of table, overflows at
  * phone width, no focusable content of its own) and the risk brief <pre>. The
- * progress nav and the mobile timeline list also scroll, but their contents
- * are links and buttons, so the walk reaches them through their children.
+ * mobile timeline list also scrolls, but its contents are buttons, so the walk
+ * reaches it through its children. The exhibit strip wraps into a grid and
+ * never scrolls.
  */
 test('every scrolling container is reachable by Tab', async ({ page }) => {
   test.setTimeout(300_000);

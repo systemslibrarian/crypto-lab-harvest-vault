@@ -169,7 +169,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
  *
  * WCAG 1.4.10 (Reflow, AA). axe has no rule for this at all, and this page is
  * a plausible offender: a 1200px timeline ribbon, a 44rem capture table, a
- * monospace risk brief and a seven-chip progress nav. Each lives inside its
+ * monospace risk brief and a fourteen-cell exhibit strip. Each lives inside its
  * own scrolling or wrapping container, which is the correct answer — but a
  * container missed, or a long hex string outside one, pushes the document
  * sideways at phone width.

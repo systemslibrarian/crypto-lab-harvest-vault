@@ -18,6 +18,8 @@ html[data-theme='dark'] {
   --panel: rgba(10, 16, 24, 0.82);
   --focus: #9ee4ff;
   --here: #f0cf7b;
+  /* Cell lines of the exhibit strip: 4.48:1 on --bg, 4.18:1 on --bg-soft, 3.78:1 on a hovered cell. */
+  --control-border: #66798f;
 }
 
 html[data-theme='light'] {
@@ -35,6 +37,7 @@ html[data-theme='light'] {
   --panel: rgba(255, 255, 255, 0.86);
   --focus: #08466c;
   --here: #7a5f00;
+  --control-border: #5f7389;
 }
 
 html {
@@ -75,10 +78,17 @@ body {
     linear-gradient(145deg, var(--bg), var(--bg-soft));
 }
 
-#app {
+/* One content column for <main> (rendered into #app) and the end of the page
+   (Further reading, Related demos, the footer), so all of them share the same
+   left and right edges. */
+.page-column {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0 1rem;
+}
+
+#app {
+  padding: 1rem 0;
 }
 
 main {
@@ -1343,62 +1353,66 @@ input[type='range'] {
   }
 }
 
-/* ---- sticky progress / guided-path nav ---- */
-.progress-nav {
-  position: sticky;
-  top: var(--cl-h, 0px);
-  z-index: 50;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--line);
-  border-radius: 0 0 10px 10px;
+/* ---- exhibit strip (the guided path: one numbered cell per step) ----
+   --strip-line is the cell boundary: the lab's control-border colour, which
+   reaches 3:1 against the page background and against a cell, hovered or not.
+   Each cell draws its own top and left line; the list draws the right and
+   bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-
-.progress-track {
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
   display: flex;
-  gap: 0.35rem;
-  overflow-x: auto;
-  padding: 0.45rem 0.25rem;
-  -webkit-overflow-scrolling: touch;
-}
-
-.step-link {
-  flex: 0 0 auto;
-  text-decoration: none;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.4rem 0.75rem;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  white-space: nowrap;
-}
-
-.step-link:hover {
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--bg-soft);
   color: var(--text);
-  border-color: var(--harvest);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--harvest) 8%, var(--bg-soft)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--harvest); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--harvest); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--harvest); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
-.step-link.current {
-  color: var(--harvest);
-  border-color: var(--harvest);
-  background: rgba(0, 170, 255, 0.14);
-}
-
-/* The current-step chip is the one --harvest-on-blue-tint pairing that sits on
-   the nav's 86%-translucent backdrop directly over the page gradient rather
-   than on a panel — measured 4.09:1 there with the light theme's #0a66c2.
-   A darker shade of the same hue clears 4.5:1. */
-html[data-theme='light'] .step-link.current {
-  color: #0a5cb0;
-}
-
-/* So anchor jumps and matrix "select sector" don't land under the sticky bars. */
+/* So anchor jumps and matrix "select sector" don't land under the sticky top bar. */
 section[id] {
-  scroll-margin-top: calc(var(--cl-h, 0px) + 3.5rem);
+  scroll-margin-top: calc(var(--cl-h, 0px) + 1rem);
 }
 
 /* ---- glossary ---- */
@@ -1624,9 +1638,11 @@ section[id] {
   .cl-topbar,
   .cl-skip-link,
   .skip-link,
-  .progress-nav,
+  .exhibit-strip,
   .no-print,
-  footer {
+  .lab-scope,
+  .related-demos,
+  .scripture-footer {
     display: none !important;
   }
 
@@ -1634,6 +1650,7 @@ section[id] {
     background: #fff !important;
   }
 
+  .page-column,
   #app {
     max-width: none;
     padding: 0;
@@ -1658,15 +1675,6 @@ section[id] {
     background: #fff;
     border: 1px solid #999;
   }
-}
-
-footer {
-  margin-top: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1rem;
-  text-align: center;
-  color: var(--muted);
 }
 
 button:focus-visible,
@@ -2039,6 +2047,7 @@ html[data-theme='light'] .act-3 {
 .lab-scope {
   max-width: 90ch;
   color: var(--muted);
+  line-height: 1.55;
 }
 
 .lab-scope strong,
@@ -2046,19 +2055,37 @@ html[data-theme='light'] .act-3 {
   color: var(--text);
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ---- the end of the page: Further reading, Related demos, scripture footer ---- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--panel);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--harvest);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--harvest); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }

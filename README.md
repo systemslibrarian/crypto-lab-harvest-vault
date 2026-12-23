@@ -169,9 +169,12 @@ npm run dev
 ## Learning Path & Features
 
 The demo is structured as a guided learning instrument, not just an
-explainer. A sticky progress nav follows seven steps — what is harvested,
+explainer. A numbered exhibit strip under the hero links every panel in page
+order. Seven of them are the steps of the guided path — what is harvested,
 what breaks at Q-Day, why time matters, prove it, is my sector at risk, what
-mitigations help, and a self-check.
+mitigations help, and a self-check — and the strip also reaches the panels
+between them: the threat model, four protocols, myths, the risk brief, what to
+do Monday, evidence and the glossary.
 
 - **Capture-then-upgrade exhibit** (`src/transcript.ts`, `src/lattice.ts`):
   send a message over a real toy handshake, watch the ciphertext, nonce and

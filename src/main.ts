@@ -123,11 +123,14 @@ function scheduleSyncUrl(): void {
   urlTimer = window.setTimeout(syncUrl, 300);
 }
 
+// The exhibit strip: one numbered cell per panel, so every exhibit is one click away.
+// The number is aria-hidden, so each link is named by its title alone.
 function createProgressNav(): string {
   const steps = STEP_MAP.map(
-    (s) => `<a class="step-link" data-step="${s.id}" href="#${s.id}">${s.label}</a>`,
+    (s, i) =>
+      `<li><a class="exhibit-strip-item step-link" data-step="${s.id}" href="#${s.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${s.label}</a></li>`,
   ).join('');
-  return `<nav class="progress-nav" id="progress-nav" aria-label="Learning path"><div class="progress-track">${steps}</div></nav>`;
+  return `<nav class="exhibit-strip" id="progress-nav" aria-label="Exhibits"><ol role="list">${steps}</ol></nav>`;
 }
 
 function createGlossary(): string {
@@ -166,7 +169,7 @@ function setupScrollSpy(): void {
   });
 }
 
-// Pin the in-page nav just below the (variable-height) shared header.
+// Measure the (variable-height) shared header so anchor jumps land just below it.
 function syncHeaderOffset(): void {
   const header = document.querySelector<HTMLElement>('.cl-topbar');
   document.documentElement.style.setProperty('--cl-h', `${header?.offsetHeight ?? 0}px`);
@@ -549,15 +552,24 @@ let qDayYears = 8;
 let matrixZ = 8;
 const quizAnswers: (number | null)[] = QUIZ.map(() => null);
 
-// The visible guided path: each step links to the section that answers its question.
+// The exhibit strip, in page order: every panel of the page. The seven steps of the
+// guided path keep their names (Harvested, What breaks, Why time, Prove it, Your
+// risk, Mitigate, Check); the panels between them use their headings' short names.
 const STEP_MAP: { id: string; label: string }[] = [
-  { id: 'threat', label: '1 · Harvested' },
-  { id: 'whatbreaks', label: '2 · What breaks' },
-  { id: 'timeline', label: '3 · Why time' },
-  { id: 'capture', label: '4 · Prove it' },
-  { id: 'mosca', label: '5 · Your risk' },
-  { id: 'mitigations', label: '6 · Mitigate' },
-  { id: 'quiz', label: '7 · Check' },
+  { id: 'threat', label: 'Harvested' },
+  { id: 'threatmodel', label: 'Threat model' },
+  { id: 'whatbreaks', label: 'What breaks' },
+  { id: 'protocols', label: 'Four protocols' },
+  { id: 'myths', label: 'Myths' },
+  { id: 'timeline', label: 'Why time' },
+  { id: 'capture', label: 'Prove it' },
+  { id: 'mosca', label: 'Your risk' },
+  { id: 'brief', label: 'Risk brief' },
+  { id: 'mitigations', label: 'Mitigate' },
+  { id: 'monday', label: 'What to do Monday' },
+  { id: 'quiz', label: 'Check' },
+  { id: 'evidence', label: 'Evidence' },
+  { id: 'glossary', label: 'Glossary' },
 ];
 let scrollSpy: IntersectionObserver | null = null;
 // Index into timelineSorted (the array every consumer renders from), not the
@@ -1514,9 +1526,7 @@ function renderApp(): void {
         <h2>GLOSSARY</h2>
         <dl class="glossary-list">${createGlossary()}</dl>
       </section>
-    </main>
 
-    <footer>
       <p class="lab-scope"><strong>What this lab is for, and what its companion is for.</strong>
         This lab models how encrypted traffic may be exposed if it was recorded and retained,
         still has sensitive contents, and used quantum-vulnerable key establishment. The browser
@@ -1526,15 +1536,7 @@ function renderApp(): void {
         is the companion planning lab: it takes a fleet of systems with different shelf lives and migration
         costs and projects which of them cross Q-Day unprotected, and what each year of delay adds.
         Read this one to understand the threat; read that one to schedule against it.</p>
-      <p>Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-harvest-timeline/" target="_blank" rel="noopener">crypto-lab-harvest-timeline</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-shor/" target="_blank" rel="noopener">crypto-lab-shor</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-grover/" target="_blank" rel="noopener">crypto-lab-grover</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-pq-rotation/" target="_blank" rel="noopener">crypto-lab-pq-rotation</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-pq-families/" target="_blank" rel="noopener">crypto-lab-pq-families</a></p>
-      <p>"Whether therefore ye eat, or drink, or whatsoever ye do,
-      do all to the glory of God." — 1 Corinthians 10:31</p>
-    </footer>
+    </main>
   `;
 
   // Native <button> elements already activate on Enter/Space, so no keydown shim

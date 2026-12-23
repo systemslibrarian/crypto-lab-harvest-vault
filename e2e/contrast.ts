@@ -40,7 +40,7 @@ import type { Page } from '@playwright/test';
  *
  *  - TEXT SCROLLED OUT OF A CLIPPING ANCESTOR PAINTS NOTHING. The timeline
  *    ribbon is 1200px wide inside an `overflow-x: auto` wrap, the capture table
- *    is 44rem wide inside another, and the progress nav scrolls at phone width.
+ *    is 44rem wide inside another.
  *    At 380px most of that content sits outside its container's client box:
  *    clipped, unpainted. Its rect is still to the right of every ancestor's
  *    box, so the ancestor walk would find nothing behind it and fall through
