@@ -1,3 +1,4 @@
+import { observeCurrentExhibit } from './exhibit-navigation.ts';
 import './style.css';
 import { computeMosca, SECTOR_PRESETS, type MoscaResult } from './mosca';
 import { PLANNING_BASE_YEAR, PLANNING_BASELINE_LABEL, TIMELINE_EVENTS, type TimelineEvent } from './timeline';
@@ -143,30 +144,7 @@ function createGlossary(): string {
 // previous observer is disconnected first to avoid leaks across re-renders.
 function setupScrollSpy(): void {
   scrollSpy?.disconnect();
-  const links = new Map<string, HTMLElement>();
-  document.querySelectorAll<HTMLElement>('.step-link').forEach((el) => {
-    const id = el.dataset.step;
-    if (id) links.set(id, el);
-  });
-  scrollSpy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.id;
-        links.forEach((el, key) => {
-          const active = key === id;
-          el.classList.toggle('current', active);
-          if (active) el.setAttribute('aria-current', 'true');
-          else el.removeAttribute('aria-current');
-        });
-      });
-    },
-    { rootMargin: '-15% 0px -80% 0px', threshold: 0 },
-  );
-  STEP_MAP.forEach((s) => {
-    const section = document.getElementById(s.id);
-    if (section) scrollSpy?.observe(section);
-  });
+  scrollSpy = observeCurrentExhibit();
 }
 
 // Measure the (variable-height) shared header so anchor jumps land just below it.
