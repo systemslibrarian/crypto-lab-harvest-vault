@@ -32,7 +32,7 @@ have unequal probabilities. The exhibit reports measured work for the
 classical search and provides no lattice attack cost or security estimate for
 the toy parameters.
 
-The planner estimates a confidentiality schedule under its assumptions. Sector presets and color bands are classroom examples. A zero-year buffer means the confidentiality lifetime ends at the assumed Q-Day. Whether any session
+The planner estimates a confidentiality schedule under its assumptions. Sector presets and color bands are classroom examples. Set X to zero for confidentiality needed only in real time or Y to zero to model immediate migration at the planning baseline. A zero-year buffer means the confidentiality lifetime ends at the assumed Q-Day. Whether any session
 was recorded depends on the adversary’s access and retention.
 
 Features Mosca’s planning inequality (X + Y > Z) as an interactive risk calculator

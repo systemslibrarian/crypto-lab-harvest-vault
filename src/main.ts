@@ -83,15 +83,15 @@ function parseStateFromUrl(): void {
 
   // URL uses the canonical Mosca convention: x = data shelf life (X),
   // y = migration time (Y), z = years to Q-Day (Z).
-  const readYears = (key: string, maximum: number, fallback: number): number => {
+  const readYears = (key: string, minimum: number, maximum: number, fallback: number): number => {
     const text = p.get(key)?.trim();
     if (!text) return fallback;
     const years = Number(text);
-    return Number.isFinite(years) ? clamp(Math.round(years), 1, maximum) : fallback;
+    return Number.isFinite(years) ? clamp(Math.round(years), minimum, maximum) : fallback;
   };
-  sensitivityYears = readYears('x', 80, sensitivityYears);
-  migrationYears = readYears('y', 15, migrationYears);
-  qDayYears = readYears('z', 20, qDayYears);
+  sensitivityYears = readYears('x', 0, 80, sensitivityYears);
+  migrationYears = readYears('y', 0, 15, migrationYears);
+  qDayYears = readYears('z', 1, 20, qDayYears);
 
   // Reconcile: keep the named sector only if the values still match its preset;
   // otherwise (or if no/invalid sector param but custom values were given) it's custom.
@@ -1384,12 +1384,12 @@ function renderApp(): void {
 
         <div class="sliders">
           <label for="x-slider">X - Data sensitivity lifetime (years data must remain secret): <span id="x-value">${sensitivityYears}</span> years</label>
-          <input id="x-slider" type="range" min="1" max="80" value="${sensitivityYears}" aria-valuemin="1" aria-valuemax="80" aria-valuenow="${sensitivityYears}" aria-valuetext="${sensitivityYears} years" />
-          <p class="small-note">How long must this data stay confidential? Genetic data can exceed 80 years.</p>
+          <input id="x-slider" type="range" min="0" max="80" value="${sensitivityYears}" aria-valuemin="0" aria-valuemax="80" aria-valuenow="${sensitivityYears}" aria-valuetext="${sensitivityYears} years" />
+          <p class="small-note">Use 0 years for confidentiality needed only in real time. Genetic data can exceed 80 years.</p>
 
           <label for="y-slider">Y - Migration time (years to complete PQC transition): <span id="y-value">${migrationYears}</span> years</label>
-          <input id="y-slider" type="range" min="1" max="15" value="${migrationYears}" aria-valuemin="1" aria-valuemax="15" aria-valuenow="${migrationYears}" aria-valuetext="${migrationYears} years" />
-          <p class="small-note">How long will it take your organization to fully deploy post-quantum cryptography?</p>
+          <input id="y-slider" type="range" min="0" max="15" value="${migrationYears}" aria-valuemin="0" aria-valuemax="15" aria-valuenow="${migrationYears}" aria-valuetext="${migrationYears} years" />
+          <p class="small-note">Use 0 years to model immediate migration at the planning baseline.</p>
 
           <label for="z-slider">Z - Q-Day estimate (years until cryptographically relevant quantum computer): <span id="z-value">${qDayYears}</span> years (<span id="z-year">${qDayYearAbsolute}</span>)</label>
           <input id="z-slider" type="range" min="1" max="20" value="${qDayYears}" aria-valuemin="1" aria-valuemax="20" aria-valuenow="${qDayYears}" aria-valuetext="${qDayYears} years" />
