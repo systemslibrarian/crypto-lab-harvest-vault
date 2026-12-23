@@ -109,6 +109,11 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     }
     // Verify the complete added bibliography before comparing the original copy.
     await reading.evaluate(el => el.remove());
+    // The generated Related demos block (src/related.json, kept in step by npm run
+    // reading:check) is left out of the snapshot as well, like Further reading.
+    const related = page.locator('.related-demos');
+    await expect(related).toHaveCount(1);
+    await related.evaluate(el => el.remove());
     const { visible, all } = await page.evaluate(() => {
       document.getElementById('guidance-dec-2026')?.remove();
       // Use a fixed counter sample for this copy snapshot. Timer behavior has its own test.

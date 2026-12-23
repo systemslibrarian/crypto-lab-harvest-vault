@@ -166,14 +166,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-harvest-timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) — the companion HNDL timeline and PQC-migration planner. **These two labs share a theorem on purpose.** This one is the *threat* lab: it illustrates why replacing key establishment for future sessions cannot protect earlier captures and calculates a schedule for the selected inputs. That one is the *planning* lab: it takes a fleet of systems with different shelf lives and migration costs, projects which cross Q-Day unprotected, and prices each year of delay.
-- [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — Shor's algorithm, the quantum attack that makes Q-Day real.
-- [crypto-lab-grover](https://systemslibrarian.github.io/crypto-lab-grover/) — the symmetric-key side of the quantum story (why AES-256 survives).
-- [crypto-lab-pq-rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) — planning and rotating to post-quantum key material.
-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — the PQC algorithm families you migrate to.
-
 ## Learning Path & Features
 
 The demo is structured as a guided learning instrument, not just an
@@ -233,6 +225,12 @@ The Vite `base` path is already set in `vite.config.ts` for this repository:
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Cost of a harvest-now, decrypt-later attack.** Javier Blanco-Romero, Florina Almenares Mendoza, Carlos García Rubio, Celeste Campo, Daniel Díaz Sánchez. On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks. arXiv preprint 2603.01091, 2026. [doi:10.48550/arxiv.2603.01091](https://doi.org/10.48550/arxiv.2603.01091). Reproduces the full attack sequence against TLS 1.2, TLS 1.3, QUIC and SSH in an open-source testbed and finds that keeping intercepted traffic costs the adversary almost nothing, so the open question is what decryption will cost; this is the harvest step that the Prove it panel's capture store models.
+- **Quantum discrete logarithms.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. [doi:10.1137/s0097539795293172](https://doi.org/10.1137/s0097539795293172). Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a Q-Day adversary would run on a recorded Diffie–Hellman exchange; the Prove it panel stands in for it by trying the exponents of a 24-bit group one by one until one matches the recorded public value.
+- **Origin of Ring-LWE.** Vadim Lyubashevsky, Chris Peikert, Oded Regev. On Ideal Lattices and Learning with Errors over Rings. Journal of the ACM 60(6), 2013, pp. 1-35. [doi:10.1145/2535925](https://doi.org/10.1145/2535925). Introduces ring-LWE, proves its samples pseudorandom if worst-case problems on ideal lattices are hard for quantum algorithms, and builds a practical public-key cryptosystem on it; the toy KEM in the Prove it panel's hybrid upgrade uses ring-LWE samples at classroom scale and carries no such guarantee.
+- **Origin of the Mosca inequality.** Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41. [doi:10.1109/msp.2018.3761723](https://doi.org/10.1109/msp.2018.3761723). Bases a quantum-risk assessment on three quantities: the security shelf life of the information, the time to migrate to quantum-resistant systems, and the time until quantum computers break the security; these are the X, Y and Z of the lab's calculator.
 - **Official transition guidance.** Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. [doi:10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547). The final NIST report for migration planning; it does not validate the lab’s toy constructions or assumed dates.
 - **HKDF specification.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF specification for the session-key derivation.
 - **GCM specification.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption specification for the record layer.
@@ -240,4 +238,18 @@ The Vite `base` path is already set in `vite.config.ts` for this repository:
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/)
+- [Shor](https://systemslibrarian.github.io/crypto-lab-shor/)
+- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/)
+- [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/)
+- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+[Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) is the companion HNDL timeline and PQC-migration planner. **These two labs share a theorem on purpose.** This one is the *threat* lab: it illustrates why replacing key establishment for future sessions cannot protect earlier captures and calculates a schedule for the selected inputs. That one is the *planning* lab: it takes a fleet of systems with different shelf lives and migration costs, projects which cross Q-Day unprotected, and prices each year of delay.
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
