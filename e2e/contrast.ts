@@ -47,12 +47,9 @@ import type { Page } from '@playwright/test';
  *    to white. Skip it, and rely on the wider viewport where the very same
  *    element is visible and measured for real.
  *
- *  - TEXT PARKED OFF-SCREEN PAINTS NOTHING. Both skip links use the
- *    WCAG-sanctioned "visually hidden until focused" idiom — the shared
- *    header's `.cl-skip-link` parks at `top: -3rem` and the lab's own
- *    `.skip-link` at `left: -999px`. Measuring the parked copy invents a
- *    failure for text that is not on screen; the focused rendering is a real
- *    state and the gate scans it explicitly instead.
+ *  - TEXT PARKED OFF-SCREEN PAINTS NOTHING. The shared skip link is hidden
+ *    above the viewport until focused. The accessibility gate scans the
+ *    visible focused state so it measures pixels a student actually sees.
  *
  * SVG text takes its ink from `fill` and its backdrop from a preceding sibling
  * shape rather than an ancestor's background, so both are handled — this page's

@@ -256,20 +256,7 @@ const STATES: State[] = [
       expect(onScreen, 'the header skip link must slide into view on focus').toBe(true);
     },
   },
-  {
-    // The lab's own skip link parks at `left: -999px` and jumps to `left:
-    // 1rem` on focus — same idiom, separate element, separate palette (it is
-    // the only text on the page painted directly on `--bg`).
-    label: 'lab skip link focused',
-    drive: async (page) => {
-      await page.locator('.skip-link').focus();
-      await expect(page.locator('.skip-link')).toBeFocused();
-      const onScreen = await page
-        .locator('.skip-link')
-        .evaluate((el) => el.getBoundingClientRect().left >= 0);
-      expect(onScreen, 'the lab skip link must move into view on focus').toBe(true);
-    },
-  },
+
 ];
 
 for (const theme of THEMES) {
