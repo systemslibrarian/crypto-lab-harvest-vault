@@ -123,3 +123,20 @@ test('moving Q-Day later gives more slack while migration duration stays fixed',
   await expect(verdict).toContainText('Latest start to finish migration by Q-Day: 2031');
   await expect(verdict).toContainText('Latest start for the last classical data to age out by Q-Day: 2027');
 });
+
+test('the federal migration order distinguishes a proposed contractor rule', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./#timeline');
+  const timeline = page.locator('#timeline');
+  await timeline.getByRole('button', { name: /federal post-quantum migration order/i }).filter({ visible: true }).press('Enter');
+  const detail = timeline.locator('#timeline-details');
+  await expect(detail).toBeFocused();
+  await expect(detail).toContainText('directs the FAR Council to publish a proposed rule');
+  await expect(detail).toContainText('would require covered contractors');
+  await expect(detail.getByRole('link', { name: /Executive Order 14412/ })).toHaveAttribute(
+    'href', 'https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/',
+  );
+  const scan = await new AxeBuilder({ page }).include('#timeline')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

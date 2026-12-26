@@ -95,11 +95,12 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     year: 2026,
-    label: 'US quantum-security executive orders',
+    label: 'US federal post-quantum migration order',
     category: 'migration',
     description:
-      'June 2026: two executive orders ("Securing the Nation Against Advanced Cryptographic Attacks" and a quantum-innovation order) direct federal agencies to inventory cryptography and migrate critical systems to PQC, and direct the FAR Council to require contractor compliance with NIST standards.',
-    source: 'The White House, Presidential Actions, June 22, 2026 (whitehouse.gov).',
+      'Executive Order 14412 directs agencies to plan their post-quantum migration. Section 6(c) directs the FAR Council to publish a proposed rule that would require covered contractors to comply with applicable NIST standards by December 31, 2030.',
+    source: 'The White House, Executive Order 14412, June 22, 2026, §§4 and 6(c).',
+    sourceUrl: FEDERAL_PQC_ORDER,
   },
   {
     year: 2027,
