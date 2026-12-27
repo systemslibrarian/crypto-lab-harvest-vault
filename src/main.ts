@@ -725,11 +725,16 @@ function refreshCapture(): void {
 
 async function handleSendSession(): Promise<void> {
   if (captureBusy) return;
-  captureBusy = true;
   const input = document.querySelector<HTMLInputElement>('#capture-message');
-  const typed = (input?.value ?? '').trim();
-  captureMessage = typed.length > 0 ? typed : DEFAULT_CAPTURE_MESSAGE;
-  if (input) input.value = captureMessage;
+  captureMessage = input?.value ?? '';
+  if (captureMessage.length === 0) {
+    captureStatus = 'Enter a message before sending.';
+    refreshCapture();
+    input?.focus();
+    return;
+  }
+
+  captureBusy = true;
   const mode = captureMode();
   captureStatus = `Running a ${mode} handshake and encrypting the message…`;
   refreshCapture();

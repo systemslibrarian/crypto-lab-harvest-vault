@@ -134,3 +134,47 @@ test('resetting the exhibit empties the store and re-arms the upgrade', async ({
   await expect(page.locator('#deploy-pqc')).toBeEnabled();
   await expect(page.locator('#run-qday')).toBeDisabled();
 });
+
+test('ordinary capture preserves surrounding whitespace and asks for a blank message to be filled', async ({ page }) => {
+  const encryptedMessages: number[][] = [];
+  await page.exposeFunction('recordCaptureMessage', (bytes: number[]) => {
+    encryptedMessages.push(bytes);
+  });
+  await page.addInitScript(() => {
+    const record = (window as Window & {
+      recordCaptureMessage: (bytes: number[]) => Promise<void>;
+    }).recordCaptureMessage;
+    const encrypt = crypto.subtle.encrypt.bind(crypto.subtle);
+    crypto.subtle.encrypt = async (algorithm, key, data) => {
+      const name = typeof algorithm === 'string' ? algorithm : algorithm.name;
+      if (name === 'AES-GCM') {
+        const bytes = ArrayBuffer.isView(data)
+          ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
+          : new Uint8Array(data);
+        await record([...bytes]);
+      }
+      return encrypt(algorithm, key, data);
+    };
+  });
+  await page.reload();
+
+  const input = page.getByLabel('Message to send');
+  const status = page.locator('#capture-status');
+  const sendButton = page.locator('#send-session');
+  const original = '  Café  ';
+
+  await input.fill(original);
+  await sendButton.click();
+  await expect(status).toContainText('Session 1 captured');
+  await expect(input).toHaveValue(original);
+  await expect(page.locator('.capture-table tbody tr')).toHaveCount(1);
+  expect(encryptedMessages).toEqual([[32, 32, 67, 97, 102, 195, 169, 32, 32]]);
+
+  await input.fill('');
+  await sendButton.click();
+  await expect(status).toHaveText('Enter a message before sending.');
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('');
+  await expect(page.locator('.capture-table tbody tr')).toHaveCount(1);
+  expect(encryptedMessages).toHaveLength(1);
+});
