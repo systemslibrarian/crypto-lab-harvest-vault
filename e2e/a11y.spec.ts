@@ -164,14 +164,16 @@ const STATES: State[] = [
   },
   {
     // The calculator driven to its green end by real keyboard input: X and Y
-    // to their minimum, Z to its maximum. The verdict flips to the `safe`
-    // palette. The earliest stress test has zero buffer at the minimum X and
-    // Y. The later two show positive buffer. The custom tab activates and
-    // the brief regenerates.
+    // to 1 year (Home reaches the 0-year minimum, then ArrowRight once), Z
+    // to its maximum of 20. The verdict flips to the `safe` palette. The
+    // earliest stress test has zero buffer at X = Y = 1. The later two show
+    // positive buffer. The custom tab activates and the brief regenerates.
     label: 'calculator positive buffer / green verdict',
     drive: async (page) => {
       await page.locator('#x-slider').press('Home');
+      await page.locator('#x-slider').press('ArrowRight');
       await page.locator('#y-slider').press('Home');
+      await page.locator('#y-slider').press('ArrowRight');
       await page.locator('#z-slider').press('End');
       await expect(page.locator('.verdict.safe .verdict-line')).toContainText(
         'Buffer in this scenario'
