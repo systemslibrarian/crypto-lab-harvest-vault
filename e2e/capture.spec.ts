@@ -71,6 +71,9 @@ test('a session captured before the upgrade is recovered at Q-Day, byte-identica
   await expect(row).toContainText('byte-identical to what was sent');
   await expect(row).toContainText('unchanged since capture');
   await expect(page.locator('.capture-verdict')).toHaveClass(/at-risk/);
+  // Nobody deployed an upgrade in this run, so the verdict must not speak of one.
+  await expect(page.locator('.capture-verdict')).toContainText('All 1 session(s) came back, 1 of them byte-identical');
+  await expect(page.locator('.capture-verdict')).not.toContainText('The upgrade did not');
 });
 
 test('a session captured after the upgrade survives Q-Day, for a stated reason', async ({

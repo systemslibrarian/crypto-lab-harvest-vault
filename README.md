@@ -219,7 +219,7 @@ A game is won only when all answers agree with the lab. The lab computes no outc
 | Program | Predicted wins | Why |
 | --- | --- | --- |
 | The worked solution | every game | It asks whether both ends had the hybrid key exchange in the year of the session. |
-| The starter, which answers `False` for every session | none | In every game the attacker reads at least two sessions. |
+| The starter, which answers `True` for every session | none | In every game at least two sessions stay closed. |
 | A program for which one upgraded end is enough | none | In every game at least one session has one late end. |
 | The best guess without the facts | 1 in 50 | There are 50 possible lists of answers, and all are equally likely. |
 

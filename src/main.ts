@@ -654,7 +654,9 @@ function captureVerdictInner(): string {
   }
   if (before.length > 0 && beforeRecovered.length === before.length) {
     lines.push(
-      `The upgrade did not un-capture anything. All ${beforeRecovered.length} pre-upgrade session(s) came back, ${identical.length} of them byte-identical to what was sent.`,
+      captureUpgradedAt === null
+        ? `All ${beforeRecovered.length} session(s) came back, ${identical.length} of them byte-identical to what was sent.`
+        : `The upgrade did not un-capture anything. All ${beforeRecovered.length} pre-upgrade session(s) came back, ${identical.length} of them byte-identical to what was sent.`,
     );
   }
   if (after.length > 0 && afterRecovered.length === 0) {
