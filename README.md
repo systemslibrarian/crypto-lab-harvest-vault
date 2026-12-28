@@ -174,7 +174,7 @@ order. Seven of them are the steps of the guided path — what is harvested,
 what breaks at Q-Day, why time matters, prove it, is my sector at risk, what
 mitigations help, and a self-check — and the strip also reaches the panels
 between them: the threat model, four protocols, myths, the risk brief, what to
-do Monday, evidence and the glossary.
+do Monday, evidence and the glossary. The last cell is the Challenge.
 
 - **Capture-then-upgrade exhibit** (`src/transcript.ts`, `src/lattice.ts`):
   send a message over a real toy handshake, watch the ciphertext, nonce and
@@ -205,6 +205,36 @@ do Monday, evidence and the glossary.
   in the URL, so a configured view can be linked directly.
 
 All of it is static and client-side — no backends, no data leaves the browser.
+
+## Challenge: What Does Q-Day Open?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-harvest-vault/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| the year of Q-Day, four sites with the years in which they upgrade their key exchange and their signatures, and six recorded sessions with their year, sender and receiver | a list of six answers: `True` if the attacker reads the session on Q-Day, `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then sends every session with the toy handshake of the **Prove it** panel, records it, and lets the same attacker work on the recording alone.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks whether both ends had the hybrid key exchange in the year of the session. |
+| The starter, which answers `False` for every session | none | In every game the attacker reads at least two sessions. |
+| A program for which one upgraded end is enough | none | In every game at least one session has one late end. |
+| The best guess without the facts | 1 in 50 | There are 50 possible lists of answers, and all are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) lab has a different Challenge, about the dates in X + Y > Z.
+
+The rules of the game are in `src/challenge/what-q-day-opens.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `harvest-vault-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## GitHub Pages Deployment
 

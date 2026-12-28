@@ -152,7 +152,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('details.checkpoint')).toHaveCount(5);
   await expect(page.locator('details.mitigation-card')).toHaveCount(5);
   await expect(page.locator('details.evidence-item')).toHaveCount(9);
-  await expect(page.locator('details')).toHaveCount(19);
+  await expect(page.locator('#app details')).toHaveCount(19);
   // The reduced-motion renderings, specifically.
   await expect(page.locator('.act-static')).toBeVisible();
   await expect(page.locator('.counter-value')).toHaveText('~23 TB / second');

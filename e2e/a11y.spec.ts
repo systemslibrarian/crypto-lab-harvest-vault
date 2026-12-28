@@ -84,12 +84,12 @@ const STATES: State[] = [
     // own activation behaviour; a click is what a visitor does.
     label: 'every disclosure open',
     drive: async (page) => {
-      const summaries = page.locator('details > summary');
+      const summaries = page.locator('#app details > summary');
       await expect(summaries).toHaveCount(19);
       for (let i = 0; i < 19; i++) {
         await summaries.nth(i).click();
       }
-      await expect(page.locator('details[open]')).toHaveCount(19);
+      await expect(page.locator('#app details[open]')).toHaveCount(19);
       await expect(page.locator('.mitigation-card[open]')).toHaveCount(5);
       await expect(page.locator('.evidence-item[open]')).toHaveCount(9);
       await expect(page.locator('.checkpoint[open] p').first()).toBeVisible();

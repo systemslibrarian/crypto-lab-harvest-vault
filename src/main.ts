@@ -1,5 +1,7 @@
 import { observeCurrentExhibit } from './exhibit-navigation.ts';
 import './style.css';
+import { placeCallout } from './challenge/panel.ts';
+import { mountHarvestVaultChallenge } from './student-challenge.ts';
 import { computeMosca, SECTOR_PRESETS, type MoscaResult } from './mosca';
 import { PLANNING_BASE_YEAR, PLANNING_BASELINE_LABEL, TIMELINE_EVENTS, type TimelineEvent } from './timeline';
 import { RLWE_ETA, RLWE_KEYSPACE_LOG10, RLWE_N, RLWE_Q } from './lattice';
@@ -548,6 +550,7 @@ const STEP_MAP: { id: string; label: string }[] = [
   { id: 'quiz', label: 'Check' },
   { id: 'evidence', label: 'Evidence' },
   { id: 'glossary', label: 'Glossary' },
+  { id: 'challenge', label: 'Challenge' },
 ];
 let scrollSpy: IntersectionObserver | null = null;
 // Index into timelineSorted (the array every consumer renders from), not the
@@ -1676,10 +1679,12 @@ function renderApp(): void {
   syncHeaderOffset();
   setupScrollSpy();
   syncUrl();
+  placeCallout(); // the hero was drawn again
 }
 
 parseStateFromUrl();
 renderApp();
+mountHarvestVaultChallenge(document.getElementById('challenge')!);
 window.addEventListener('resize', syncHeaderOffset);
 
 // The live counter is auto-updating content (WCAG 2.2.2). Honour reduced-motion by

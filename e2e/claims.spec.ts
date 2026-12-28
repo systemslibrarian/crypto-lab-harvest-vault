@@ -116,6 +116,9 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     await related.evaluate(el => el.remove());
     const { visible, all } = await page.evaluate(() => {
       document.getElementById('guidance-dec-2026')?.remove();
+      // The Challenge has its own spec. Leave out its callout, its strip entry and its panel.
+      document.querySelector('.exhibit-strip a[href="#challenge"]')?.closest('li')?.remove();
+      for (const added of document.querySelectorAll('.challenge-callout, #challenge')) added.remove();
       // Use a fixed counter sample for this copy snapshot. Timer behavior has its own test.
       const counter = document.getElementById('traffic-counter');
       if (counter) counter.textContent = '23';

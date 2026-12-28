@@ -1,0 +1,89 @@
+{
+ "about": "Sites and sessions with answers worked out by hand. The page and the kit both have to reproduce them.",
+ "scenes": [
+  {
+   "why": "One pair of sites that upgrades in 2030 on both ends. The year of the upgrade already counts. S6 joins a site that upgrades last.",
+   "scene": {
+    "q_day": 2040,
+    "sites": [
+     {"name": "Main", "key_exchange_upgrade": 2030, "signature_upgrade": 2030},
+     {"name": "North", "key_exchange_upgrade": 2030, "signature_upgrade": 2030},
+     {"name": "South", "key_exchange_upgrade": 2030, "signature_upgrade": 2030},
+     {"name": "West", "key_exchange_upgrade": 2036, "signature_upgrade": 2036}
+    ],
+    "sessions": [
+     {"name": "S1", "year": 2026, "from": "Main", "to": "North"},
+     {"name": "S2", "year": 2029, "from": "Main", "to": "North"},
+     {"name": "S3", "year": 2030, "from": "Main", "to": "North"},
+     {"name": "S4", "year": 2031, "from": "North", "to": "Main"},
+     {"name": "S5", "year": 2036, "from": "South", "to": "Main"},
+     {"name": "S6", "year": 2035, "from": "South", "to": "West"}
+    ]
+   },
+   "read": [true, true, false, false, false, true]
+  },
+  {
+   "why": "One upgraded end is not enough. Main is early, North is late, and the direction does not matter.",
+   "scene": {
+    "q_day": 2037,
+    "sites": [
+     {"name": "Main", "key_exchange_upgrade": 2027, "signature_upgrade": 2035},
+     {"name": "North", "key_exchange_upgrade": 2034, "signature_upgrade": 2035},
+     {"name": "South", "key_exchange_upgrade": 2029, "signature_upgrade": 2035},
+     {"name": "West", "key_exchange_upgrade": 2031, "signature_upgrade": 2035}
+    ],
+    "sessions": [
+     {"name": "S1", "year": 2033, "from": "Main", "to": "North"},
+     {"name": "S2", "year": 2033, "from": "North", "to": "Main"},
+     {"name": "S3", "year": 2033, "from": "Main", "to": "South"},
+     {"name": "S4", "year": 2030, "from": "South", "to": "West"},
+     {"name": "S5", "year": 2031, "from": "South", "to": "West"},
+     {"name": "S6", "year": 2034, "from": "North", "to": "Main"}
+    ]
+   },
+   "read": [true, true, false, true, false, false]
+  },
+  {
+   "why": "New signatures in 2027 do not protect the key exchange, and the order of the sessions in the list is not their order in time.",
+   "scene": {
+    "q_day": 2046,
+    "sites": [
+     {"name": "Main", "key_exchange_upgrade": 2032, "signature_upgrade": 2027},
+     {"name": "North", "key_exchange_upgrade": 2033, "signature_upgrade": 2027},
+     {"name": "South", "key_exchange_upgrade": 2032, "signature_upgrade": 2036},
+     {"name": "West", "key_exchange_upgrade": 2028, "signature_upgrade": 2027}
+    ],
+    "sessions": [
+     {"name": "S1", "year": 2036, "from": "West", "to": "North"},
+     {"name": "S2", "year": 2028, "from": "Main", "to": "North"},
+     {"name": "S3", "year": 2031, "from": "Main", "to": "West"},
+     {"name": "S4", "year": 2032, "from": "Main", "to": "South"},
+     {"name": "S5", "year": 2032, "from": "North", "to": "West"},
+     {"name": "S6", "year": 2033, "from": "West", "to": "South"}
+    ]
+   },
+   "read": [false, true, true, false, true, false]
+  },
+  {
+   "why": "Every site is upgraded long before Q-Day in 2045, and the attacker still reads everything that was sent before.",
+   "scene": {
+    "q_day": 2045,
+    "sites": [
+     {"name": "Main", "key_exchange_upgrade": 2030, "signature_upgrade": 2028},
+     {"name": "North", "key_exchange_upgrade": 2030, "signature_upgrade": 2029},
+     {"name": "South", "key_exchange_upgrade": 2030, "signature_upgrade": 2030},
+     {"name": "West", "key_exchange_upgrade": 2030, "signature_upgrade": 2031}
+    ],
+    "sessions": [
+     {"name": "S1", "year": 2026, "from": "Main", "to": "North"},
+     {"name": "S2", "year": 2027, "from": "North", "to": "South"},
+     {"name": "S3", "year": 2028, "from": "South", "to": "West"},
+     {"name": "S4", "year": 2029, "from": "West", "to": "Main"},
+     {"name": "S5", "year": 2029, "from": "Main", "to": "South"},
+     {"name": "S6", "year": 2026, "from": "West", "to": "North"}
+    ]
+   },
+   "read": [true, true, true, true, true, true]
+  }
+ ]
+}

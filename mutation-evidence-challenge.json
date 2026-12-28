@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:49:30.280Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "26a9e67862027c270941005e3e274942de243b44f95bc051cbe46b6ca7f50ddd",
+  "baselineArtifactSha256": "60ebdf0c3db8906004bfe559e28c9cafce21c6eb78d1f36ada6097f9c341975f",
+  "restoredArtifactSha256": "60ebdf0c3db8906004bfe559e28c9cafce21c6eb78d1f36ada6097f9c341975f",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "f4f13208636ff33036c682a0004e7e7ba8394e951ac30690772c0ae4c30fe0c3",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "d7ce38a567cbd5b96ecaaf706598aef0d396cd062581538a6732bacf4275822a",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "one upgraded end is enough",
+      "file": "src/challenge/what-q-day-opens.ts",
+      "artifactSha256": "4a5b30ca96b9f6b8e51ff803a2c69a434cef30584e08400d4f65c5f989501342",
+      "failedTest": "reproduces every session that was worked out by hand, with real handshakes and attacks"
+    },
+    {
+      "name": "the upgrade counts one year later",
+      "file": "src/challenge/what-q-day-opens.ts",
+      "artifactSha256": "8d052c126668a19a802a4a0e8fd0966a71724f908bae997b2767aa161e9d195f",
+      "failedTest": "reproduces every session that was worked out by hand, with real handshakes and attacks"
+    },
+    {
+      "name": "the answer is turned round",
+      "file": "src/challenge/what-q-day-opens.ts",
+      "artifactSha256": "5fffbd9d65114e08423f24f7ca8417703398fecc1d7b4836aef17c40fcbb8918",
+      "failedTest": "reproduces every session that was worked out by hand, with real handshakes and attacks"
+    }
+  ],
+  "allKilled": true
+}
