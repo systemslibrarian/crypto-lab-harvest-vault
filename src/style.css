@@ -708,7 +708,7 @@ input[type='range'] {
   cursor: pointer;
 }
 
-.verdict {
+.verdict:where(:not(#challenge *)) {
   border: 2px solid var(--line);
   margin-top: 1rem;
   border-radius: 10px;
@@ -1542,7 +1542,7 @@ section[id] {
 }
 
 /* ---- action buttons + risk brief ---- */
-.action-btn {
+.action-btn:where(:not(#challenge *)) {
   border: 1px solid var(--harvest);
   background: rgba(0, 170, 255, 0.12);
   color: var(--text);
@@ -1554,7 +1554,7 @@ section[id] {
   font-size: 0.85rem;
 }
 
-.action-btn:hover {
+.action-btn:hover:where(:not(#challenge *)) {
   background: rgba(0, 170, 255, 0.2);
 }
 
