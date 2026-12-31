@@ -148,10 +148,14 @@ what NIST itself publishes. The joint federal guidance that does exist is the CI
 ([CISA](https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography)),
 which names no year.
 
-**Official guidance — 3 December 2026** (*official guidance · announced revision, not yet published*):
+**Official guidance — 3 December 2026** (*official guidance · revision published later in December*):
 
-- **Non-NSS (NIST).** The [NIST statement of 3 December 2026](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) says organizations should “aggressively accelerate” their planned post-quantum transition, prioritizing high-risk and critical applications and systems, and that NIST will soon release a revised, more aggressive deprecation timeline. NIST also says it remains confident in the security of its post-quantum standards. The statement sets no dates and does not mention IR 8547, so the IR 8547 quotations above and the lab's calculations are unchanged; no new deadline is assumed.
+- **Non-NSS (NIST).** The [NIST statement of 3 December 2026](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) says organizations should “aggressively accelerate” their planned post-quantum transition, prioritizing high-risk and critical applications and systems, and that NIST would soon release a revised, more aggressive deprecation timeline. NIST also says it remains confident in the security of its post-quantum standards. The statement itself sets no dates and does not mention IR 8547; the 30 December section below gives the dates that followed.
 - **NSA advisory (CNSA 2.0 for NSS).** The [NSA release of 2 December 2026](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) and its advisory *Immediate Actions to Push Toward Post-Quantum* (CSA PP-26-4956) list interim steps, such as a cryptographic inventory and TLS and signing updates, to take as part of an organization’s planned, coordinated post-quantum transition; the advisory names CNSA 2.0 as the post-quantum guidance specific to National Security Systems and sets no new deadline. The NSS milestones above are unchanged.
+
+## Official guidance — 30 December 2026
+
+NIST published the revised timeline. Its [transition page](https://csrc.nist.gov/projects/crypto-transitions) says that its dates supersede the transition guidelines in SP 800-131A and IR 8547. Elliptic curves smaller than 384 bits, including P-256 and Ed25519, are deprecated now and disallowed after 2027, except to verify signatures and recompute keys for information already protected. RSA, P-384 and P-521 are deprecated after 2028. NIST plans to disallow quantum-vulnerable public-key algorithms generally after 2032. The same day, a [joint statement](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography) from ODNI, ONCD, NSA, CISA and NIST listed DSA, deprecated Diffie–Hellman groups and pairing-based cryptography as the most vulnerable, to be mitigated immediately. These are rules about approved use, not a forecast of Q-Day, so the calculations and scenarios in this lab are unchanged.
 
 ## Curve status sources
 

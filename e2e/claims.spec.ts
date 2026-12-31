@@ -55,12 +55,12 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
   });
 
   test('(b) carries the classification', async ({ page }) => {
-    expect(await noteText(page)).toContain('official guidance · announced revision, not yet published');
+    expect(await noteText(page)).toContain('official guidance · revision published later in December');
   });
 
   test('(c) scope caveats: no IR 8547 amendment, no new deadline, NSS kept separate', async ({ page }) => {
     const t = await noteText(page);
-    for (const s of ['aggressively accelerate', 'prioritizing high-risk and critical applications and systems', 'revised, more aggressive deprecation timeline', 'sets no dates', 'does not mention IR 8547', 'unchanged', 'no new deadline', 'CNSA 2.0']) {
+    for (const s of ['aggressively accelerate', 'prioritizing high-risk and critical applications and systems', 'revised, more aggressive deprecation timeline', 'sets no dates', 'does not mention IR 8547', 'gives the dates that followed', 'no new deadline', 'CNSA 2.0']) {
       expect(t).toContain(s);
     }
     expect(t).not.toMatch(/amend(s|ed|ing)? IR 8547/i);
@@ -116,6 +116,7 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     await related.evaluate(el => el.remove());
     const { visible, all } = await page.evaluate(() => {
       document.getElementById('guidance-dec-2026')?.remove();
+      document.getElementById('guidance-dec-30-2026')?.remove();
       // The Challenge has its own spec. Leave out its callout, its strip entry and its panel.
       document.querySelector('.exhibit-strip a[href="#challenge"]')?.closest('li')?.remove();
       for (const added of document.querySelectorAll('.challenge-callout, #challenge')) added.remove();
@@ -150,6 +151,21 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     });
   });
 
+  test('(g) the 30 December note gives the published dates and cites both sources', async ({ page }) => {
+    await page.goto('./');
+    const added = page.locator('#guidance-dec-30-2026');
+    await expect(added).toHaveCount(1);
+    const t = (await added.evaluate((el) => el.textContent ?? '')).replace(/\s+/g, ' ');
+    // Expected facts written out from csrc.nist.gov/projects/crypto-transitions (updated 30 December 2026)
+    // and the joint statement at nist.gov/news-events/news/2026/12 of the same date.
+    for (const s of ['supersede the transition guidelines in SP 800-131A and IR 8547', 'smaller than 384 bits, including P-256 and Ed25519, are deprecated now and disallowed after 2027', 'RSA, P-384 and P-521 are deprecated after 2028', 'generally after 2032', 'DSA, deprecated Diffie–Hellman groups and pairing-based cryptography', 'mitigated immediately']) {
+      expect(t).toContain(s);
+    }
+    expect(t).not.toMatch(/\b2030\b|\b2035\b/);
+    const hrefs = await added.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs).toEqual(['https://csrc.nist.gov/projects/crypto-transitions', 'https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography']);
+  });
+
   test('(f) README carries the same citations, label and caveats', () => {
     const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
     const head = '**Official guidance — 3 December 2026**';
@@ -158,7 +174,7 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     const section = readme.slice(start, readme.indexOf('\n## ', start));
     expect(section).toContain(`(${NIST_URL})`);
     expect(section).toContain(`(${NSA_URL})`);
-    expect(section).toContain('official guidance · announced revision, not yet published');
+    expect(section).toContain('official guidance · revision published later in December');
     expect(section).toContain('does not mention IR 8547');
     expect(section).toContain('**Non-NSS (NIST).**');
     expect(section).toContain('**NSA advisory (CNSA 2.0 for NSS).**');
